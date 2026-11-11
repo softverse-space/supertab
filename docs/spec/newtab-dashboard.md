@@ -105,6 +105,7 @@ Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Un
 
 ## Nefunkčné požiadavky
 - Dashboard sa vykreslí okamžite. Sieťové dáta sa načítajú až po prvom vykreslení.
+- Pri otvorení karty sa panely nesmú posúvať ani rozbaľovať. Grid sa ukáže naraz krátkym prelínaním (180 ms). Pozadie sa prelinie, až keď je obrázok dekódovaný. Animácie gridu sú zapnuté len v režime úprav.
 - Oprávnenia sú minimálne (ADR-0005).
 - Inštalácia: zatiaľ „unpacked“. Kód je pripravený na Chrome Web Store.
 - Synchronizácia medzi zariadeniami je voliteľná (Nastavenia › Synchronizácia, ADR-0009).

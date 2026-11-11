@@ -21,3 +21,4 @@ Používateľ chce meniť polohu a veľkosť skupín a widgetov. Vlastná implem
 - gridstack vytvára ovládače drag a resize až pri prvom prejdení myšou nad panel (lazy init).
 - Pri `mode: 'top'` panel nemôže zostať pod voľným miestom. Grid ho posunie hore.
 - Zmena polohy z inej karty sa prejaví až po novom otvorení karty.
+- `animate` je pri štarte vypnuté. Inak gridstack pri otvorení karty posúva panely na miesto a pôsobí to trhane. Animácia sa zapne len v režime úprav (`setAnimation`).

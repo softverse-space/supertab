@@ -8,6 +8,7 @@
 
   const hue = $derived(hueFor(hostname(url)));
   let src = $state<string | undefined>();
+  let loaded = $state(false);
 
   $effect(() => {
     void previews.version;
@@ -15,6 +16,7 @@
     let objectUrl: string | undefined;
     let cancelled = false;
     src = undefined;
+    loaded = false;
     if (enabled) {
       getPreview(url).then(
         (record) => {
@@ -34,7 +36,7 @@
 
 <div class="thumb" style:--hue={hue}>
   {#if src}
-    <img class="shot" {src} alt="" />
+    <img class="shot" class:loaded {src} alt="" onload={() => (loaded = true)} />
   {:else}
     <img class="fallback-icon" src={faviconUrl(url, 64)} alt="" loading="lazy" />
   {/if}
@@ -58,6 +60,11 @@
     height: 100%;
     object-fit: cover;
     object-position: top;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+  .shot.loaded {
+    opacity: 1;
   }
   .fallback-icon {
     width: 40px;

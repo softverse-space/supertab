@@ -102,6 +102,13 @@ body::before {
   background: linear-gradient(rgb(var(--overlay-rgb) / var(--bg-dim)), rgb(var(--overlay-rgb) / var(--bg-dim))), var(--bg);
   background-size: cover;
   background-position: center;
+  opacity: 0;
+}
+
+/* The background fades in after the image is decoded (App.svelte). */
+.bg-ready body::before {
+  opacity: 1;
+  transition: opacity 0.35s ease-out;
 }
 
 .glass {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { GridStack, type GridStackNode } from 'gridstack';
   import 'gridstack/dist/gridstack.min.css';
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { removeItem } from '$lib/actions';
   import { GRID_COLUMNS, type DashboardItem } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
@@ -10,6 +10,8 @@
 
   let gridEl: HTMLDivElement | undefined = $state();
   let grid = $state<GridStack | undefined>();
+  /** The grid fades in once, after all panels have their final position. */
+  let ready = $state(false);
 
   onMount(() => {
     if (!gridEl) return;
@@ -19,7 +21,8 @@
         cellHeight: 80,
         margin: 6,
         mode: 'top',
-        animate: true,
+        // Animation only in edit mode. On open, panels must not slide into place.
+        animate: false,
         staticGrid: true,
         resizable: { handles: 'e,se,s,sw,w' },
         columnOpts: { breakpoints: [{ w: 760, c: 1 }], layout: 'list' },
@@ -29,11 +32,14 @@
     if (!g) return;
     g.on('change', (_event, nodes) => saveLayout(g, nodes));
     grid = g;
+    // Svelte renders the items after `grid` is set. Show the grid in the next frame.
+    void tick().then(() => requestAnimationFrame(() => (ready = true)));
     return () => g.destroy(false);
   });
 
   $effect(() => {
     grid?.setStatic(!ui.editMode);
+    grid?.setAnimation(ui.editMode);
   });
 
   function saveLayout(g: GridStack, nodes: GridStackNode[]) {
@@ -80,7 +86,7 @@
   </div>
 {/if}
 
-<div bind:this={gridEl} class="grid-stack" class:editing={ui.editMode}>
+<div bind:this={gridEl} class="grid-stack" class:editing={ui.editMode} class:ready>
   {#if grid}
     {#each settings.value.items as item (item.id)}
       <div
@@ -115,6 +121,11 @@
 <style>
   .grid-stack {
     margin: 0 -6px;
+    opacity: 0;
+  }
+  .grid-stack.ready {
+    opacity: 1;
+    transition: opacity 0.18s ease-out;
   }
   .grid-stack :global(.grid-stack-item-content) {
     overflow: visible;

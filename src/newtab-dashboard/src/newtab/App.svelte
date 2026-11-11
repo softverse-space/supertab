@@ -73,13 +73,23 @@
     const bg = settings.value.background;
     let objectUrl: string | undefined;
     let cancelled = false;
-    void resolveBackground($state.snapshot(bg)).then((r) => {
+    void resolveBackground($state.snapshot(bg)).then(async (r) => {
       if (cancelled) {
         if (r.objectUrl) URL.revokeObjectURL(r.objectUrl);
         return;
       }
       objectUrl = r.objectUrl;
-      document.documentElement.style.setProperty('--bg', r.css);
+      // Decode the image first, so it appears at once with a fade and not line by line.
+      const src = r.css.match(/^url\("(.+)"\)$/)?.[1];
+      if (src) {
+        const img = new Image();
+        img.src = src;
+        await img.decode().catch(() => undefined);
+        if (cancelled) return;
+      }
+      const root = document.documentElement;
+      root.style.setProperty('--bg', r.css);
+      root.classList.add('bg-ready');
     });
     return () => {
       cancelled = true;
