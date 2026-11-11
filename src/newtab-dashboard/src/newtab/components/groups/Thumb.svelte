@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { faviconUrl } from '$lib/favicon';
+  import Favicon from '../ui/Favicon.svelte';
   import { getPreview, requestOgPreview } from '$lib/previews';
   import { previews, settings } from '$lib/state.svelte';
   import { hostname, hueFor, urlKey } from '$lib/url';
@@ -43,7 +43,7 @@
   {#if src}
     <img class="shot" class:loaded {src} alt="" onload={() => (loaded = true)} />
   {:else}
-    <span class="app-icon"><img src={faviconUrl(url, 64)} alt="" loading="lazy" /></span>
+    <span class="app-icon"><Favicon {url} size={32} /></span>
   {/if}
 </div>
 
@@ -81,10 +81,5 @@
     box-shadow:
       inset 0 0 0 1px var(--card-border),
       var(--card-shadow);
-  }
-  .app-icon img {
-    /* Chrome often has only a small favicon. 32 px keeps it sharp enough. */
-    width: 32px;
-    height: 32px;
   }
 </style>

@@ -1,8 +1,8 @@
 <script lang="ts">
+  import Favicon from '../ui/Favicon.svelte';
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { deleteBookmark } from '$lib/actions';
   import type { BookmarkNode } from '$lib/bookmarks';
-  import { faviconUrl } from '$lib/favicon';
   import { deletePreview } from '$lib/previews';
   import type { GroupView } from '$lib/settings';
   import { previews, settings, ui } from '$lib/state.svelte';
@@ -50,14 +50,14 @@
     {#if view === 'cards'}
       <Thumb {url} />
       <span class="label">
-        <img src={faviconUrl(url, 32)} alt="" width="18" height="18" />
+        <Favicon {url} size={18} />
         <span class="title">{title}</span>
       </span>
     {:else if view === 'icons'}
-      <span class="app-icon"><img src={faviconUrl(url, 64)} alt="" width="28" height="28" /></span>
+      <span class="app-icon"><Favicon {url} size={28} /></span>
       <span class="title">{title}</span>
     {:else}
-      <img src={faviconUrl(url, 32)} alt="" width="16" height="16" />
+      <Favicon {url} size={16} />
       <span class="title">{title}</span>
       <span class="host">{hostname(url)}</span>
     {/if}

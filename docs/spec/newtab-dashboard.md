@@ -80,6 +80,7 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 
 ### F5: Top Sites
 - Zdroj: `chrome.topSites`. Ikony: `_favicon` API.
+- Ak Chrome favicon nevráti (chyba požiadavky), všade sa ukáže farebný štvorček s prvým písmenom domény (`Favicon.svelte`), nie nefunkčný obrázok.
 - Zobrazenie bez rámu, priamo na pozadí, vycentrované, ako skratky v Chrome.
 
 ### F6: Vyhľadávanie

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { faviconUrl } from '$lib/favicon';
+  import Favicon from '../ui/Favicon.svelte';
   import { settings } from '$lib/state.svelte';
   import { hostname } from '$lib/url';
   import Panel from '../ui/Panel.svelte';
@@ -18,7 +18,7 @@
   <div class="sites">
     {#each visible as site (site.url)}
       <a href={site.url} title="{site.title}&#10;{site.url}">
-        <span class="icon"><img src={faviconUrl(site.url, 64)} alt="" /></span>
+        <span class="icon"><Favicon url={site.url} size={28} /></span>
         <span class="name">{site.title || hostname(site.url)}</span>
       </a>
     {:else}
@@ -64,10 +64,6 @@
     box-shadow:
       var(--glass-highlight),
       var(--card-shadow);
-  }
-  .icon img {
-    width: 28px;
-    height: 28px;
   }
   .name {
     font-size: 0.8rem;

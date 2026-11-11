@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Favicon from './ui/Favicon.svelte';
   import Search from '@lucide/svelte/icons/search';
   import X from '@lucide/svelte/icons/x';
-  import { faviconUrl } from '$lib/favicon';
   import { search, type SearchTarget } from '$lib/search';
 
   let query = $state('');
@@ -55,7 +55,7 @@
         aria-label={e.label}
         onclick={() => choose(e.id)}
       >
-        <img src={faviconUrl(e.site, 32)} alt="" width="18" height="18" />
+        <Favicon url={e.site} size={18} />
       </button>
     {/each}
   </div>

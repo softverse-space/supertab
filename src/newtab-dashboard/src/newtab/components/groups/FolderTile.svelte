@@ -1,10 +1,10 @@
 <script lang="ts">
+  import Favicon from '../ui/Favicon.svelte';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import Folder from '@lucide/svelte/icons/folder';
   import FolderOpen from '@lucide/svelte/icons/folder-open';
   import { deleteFolder, isPinned, openAllInFolder, openFolderAsTabGroup, pinFolder } from '$lib/actions';
   import { getChildren, isFolder, type BookmarkNode } from '$lib/bookmarks';
-  import { faviconUrl } from '$lib/favicon';
   import type { GroupView } from '$lib/settings';
   import { bookmarks, ui } from '$lib/state.svelte';
   import { onTileDragEnd, onTileDragStart, tileDropHandlers } from './dnd';
@@ -50,7 +50,7 @@
     {#if view === 'cards'}
       <div class="stack">
         {#each icons as child (child.id)}
-          <img src={faviconUrl(child.url ?? '', 32)} alt="" />
+          <Favicon url={child.url ?? ''} size={30} />
         {:else}
           <span class="empty"><FolderOpen size={30} strokeWidth={1.5} /></span>
         {/each}
@@ -137,10 +137,6 @@
     grid-template-columns: repeat(2, 30px);
     place-content: center;
     gap: 10px;
-  }
-  .stack img {
-    width: 30px;
-    height: 30px;
   }
   .empty {
     grid-column: span 2;

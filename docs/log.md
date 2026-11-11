@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | spec F5, CLAUDE.md | Favicon so záložným písmenom domény; `_favicon/*` vo web_accessible_resources.
 - 2026-11-11 | ADR-0015, spec F1, store/, architecture, README, CLAUDE.md | Hľadanie ⌘K v strede stránky (overlay), prázdna paleta ukáže nedávne položky.
 - 2026-11-11 | ADR-0014, spec F1, store/, README | História prehliadania v palete hľadania (voliteľné oprávnenie `history`).
 - 2026-11-11 | spec F1, glossary | Farba skupiny: vlastný odtieň panela so záložkami.

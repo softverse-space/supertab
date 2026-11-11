@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { faviconUrl } from '$lib/favicon';
+  import Favicon from '../ui/Favicon.svelte';
   import { hostname, isHttpUrl } from '$lib/url';
   import Panel from '../ui/Panel.svelte';
   import AppWindow from '@lucide/svelte/icons/app-window';
@@ -54,7 +54,7 @@
       <li>
         <button onclick={() => restore(s)} title={s.tab?.url}>
           {#if s.tab}
-            <img src={faviconUrl(s.tab.url ?? '', 32)} alt="" width="16" height="16" />
+            <Favicon url={s.tab.url ?? ''} size={16} />
             <span class="title">{s.tab.title}</span>
             <span class="host">{hostname(s.tab.url ?? '')}</span>
           {:else if s.window}

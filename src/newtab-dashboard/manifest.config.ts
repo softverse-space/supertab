@@ -49,7 +49,8 @@ export default defineManifest({
   ],
   web_accessible_resources: [
     {
-      resources: ['src/overlay/index.html'],
+      // _favicon: newer Chrome versions check it for favicons shown inside the overlay iframe.
+      resources: ['src/overlay/index.html', '_favicon/*'],
       matches: ['<all_urls>'],
     },
   ],

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Favicon from './ui/Favicon.svelte';
   import CornerDownLeft from '@lucide/svelte/icons/corner-down-left';
   import Folder from '@lucide/svelte/icons/folder';
   import History from '@lucide/svelte/icons/history';
@@ -13,7 +14,6 @@
     type SearchEntry,
   } from '$lib/bookmarkSearch';
   import { getTree, onBookmarksChanged } from '$lib/bookmarks';
-  import { faviconUrl } from '$lib/favicon';
   import { hasHistoryPermission, loadHistory, relativeTime, requestHistoryPermission } from '$lib/history';
   import { hostname } from '$lib/url';
 
@@ -145,7 +145,7 @@
           onkeydown={() => undefined}
         >
           {#if hit.url}
-            <span class="icon"><img src={faviconUrl(hit.url, 32)} alt="" width="18" height="18" /></span>
+            <span class="icon"><Favicon url={hit.url} size={18} /></span>
           {:else}
             <span class="icon folder"><Folder size={18} /></span>
           {/if}
@@ -174,7 +174,7 @@
           onclick={(e) => open(hit, e.metaKey || e.ctrlKey)}
           onkeydown={() => undefined}
         >
-          <span class="icon"><img src={faviconUrl(hit.url, 32)} alt="" width="18" height="18" /></span>
+          <span class="icon"><Favicon url={hit.url} size={18} /></span>
           <span class="text">
             <span class="title">
               {#each highlight(hit.title, query) as part, k (k)}{#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
