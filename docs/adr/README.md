@@ -16,3 +16,4 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0010](0010-theme-and-photo-backgrounds.md) | Svetlý a tmavý režim, fotky na pozadie | Prijaté |
 | [0011](0011-design-system-v2.md) | Dizajn v2: farba z pozadia, ikony Lucide, štýl Chrome | Prijaté |
 | [0012](0012-previews-v2-and-bookmark-ux.md) | Náhľady v2 a práca s bookmarkami | Prijaté |
+| [0013](0013-global-search-shortcut.md) | Globálna skratka ⌘K pre hľadanie v bookmarkoch | Prijaté |

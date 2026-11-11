@@ -11,7 +11,7 @@ Osobný dashboard pre Chrome. Repozitár je monorepo. Prvá služba je Chrome ex
 - Správa bookmarkov z dashboardu: pridať, upraviť, presunúť (drag & drop), vymazať s „Vrátiť späť“.
 - Náhľady stránok (voliteľné): `og:image` pred prvou návštevou, screenshot po návšteve (bez prihlasovacích stránok), väčší náhľad pri podržaní myši.
 - Zobrazenie skupiny: karty, ikony alebo zoznam. Otvorenie priečinka ako skupiny kariet.
-- Rýchle hľadanie v bookmarkoch: ⌘K alebo `/`.
+- Rýchle hľadanie v bookmarkoch na ktorejkoľvek stránke: ⌘K (Windows: Ctrl+K). Skratku zmeníte v `chrome://extensions/shortcuts`.
 - Vyhľadávanie: predvolený vyhľadávač (Google) a YouTube.
 - Čas, dátum, slovenské meniny a štátne sviatky.
 - Widgety: Top Sites, počasie, kurzy mien (ECB), nedávno zatvorené karty, úlohy.

@@ -24,6 +24,12 @@
     bookmarks.start();
     previews.start(PREVIEW_MESSAGE);
     void groupFolders.load().then(() => settings.init());
+    // "#folder=<id>" opens a folder modal (link from the toolbar popup).
+    const folder = new URLSearchParams(location.hash.slice(1)).get('folder');
+    if (folder) {
+      ui.folderModal = folder;
+      history.replaceState(null, '', location.pathname);
+    }
     const onRemoved = (_id: string, info: { node: chrome.bookmarks.BookmarkTreeNode }) => handleNodeRemoved(info.node);
     chrome.bookmarks.onRemoved.addListener(onRemoved);
     const flush = () => void settings.flush();

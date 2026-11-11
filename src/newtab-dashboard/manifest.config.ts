@@ -17,6 +17,18 @@ export default defineManifest({
   chrome_url_overrides: {
     newtab: 'src/newtab/index.html',
   },
+  // The popup is the bookmark search. The global shortcut opens it on any page (B2).
+  action: {
+    default_title: 'Hľadať v bookmarkoch',
+    default_popup: 'src/popup/index.html',
+    default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },
+  },
+  commands: {
+    _execute_action: {
+      suggested_key: { default: 'Ctrl+K', mac: 'Command+K' },
+      description: 'Hľadať v bookmarkoch',
+    },
+  },
   background: {
     service_worker: 'src/background/index.ts',
     type: 'module',

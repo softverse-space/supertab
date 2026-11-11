@@ -24,6 +24,8 @@ Texty a odpovede pre formulár v Chrome Web Store Developer Dashboard.
 | `tabs` | voliteľné | Názvy a URL nedávno zatvorených kariet. Extension ho vypýta až po kliknutí na „Povoliť“ vo widgete. |
 | `<all_urls>` | voliteľné (host) | Náhľady stránok z bookmarkov: screenshot navštívenej stránky (`chrome.tabs.captureVisibleTab`) a `og:image` z HTML stránky (bez cookies). Extension ho vypýta až po zapnutí náhľadov. |
 
+Popup (`action`) a klávesová skratka (`commands`, predvolene ⌘K / Ctrl+K) nepotrebujú oprávnenie.
+
 ## Vzdialený kód
 Nie. Celý kód je v balíčku.
 

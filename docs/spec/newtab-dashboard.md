@@ -25,7 +25,8 @@ Extension nahradí stránku novej karty Chrome osobným dashboardom. Dashboard u
 12. Skupina má zobrazenie: karty s náhľadom, ikony alebo zoznam (menu skupiny). Modal priečinka má vlastný prepínač.
 13. Názvy sa zobrazujú skrátené: bez „Domov“/„Home“ a bez názvu webu na konci. Plný názov je v tooltipe (ADR-0012).
 14. „Otvoriť ako skupinu kariet“ otvorí odkazy priečinka ako skupinu kariet Chrome s názvom priečinka.
-15. Paleta ⌘K (alebo `/`) hľadá vo všetkých bookmarkoch. Enter otvorí stránku, ⌘Enter na novej karte, priečinok sa otvorí v modale.
+15. Paleta hľadá vo všetkých bookmarkoch. Enter otvorí stránku, ⌘Enter na novej karte, priečinok sa otvorí v modale.
+16. Paleta sa otvára globálnou skratkou ⌘K (Windows: Ctrl+K) na ktorejkoľvek stránke ako popup pri ikone extension. Na dashboarde sa otvorí v stránke. Na dashboarde funguje aj `/`. Skratka sa mení v `chrome://extensions/shortcuts` (ADR-0013).
 
 ### F2: Správa bookmarkov
 Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003).

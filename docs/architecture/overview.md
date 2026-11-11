@@ -5,6 +5,7 @@
 | Časť | Cesta | Úloha |
 |---|---|---|
 | Nová karta | `src/newtab/` | UI dashboardu (Svelte 5). |
+| Popup | `src/popup/` | Hľadanie v bookmarkoch cez globálnu skratku ⌘K (ADR-0013). |
 | Service worker | `src/background/` | Screenshoty pre náhľady (`previews.ts`). Listenery sa registrujú synchrónne pri štarte. |
 | Knižnica | `src/lib/` | Prístup k Chrome API a k úložiskám. UI nevolá Chrome API priamo. |
 
