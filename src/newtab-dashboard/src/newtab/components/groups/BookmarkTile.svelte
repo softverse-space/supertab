@@ -1,51 +1,66 @@
 <script lang="ts">
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { deleteBookmark } from '$lib/actions';
-  import { deletePreview } from '$lib/previews';
   import type { BookmarkNode } from '$lib/bookmarks';
   import { faviconUrl } from '$lib/favicon';
+  import { deletePreview } from '$lib/previews';
+  import type { GroupView } from '$lib/settings';
   import { previews, settings, ui } from '$lib/state.svelte';
+  import { displayTitle } from '$lib/titles';
   import { hostname } from '$lib/url';
-  import { onTileDragStart, tileDropHandlers } from './dnd';
+  import { onTileDragEnd, onTileDragStart, tileDropHandlers } from './dnd';
+  import { hoverPreview } from './HoverTrigger';
   import Thumb from './Thumb.svelte';
 
-  let { node }: { node: BookmarkNode } = $props();
+  let { node, view = 'cards' }: { node: BookmarkNode; view?: GroupView } = $props();
   const url = $derived(node.url ?? '');
-  let over = $state(false);
+  const title = $derived(displayTitle(node.title, url) || hostname(url));
+  const hint = $derived(ui.dropHint?.id === node.id ? ui.dropHint.pos : null);
 
-  // Dropping on a link places the dragged item before it.
   const drop = tileDropHandlers(
-    () => ({ parentId: node.parentId ?? '', index: node.index }),
-    (v) => (over = v),
+    () => node,
+    () => view,
   );
 
   function menu(event: MouseEvent) {
+    ui.hover = null;
     ui.openMenu(event, [
       { label: 'Otvoriť na novej karte', run: () => void chrome.tabs.create({ url, active: true }) },
       { label: 'Upraviť', run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
       { label: 'Kopírovať URL', run: () => void navigator.clipboard.writeText(url) },
       ...(settings.value.previews.enabled
-        ? [{ label: 'Obnoviť náhľad pri ďalšej návšteve', run: () => void deletePreview(url).then(() => previews.version++) }]
+        ? [{ label: 'Obnoviť náhľad', run: () => void deletePreview(url).then(() => previews.bump(url)) }]
         : []),
       { label: 'Vymazať', danger: true, run: () => void deleteBookmark(node) },
     ]);
   }
 </script>
 
-<div class="wrap" class:over role="listitem" {...drop}>
+<div class="wrap view-{view}" data-hint={hint} role="listitem" {...drop}>
   <a
-    class="card"
+    class="tile"
     href={url}
     title="{node.title}&#10;{url}"
     draggable="true"
     ondragstart={(e) => onTileDragStart(e, node)}
+    ondragend={onTileDragEnd}
     oncontextmenu={menu}
+    use:hoverPreview={{ url, title: node.title }}
   >
-    <Thumb {url} />
-    <span class="label">
-      <img src={faviconUrl(url, 32)} alt="" width="18" height="18" />
-      <span class="title">{node.title || hostname(url)}</span>
-    </span>
+    {#if view === 'cards'}
+      <Thumb {url} />
+      <span class="label">
+        <img src={faviconUrl(url, 32)} alt="" width="18" height="18" />
+        <span class="title">{title}</span>
+      </span>
+    {:else if view === 'icons'}
+      <span class="app-icon"><img src={faviconUrl(url, 64)} alt="" width="28" height="28" /></span>
+      <span class="title">{title}</span>
+    {:else}
+      <img src={faviconUrl(url, 32)} alt="" width="16" height="16" />
+      <span class="title">{title}</span>
+      <span class="host">{hostname(url)}</span>
+    {/if}
   </a>
   <button class="more" aria-label="Možnosti pre {node.title}" onclick={menu}><Ellipsis size={16} /></button>
 </div>
@@ -54,17 +69,23 @@
   .wrap {
     position: relative;
     min-width: 0;
-    border-radius: var(--tile-radius);
   }
-  .wrap.over {
-    box-shadow: -4px 0 0 var(--accent);
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+  .tile {
     color: inherit;
     text-decoration: none;
+    min-width: 0;
+    outline: none;
+  }
+  .title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* --- Cards ------------------------------------------------------------- */
+  .view-cards .tile {
+    display: flex;
+    flex-direction: column;
     border-radius: var(--tile-radius);
     overflow: hidden;
     background: var(--card-bg);
@@ -75,13 +96,12 @@
       transform 0.15s ease,
       box-shadow 0.15s ease;
   }
-  .card:hover,
-  .card:focus-visible {
+  .view-cards .tile:hover,
+  .view-cards .tile:focus-visible {
     transform: translateY(-2px);
     box-shadow:
       var(--card-shadow),
       0 0 0 1px var(--card-border-hover);
-    outline: none;
   }
   .label {
     display: flex;
@@ -94,11 +114,61 @@
     background: var(--card-label-bg);
     border-top: 1px solid var(--card-border);
   }
-  .title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+
+  /* --- Icons ------------------------------------------------------------- */
+  .view-icons .tile {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 10px 4px 8px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition: background 0.15s;
   }
+  .view-icons .tile:hover,
+  .view-icons .tile:focus-visible {
+    background: var(--hover);
+  }
+  .view-icons .title {
+    max-width: 100%;
+  }
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--card-label-bg);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--card-shadow);
+  }
+
+  /* --- List -------------------------------------------------------------- */
+  .view-list .tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 40px 0 10px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    transition: background 0.15s;
+  }
+  .view-list .tile:hover,
+  .view-list .tile:focus-visible {
+    background: var(--hover);
+  }
+  .host {
+    margin-left: auto;
+    padding-left: 12px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* --- Menu button ------------------------------------------------------- */
   .more {
     display: grid;
     place-items: center;
@@ -116,8 +186,53 @@
     opacity: 0;
     transition: opacity 0.12s;
   }
+  .view-icons .more {
+    top: 4px;
+    right: 4px;
+  }
+  .view-list .more {
+    top: 6px;
+    right: 6px;
+    background: none;
+    color: var(--text-muted);
+    backdrop-filter: none;
+  }
   .wrap:hover .more,
   .more:focus-visible {
     opacity: 1;
+  }
+
+  /* --- Drop indicator ---------------------------------------------------- */
+  .wrap[data-hint]::after {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px rgb(var(--accent-rgb) / 0.25);
+    pointer-events: none;
+  }
+  .wrap[data-hint='before']:not(.view-list)::after,
+  .wrap[data-hint='after']:not(.view-list)::after {
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+  }
+  .wrap[data-hint='before']:not(.view-list)::after {
+    left: -7px;
+  }
+  .wrap[data-hint='after']:not(.view-list)::after {
+    right: -7px;
+  }
+  .view-list[data-hint='before']::after,
+  .view-list[data-hint='after']::after {
+    left: 6px;
+    right: 6px;
+    height: 3px;
+  }
+  .view-list[data-hint='before']::after {
+    top: -2px;
+  }
+  .view-list[data-hint='after']::after {
+    bottom: -2px;
   }
 </style>

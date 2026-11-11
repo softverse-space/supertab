@@ -11,7 +11,7 @@ Platné od: 2026-11-11
 | Bookmarky | Bookmarky Chrome. Extension ich číta a mení len na pokyn používateľa. | Nikomu. Synchronizuje ich Chrome podľa nastavení účtu. |
 | Najnavštevovanejšie stránky (Top Sites) | Len sa zobrazia. Extension ich neukladá. | Nikomu. |
 | Nedávno zatvorené karty | Len sa zobrazia. Extension ich neukladá. | Nikomu. |
-| Náhľady stránok (screenshoty) | IndexedDB v prehliadači. | Nikomu. |
+| Náhľady stránok (screenshoty, og:image) | IndexedDB v prehliadači. | Nikomu. Pri zapnutých náhľadoch extension stiahne HTML stránok z bookmarkov a ich obrázok `og:image`, bez cookies. |
 | Nastavenia, rozloženie, úlohy | `chrome.storage` v prehliadači. Pri zapnutej synchronizácii aj v účte Chrome. | Google (synchronizácia Chrome), len ak ju používateľ zapne. |
 | Vlastný obrázok pozadia | IndexedDB v prehliadači. | Nikomu. |
 | Mesto pre počasie | `chrome.storage`. | Open-Meteo (súradnice mesta a vyhľadávaný názov mesta). |

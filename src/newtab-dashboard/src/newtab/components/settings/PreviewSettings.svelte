@@ -38,7 +38,7 @@
 
   async function clearAll() {
     await clearPreviews();
-    previews.version++;
+    previews.bump();
     toasts.push('Všetky náhľady sú vymazané.');
   }
 </script>

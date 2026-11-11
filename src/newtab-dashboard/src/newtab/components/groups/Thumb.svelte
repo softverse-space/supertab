@@ -1,8 +1,8 @@
 <script lang="ts">
   import { faviconUrl } from '$lib/favicon';
-  import { getPreview } from '$lib/previews';
+  import { getPreview, requestOgPreview } from '$lib/previews';
   import { previews, settings } from '$lib/state.svelte';
-  import { hostname, hueFor } from '$lib/url';
+  import { hostname, hueFor, urlKey } from '$lib/url';
 
   let { url }: { url: string } = $props();
 
@@ -11,7 +11,8 @@
   let loaded = $state(false);
 
   $effect(() => {
-    void previews.version;
+    void previews.all;
+    void previews.byUrl[urlKey(url)];
     const enabled = settings.value.previews.enabled;
     let objectUrl: string | undefined;
     let cancelled = false;
@@ -20,7 +21,11 @@
     if (enabled) {
       getPreview(url).then(
         (record) => {
-          if (cancelled || !record) return;
+          if (cancelled) return;
+          if (!record) {
+            requestOgPreview(url); // The service worker answers with "preview-updated".
+            return;
+          }
           objectUrl = URL.createObjectURL(record.blob);
           src = objectUrl;
         },

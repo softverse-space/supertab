@@ -8,9 +8,14 @@ export interface GridPos {
 
 export type WidgetType = 'topSites' | 'weather' | 'currency' | 'recentlyClosed' | 'todo';
 
+/** How a group shows its bookmarks (B1). */
+export type GroupView = 'cards' | 'icons' | 'list';
+
 export interface GroupItem {
   id: string;
   kind: 'group';
+  /** Missing = 'cards'. */
+  view?: GroupView;
   /** Bookmark folder id on this device. */
   folderId: string;
   /** Folder titles from the top-level folder down. Fallback key across devices (ADR-0003). */

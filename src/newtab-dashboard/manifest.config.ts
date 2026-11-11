@@ -21,7 +21,7 @@ export default defineManifest({
     service_worker: 'src/background/index.ts',
     type: 'module',
   },
-  permissions: ['bookmarks', 'topSites', 'favicon', 'storage', 'unlimitedStorage', 'sessions', 'search'],
+  permissions: ['bookmarks', 'topSites', 'favicon', 'storage', 'unlimitedStorage', 'sessions', 'search', 'tabGroups'],
   // Requested at runtime: "tabs" by the recently closed widget, <all_urls> by page previews (ADR-0004, ADR-0005).
   optional_permissions: ['tabs'],
   optional_host_permissions: ['<all_urls>'],

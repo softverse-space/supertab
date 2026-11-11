@@ -4,6 +4,9 @@
   import { resolveBackground } from '$lib/background';
   import { ACCENT_PRESETS, hsFromGradient, hsFromImage, NEUTRAL, snapHs, themeColorVars, type Hs } from '$lib/colors';
   import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+  import SearchIcon from '@lucide/svelte/icons/search';
+  import CommandPalette from './components/CommandPalette.svelte';
+  import HoverPreview from './components/groups/HoverPreview.svelte';
   import Settings from '@lucide/svelte/icons/settings';
   import { PREVIEW_MESSAGE } from '$lib/previews';
   import { bookmarks, groupFolders, previews, settings, ui } from '$lib/state.svelte';
@@ -137,6 +140,12 @@
 <div class="toolbar">
   <button
     class="icon-btn"
+    title="Hľadať v bookmarkoch (⌘K)"
+    aria-label="Hľadať v bookmarkoch"
+    onclick={() => (ui.paletteOpen = true)}><SearchIcon size={18} /></button
+  >
+  <button
+    class="icon-btn"
     class:active={ui.editMode}
     title="Upraviť rozloženie"
     aria-label="Upraviť rozloženie"
@@ -159,6 +168,8 @@
 </main>
 
 <FolderModal />
+<CommandPalette />
+<HoverPreview />
 <BookmarkDialog />
 <SettingsDrawer />
 <ContextMenu />

@@ -1,5 +1,6 @@
 /** Reactive app state (Svelte 5 runes). */
 import { onBookmarksChanged } from './bookmarks';
+import { urlKey } from './url';
 import type { BookmarkNode } from './bookmarks';
 import { type GroupItem, type Settings, defaultSettings, migrateSettings } from './settings';
 import { loadSettings, onValueChanged, saveSettings } from './storage';
@@ -94,15 +95,33 @@ export const bookmarks = new BookmarkSignal();
 
 /** Increments when previews change. Components reload previews when it changes. */
 class PreviewSignal {
+  /** Changes for every preview: counters, settings. */
   version = $state(0);
+  /** Changes per URL key: a card reloads only its own preview. */
+  byUrl = $state<Record<string, number>>({});
   #started = false;
+
   start(message: string): void {
     if (this.#started) return;
     this.#started = true;
-    chrome.runtime.onMessage.addListener((msg: { type?: string }) => {
-      if (msg?.type === message) this.version++;
+    chrome.runtime.onMessage.addListener((msg: { type?: string; url?: string }) => {
+      if (msg?.type === message) this.bump(msg.url);
     });
   }
+
+  /** Marks a preview as changed. Without a URL, all previews reload. */
+  bump(url?: string): void {
+    this.version++;
+    if (url) {
+      const key = urlKey(url);
+      this.byUrl[key] = (this.byUrl[key] ?? 0) + 1;
+    } else {
+      this.byUrl = {};
+      this.all++;
+    }
+  }
+
+  all = $state(0);
 }
 
 export const previews = new PreviewSignal();
@@ -118,8 +137,24 @@ export interface MenuItem {
   run: () => void;
 }
 
+export interface DropHint {
+  id: string;
+  pos: 'before' | 'after' | 'into';
+}
+
+export interface HoverPreviewState {
+  url: string;
+  title: string;
+  rect: DOMRect;
+}
+
 class UiState {
   editMode = $state(false);
+  paletteOpen = $state(false);
+  /** Where a dragged bookmark will land. One hint for the whole page. */
+  dropHint = $state<DropHint | null>(null);
+  /** Large preview shown after the pointer rests on a tile. */
+  hover = $state<HoverPreviewState | null>(null);
   settingsOpen = $state(false);
   /** Folder id shown in the folder modal. */
   folderModal = $state<string | null>(null);

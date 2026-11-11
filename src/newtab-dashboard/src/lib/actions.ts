@@ -14,6 +14,7 @@ import {
   type BookmarkNode,
 } from './bookmarks';
 import { isSyncEnabled } from './storage';
+import { hueFor } from './url';
 import { bottomRow, newId, WIDGET_DEFAULTS, type GroupItem, type WidgetType } from './settings';
 import { folderIdOf, groupFolders, settings, toasts, ui } from './state.svelte';
 
@@ -43,6 +44,24 @@ export function addWidget(widget: WidgetType): void {
   settings.update((s) => {
     s.items.push({ id: newId(), kind: 'widget', widget, grid: { x: 0, y: bottomRow(s.items), w: d.w, h: d.h } });
   });
+}
+
+const TAB_GROUP_COLORS = ['blue', 'cyan', 'green', 'yellow', 'orange', 'red', 'pink', 'purple', 'grey'] as const;
+
+/** Opens the links of a folder as a Chrome tab group named after the folder (B3). */
+export async function openFolderAsTabGroup(folderId: string, title: string): Promise<void> {
+  const links = (await getChildren(folderId)).filter((n) => !isFolder(n) && n.url);
+  if (!links.length) {
+    toasts.push('Priečinok nemá žiadne odkazy.');
+    return;
+  }
+  const tabs = [];
+  for (const link of links) tabs.push(await chrome.tabs.create({ url: link.url, active: false }));
+  const tabIds = tabs.flatMap((t) => (t.id === undefined ? [] : [t.id])) as [number, ...number[]];
+  const groupId = await chrome.tabs.group({ tabIds });
+  const color = TAB_GROUP_COLORS[hueFor(title) % TAB_GROUP_COLORS.length];
+  await chrome.tabGroups.update(groupId, { title, color, collapsed: false });
+  if (tabs[0]?.id !== undefined) await chrome.tabs.update(tabs[0].id, { active: true });
 }
 
 export async function openAllInFolder(folderId: string): Promise<void> {

@@ -8,6 +8,8 @@
     actions,
     children,
     bare = false,
+    drop,
+    highlight = false,
   }: {
     title: string;
     subtitle?: string;
@@ -15,10 +17,13 @@
     children: Snippet;
     /** Without the header: content only (e.g. Top Sites). */
     bare?: boolean;
+    /** Drag & drop handlers for the whole panel, including the header. */
+    drop?: { ondragover: (e: DragEvent) => void; ondragleave: (e: DragEvent) => void; ondrop: (e: DragEvent) => void };
+    highlight?: boolean;
   } = $props();
 </script>
 
-<section class="panel" class:glass={!bare} class:bare aria-label={title}>
+<section class="panel" class:glass={!bare} class:bare class:highlight aria-label={title} {...drop}>
   {#if !bare}
     <header>
       <h3 title={title}>{title}</h3>
@@ -35,6 +40,13 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .panel.highlight {
+    box-shadow:
+      var(--glass-highlight),
+      var(--panel-shadow),
+      0 0 0 2px var(--accent);
   }
   header {
     display: flex;

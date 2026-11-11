@@ -3,8 +3,9 @@
  * Shared by the new tab page and the service worker (same extension origin).
  */
 const DB_NAME = 'newtab-dashboard';
-const DB_VERSION = 1;
-export type StoreName = 'backgrounds' | 'previews';
+const DB_VERSION = 2;
+/** previewMisses: URLs without og:image, so they are not fetched again too soon. */
+export type StoreName = 'backgrounds' | 'previews' | 'previewMisses';
 
 let dbPromise: Promise<IDBDatabase> | undefined;
 
@@ -15,6 +16,7 @@ function openDb(): Promise<IDBDatabase> {
       const db = req.result;
       if (!db.objectStoreNames.contains('backgrounds')) db.createObjectStore('backgrounds');
       if (!db.objectStoreNames.contains('previews')) db.createObjectStore('previews');
+      if (!db.objectStoreNames.contains('previewMisses')) db.createObjectStore('previewMisses');
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);

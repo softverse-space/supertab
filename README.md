@@ -9,7 +9,9 @@ Osobný dashboard pre Chrome. Repozitár je monorepo. Prvá služba je Chrome ex
 - Pripnuté priečinky bookmarkov ako skupiny. Podpriečinok sa otvorí v modale s navigáciou.
 - Grid: panely sa dajú presúvať a meniť ich veľkosť (režim úprav „✎“).
 - Správa bookmarkov z dashboardu: pridať, upraviť, presunúť (drag & drop), vymazať s „Vrátiť späť“.
-- Náhľady stránok (voliteľné): screenshot pri návšteve stránky, uložený len v prehliadači.
+- Náhľady stránok (voliteľné): `og:image` pred prvou návštevou, screenshot po návšteve (bez prihlasovacích stránok), väčší náhľad pri podržaní myši.
+- Zobrazenie skupiny: karty, ikony alebo zoznam. Otvorenie priečinka ako skupiny kariet.
+- Rýchle hľadanie v bookmarkoch: ⌘K alebo `/`.
 - Vyhľadávanie: predvolený vyhľadávač (Google) a YouTube.
 - Čas, dátum, slovenské meniny a štátne sviatky.
 - Widgety: Top Sites, počasie, kurzy mien (ECB), nedávno zatvorené karty, úlohy.
@@ -55,6 +57,7 @@ Pri prvom otvorení sa Chrome opýta, či chcete ponechať zmenu novej karty. Kl
 | `favicon` | Ikony stránok. |
 | `storage`, `unlimitedStorage` | Nastavenia, náhľady, obrázok pozadia. |
 | `search` | Vyhľadávanie cez predvolený vyhľadávač. |
+| `tabGroups` | Otvorenie priečinka ako skupiny kariet. |
 | `tabs` (voliteľné) | Názvy zatvorených kariet. Extension ho vypýta vo widgete. |
 | `<all_urls>` (voliteľné) | Screenshoty pre náhľady. Extension ho vypýta po zapnutí náhľadov. |
 

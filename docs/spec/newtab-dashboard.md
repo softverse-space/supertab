@@ -22,6 +22,10 @@ Extension nahradí stránku novej karty Chrome osobným dashboardom. Dashboard u
 9. Modal má navigáciu (breadcrumb), napr. `Práca › Klienti › Softec`.
 10. Modal má tlačidlo „Pripnúť ako skupinu“.
 11. Odopnutie skupiny ju odstráni z dashboardu. Bookmarky zostanú.
+12. Skupina má zobrazenie: karty s náhľadom, ikony alebo zoznam (menu skupiny). Modal priečinka má vlastný prepínač.
+13. Názvy sa zobrazujú skrátené: bez „Domov“/„Home“ a bez názvu webu na konci. Plný názov je v tooltipe (ADR-0012).
+14. „Otvoriť ako skupinu kariet“ otvorí odkazy priečinka ako skupinu kariet Chrome s názvom priečinka.
+15. Paleta ⌘K (alebo `/`) hľadá vo všetkých bookmarkoch. Enter otvorí stránku, ⌘Enter na novej karte, priečinok sa otvorí v modale.
 
 ### F2: Správa bookmarkov
 Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003).
@@ -36,9 +40,11 @@ Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003)
 | Vymazať podpriečinok | len po potvrdení | `bookmarks.removeTree` |
 
 Pravidlá pre drag & drop:
-- Pustenie na odkaz: položka sa presunie **pred** tento odkaz.
-- Pustenie na dlaždicu podpriečinka: položka sa presunie **do** podpriečinka (na koniec).
-- Pustenie na voľné miesto skupiny alebo modalu: položka sa presunie na koniec priečinka.
+- Čiara vo farbe zvýraznenia ukazuje miesto vloženia.
+- Ľavá (v zozname horná) polovica dlaždice: položka sa vloží **pred** ňu, pravá (dolná) polovica: **za** ňu.
+- Stredná polovica dlaždice podpriečinka: položka sa presunie **do** podpriečinka (na koniec).
+- Pustenie na voľné miesto alebo na hlavičku skupiny: položka sa presunie na koniec priečinka.
+- Ostatné dlaždice sa na nové miesto plynulo posunú.
 - Pustenie odkazu z inej stránky alebo z adresného riadka: vznikne nový bookmark.
 - Priečinok nemožno presunúť do seba ani do svojho podpriečinka. Dashboard ukáže oznam.
 
@@ -61,9 +67,12 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Používateľ zapne náhľady v nastaveniach. Až vtedy si extension vypýta oprávnenie `<all_urls>`. Pri vypnutí extension oprávnenie vráti.
 - Service worker urobí screenshot, keď sa načíta alebo aktivuje karta so stránkou z bookmarkov alebo z Top Sites (ADR-0004).
 - Screenshot sa urobí 1,5 s po načítaní. Karta musí byť stále aktívna a okno nesmie byť minimalizované.
-- Náhľad má 480×300 px (WebP), zachytí hornú časť stránky a uloží sa do IndexedDB podľa normalizovanej URL.
+- Náhľad má 640×400 px (WebP), zachytí hornú časť stránky a uloží sa do IndexedDB podľa normalizovanej URL.
 - Náhľad starší ako 24 hodín sa pri ďalšej návšteve nahradí novým.
-- Bez náhľadu sa ukáže fallback dlaždica (favicon na farebnom pozadí).
+- Bez náhľadu sa ukáže fallback dlaždica (favicon v ikone).
+- Pred prvou návštevou sa použije `og:image` stránky, ak ho stránka má (HTML bez cookies). Screenshot ho neskôr nahradí (ADR-0012).
+- Prihlasovacia stránka (presmerovanie na inú doménu, login/SSO URL alebo titulok) sa nezachytí.
+- Po 600 ms nad dlaždicou sa ukáže väčší náhľad s URL a dátumom.
 - Kontextové menu odkazu má akciu „Obnoviť náhľad pri ďalšej návšteve“. Nastavenia majú „Vymazať všetky“.
 - Otvorená nová karta dostane správu `preview-updated` a náhľad ukáže hneď.
 

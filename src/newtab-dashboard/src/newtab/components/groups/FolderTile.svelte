@@ -1,15 +1,16 @@
 <script lang="ts">
+  import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import Folder from '@lucide/svelte/icons/folder';
   import FolderOpen from '@lucide/svelte/icons/folder-open';
-  import { deleteFolder, isPinned, openAllInFolder, pinFolder } from '$lib/actions';
+  import { deleteFolder, isPinned, openAllInFolder, openFolderAsTabGroup, pinFolder } from '$lib/actions';
   import { getChildren, isFolder, type BookmarkNode } from '$lib/bookmarks';
   import { faviconUrl } from '$lib/favicon';
+  import type { GroupView } from '$lib/settings';
   import { bookmarks, ui } from '$lib/state.svelte';
-  import { onTileDragStart, tileDropHandlers } from './dnd';
+  import { onTileDragEnd, onTileDragStart, tileDropHandlers } from './dnd';
 
-  let { node }: { node: BookmarkNode } = $props();
+  let { node, view = 'cards' }: { node: BookmarkNode; view?: GroupView } = $props();
   let children = $state<BookmarkNode[]>([]);
-  let over = $state(false);
 
   $effect(() => {
     void bookmarks.version;
@@ -17,17 +18,18 @@
   });
 
   const icons = $derived(children.filter((c) => !isFolder(c) && c.url).slice(0, 4));
+  const hint = $derived(ui.dropHint?.id === node.id ? ui.dropHint.pos : null);
 
-  // Dropping on a folder tile moves the item into the folder.
   const drop = tileDropHandlers(
-    () => ({ parentId: node.id }),
-    (v) => (over = v),
+    () => node,
+    () => view,
   );
 
   function menu(event: MouseEvent) {
     ui.openMenu(event, [
       { label: 'Otvoriť', run: () => (ui.folderModal = node.id) },
       ...(isPinned(node.id) ? [] : [{ label: 'Pripnúť ako skupinu', run: () => void pinFolder(node.id) }]),
+      { label: 'Otvoriť ako skupinu kariet', run: () => void openFolderAsTabGroup(node.id, node.title) },
       { label: 'Otvoriť všetky odkazy', run: () => void openAllInFolder(node.id) },
       { label: 'Premenovať', run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
       { label: 'Vymazať priečinok', danger: true, run: () => void deleteFolder(node, children.length) },
@@ -35,49 +37,82 @@
   }
 </script>
 
-<div class="wrap" class:over role="listitem" {...drop}>
+<div class="wrap view-{view}" data-hint={hint} role="listitem" {...drop}>
   <button
-    class="card"
+    class="tile"
     draggable="true"
     ondragstart={(e) => onTileDragStart(e, node)}
+    ondragend={onTileDragEnd}
     onclick={() => (ui.folderModal = node.id)}
     oncontextmenu={menu}
     title={node.title}
   >
-    <div class="stack">
-      {#each icons as child (child.id)}
-        <img src={faviconUrl(child.url ?? '', 32)} alt="" />
-      {:else}
-        <span class="empty"><FolderOpen size={30} strokeWidth={1.5} /></span>
-      {/each}
-    </div>
-    <span class="label">
+    {#if view === 'cards'}
+      <div class="stack">
+        {#each icons as child (child.id)}
+          <img src={faviconUrl(child.url ?? '', 32)} alt="" />
+        {:else}
+          <span class="empty"><FolderOpen size={30} strokeWidth={1.5} /></span>
+        {/each}
+      </div>
+      <span class="label">
+        <span class="folder-icon" aria-hidden="true"><Folder size={16} /></span>
+        <span class="title">{node.title}</span>
+        <span class="count">{children.length}</span>
+      </span>
+    {:else if view === 'icons'}
+      <span class="app-icon folder"><Folder size={26} strokeWidth={1.75} /></span>
+      <span class="title">{node.title}</span>
+    {:else}
       <span class="folder-icon" aria-hidden="true"><Folder size={16} /></span>
       <span class="title">{node.title}</span>
       <span class="count">{children.length}</span>
-    </span>
+      <ChevronRight size={16} class="chevron" />
+    {/if}
   </button>
 </div>
 
 <style>
   .wrap {
+    position: relative;
     min-width: 0;
-    border-radius: var(--tile-radius);
   }
-  .wrap.over .card {
-    box-shadow:
-      var(--card-shadow),
-      0 0 0 2px var(--accent);
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
+  .tile {
     width: 100%;
+    border: 0;
+    background: none;
     color: inherit;
     font: inherit;
     text-align: left;
     padding: 0;
     cursor: pointer;
+    min-width: 0;
+    outline: none;
+  }
+  .title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .folder-icon {
+    display: grid;
+    color: var(--accent);
+  }
+  .count {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap[data-hint='into'] .tile {
+    box-shadow: 0 0 0 2px var(--accent);
+    background: rgb(var(--accent-rgb) / 0.14);
+  }
+
+  /* --- Cards ------------------------------------------------------------- */
+  .view-cards .tile {
+    display: flex;
+    flex-direction: column;
     border-radius: var(--tile-radius);
     overflow: hidden;
     background: var(--card-bg);
@@ -88,29 +123,12 @@
       transform 0.15s ease,
       box-shadow 0.15s ease;
   }
-  .card:hover,
-  .card:focus-visible {
+  .view-cards .tile:hover,
+  .view-cards .tile:focus-visible {
     transform: translateY(-2px);
     box-shadow:
       var(--card-shadow),
       0 0 0 1px var(--card-border-hover);
-    outline: none;
-  }
-  .label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 11px;
-    font-size: 0.84rem;
-    font-weight: 500;
-    min-width: 0;
-    background: var(--card-label-bg);
-    border-top: 1px solid var(--card-border);
-  }
-  .title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .stack {
     aspect-ratio: 16 / 10;
@@ -130,13 +148,101 @@
     place-items: center;
     color: var(--text-muted);
   }
-  .folder-icon {
-    display: grid;
-    color: var(--accent);
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    min-width: 0;
+    background: var(--card-label-bg);
+    border-top: 1px solid var(--card-border);
   }
-  .count {
-    margin-left: auto;
+
+  /* --- Icons ------------------------------------------------------------- */
+  .view-icons .tile {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 10px 4px 8px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-align: center;
+    transition: background 0.15s;
+  }
+  .view-icons .tile:hover,
+  .view-icons .tile:focus-visible {
+    background: var(--hover);
+  }
+  .view-icons .title {
+    max-width: 100%;
+  }
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: rgb(var(--accent-rgb) / 0.14);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--card-shadow);
+  }
+
+  /* --- List -------------------------------------------------------------- */
+  .view-list .tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .view-list .tile:hover,
+  .view-list .tile:focus-visible {
+    background: var(--hover);
+  }
+  .view-list :global(.chevron) {
     color: var(--text-muted);
-    font-weight: 400;
+  }
+
+  /* --- Drop indicator (before/after) ------------------------------------- */
+  .wrap[data-hint='before']::after,
+  .wrap[data-hint='after']::after {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .wrap:not(.view-list)[data-hint='before']::after,
+  .wrap:not(.view-list)[data-hint='after']::after {
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+  }
+  .wrap:not(.view-list)[data-hint='before']::after {
+    left: -7px;
+  }
+  .wrap:not(.view-list)[data-hint='after']::after {
+    right: -7px;
+  }
+  .view-list[data-hint='before']::after,
+  .view-list[data-hint='after']::after {
+    left: 6px;
+    right: 6px;
+    height: 3px;
+  }
+  .view-list[data-hint='before']::after {
+    top: -2px;
+  }
+  .view-list[data-hint='after']::after {
+    bottom: -2px;
   }
 </style>
