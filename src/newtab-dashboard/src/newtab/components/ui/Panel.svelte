@@ -10,6 +10,7 @@
     bare = false,
     drop,
     highlight = false,
+    vars,
   }: {
     title: string;
     subtitle?: string;
@@ -20,12 +21,17 @@
     /** Drag & drop handlers for the whole panel, including the header. */
     drop?: { ondragover: (e: DragEvent) => void; ondragleave: (e: DragEvent) => void; ondrop: (e: DragEvent) => void };
     highlight?: boolean;
+    /** CSS variables for this panel only, e.g. the color of a group. */
+    vars?: Record<string, string>;
   } = $props();
+
+  const style = $derived(vars ? Object.entries(vars).map(([k, v]) => `${k}: ${v}`).join('; ') : undefined);
 </script>
 
-<section class="panel" class:glass={!bare} class:bare class:highlight aria-label={title} {...drop}>
+<section class="panel" class:glass={!bare} class:bare class:highlight class:colored={!!vars} aria-label={title} {style} {...drop}>
   {#if !bare}
     <header>
+      {#if vars}<span class="dot" aria-hidden="true"></span>{/if}
       <h3 title={title}>{title}</h3>
       {#if subtitle}<span class="sub">{subtitle}</span>{/if}
       <div class="actions">{@render actions?.()}</div>
@@ -54,6 +60,21 @@
     gap: 8px;
     padding: 14px 12px 4px 20px;
     min-height: 46px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.22);
+  }
+  /* A colored group: a soft glow of its color at the top edge. */
+  .panel.colored {
+    background:
+      radial-gradient(140% 90% at 0% 0%, rgb(var(--accent-rgb) / 0.3), transparent 65%),
+      var(--noise),
+      var(--glass-bg);
   }
   h3 {
     margin: 0;

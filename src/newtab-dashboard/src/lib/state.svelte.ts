@@ -148,8 +148,18 @@ export interface HoverPreviewState {
   rect: DOMRect;
 }
 
+export interface ColorPickerState {
+  x: number;
+  y: number;
+  value: string | undefined;
+  pick: (color: string | undefined) => void;
+}
+
 class UiState {
   editMode = $state(false);
+  /** Resolved theme of the page (light or dark). */
+  theme = $state<'light' | 'dark'>('dark');
+  colorPicker = $state<ColorPickerState | null>(null);
   paletteOpen = $state(false);
   /** Where a dragged bookmark will land. One hint for the whole page. */
   dropHint = $state<DropHint | null>(null);

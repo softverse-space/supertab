@@ -19,3 +19,4 @@ Pre jednu vec používajte vždy ten istý pojem.
 | **Panel** | Jedna položka na gride: skupina alebo widget. |
 | **Cesta priečinka** (`folderPath`) | Názvy priečinkov od najvyššej úrovne po priečinok skupiny. Slúži na nájdenie priečinka na inom zariadení. |
 | **Synchronizácia** | Ukladanie nastavení do `chrome.storage.sync` cez účet Chrome. Je voliteľná. |
+| **Farba skupiny** | Vlastná farba panela skupiny. Tónuje jej pozadie, karty a zvýraznenie. |

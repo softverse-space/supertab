@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { snapHs, dominantHs, hslToRgb, hsFromGradient, rgbToHs, themeColorVars } from './colors';
+import { groupColorVars, snapHs, dominantHs, hslToRgb, hsFromGradient, rgbToHs, themeColorVars } from './colors';
 
 describe('colors', () => {
   it('converts between HSL and RGB', () => {
@@ -22,5 +22,11 @@ describe('colors', () => {
     expect(snapHs({ h: 61, s: 40 }).h).toBe(28);
     expect(snapHs({ h: 200, s: 40 }).h).toBe(187);
     expect(snapHs({ h: 200, s: 5 }).s).toBe(0);
+  });
+  it('builds group color variables for both themes', () => {
+    const dark = groupColorVars({ h: 140, s: 55 }, 'dark');
+    const light = groupColorVars({ h: 140, s: 55 }, 'light');
+    expect(dark['--glass-rgb']).not.toBe(light['--glass-rgb']);
+    expect(dark['--accent']).toMatch(/^rgb\(/);
   });
 });

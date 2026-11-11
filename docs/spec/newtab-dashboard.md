@@ -27,6 +27,7 @@ Extension nahradí stránku novej karty Chrome osobným dashboardom. Dashboard u
 14. „Otvoriť ako skupinu kariet“ otvorí odkazy priečinka ako skupinu kariet Chrome s názvom priečinka.
 15. Paleta hľadá vo všetkých bookmarkoch. Enter otvorí stránku, ⌘Enter na novej karte, priečinok sa otvorí v modale.
 16. Paleta sa otvára globálnou skratkou ⌘K (Windows: Ctrl+K) na ktorejkoľvek stránke ako popup pri ikone extension. Na dashboarde sa otvorí v stránke. Na dashboarde funguje aj `/`. Skratka sa mení v `chrome://extensions/shortcuts` (ADR-0013).
+17. Skupina môže mať vlastnú farbu (menu skupiny › „Farba skupiny…“): 11 farieb alebo bez farby (`GroupItem.color`). Farba tónuje pozadie panela, karty, okraj a zvýraznenie v skupine. Pri názve skupiny je farebná bodka. Farebný panel je o niečo menej priehľadný, aby farba bola vidieť aj na pestrej fotke. Funguje vo svetlom aj tmavom režime.
 
 ### F2: Správa bookmarkov
 Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003).

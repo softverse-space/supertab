@@ -129,3 +129,34 @@ export function themeColorVars(hs: Hs, theme: ThemeName, tintHs: Hs = hs): Recor
     '--accent-contrast': `rgb(${contrast.join(' ')})`,
   };
 }
+
+/** Extra colors for groups, in addition to the accent presets. */
+export const GROUP_COLORS: { id: string; label: string; hs: Hs }[] = [
+  ...ACCENT_PRESETS,
+  { id: 'red', label: 'Červená', hs: { h: 4, s: 75 } },
+  { id: 'brown', label: 'Hnedá', hs: { h: 25, s: 35 } },
+  { id: 'slate', label: 'Bridlicová', hs: { h: 215, s: 18 } },
+];
+
+export function findGroupColor(id: string | undefined): Hs | undefined {
+  return id ? GROUP_COLORS.find((c) => c.id === id)?.hs : undefined;
+}
+
+/**
+ * CSS variables for a colored group panel. The tint is stronger than the page tint,
+ * so the group stands out, and the accent of the panel takes the group color.
+ */
+export function groupColorVars(hs: Hs, theme: ThemeName): Record<string, string> {
+  const s = Math.min(hs.s, 75);
+  const glass = theme === 'dark' ? hslToRgb(hs.h, s * 0.85, 21) : hslToRgb(hs.h, s, 88);
+  const accent = theme === 'dark' ? hslToRgb(hs.h, Math.max(s, 45), 74) : hslToRgb(hs.h, Math.max(s, 65), 42);
+  return {
+    '--glass-rgb': glass.join(' '),
+    '--accent': `rgb(${accent.join(' ')})`,
+    '--accent-rgb': accent.join(' '),
+    '--accent-contrast': theme === 'dark' ? `rgb(${hslToRgb(hs.h, 30, 10).join(' ')})` : '#ffffff',
+    '--glass-border': `rgb(${accent.join(' ')} / ${theme === 'dark' ? 0.35 : 0.45})`,
+    // A colored panel is a bit more opaque, so its color wins over a busy photo.
+    '--glass-bg': 'rgb(var(--glass-rgb) / min(0.92, calc(var(--glass-alpha) + 0.18)))',
+  };
+}

@@ -16,6 +16,8 @@ export interface GroupItem {
   kind: 'group';
   /** Missing = 'cards'. */
   view?: GroupView;
+  /** Color of the group panel: an accent preset id from src/lib/colors.ts. Missing = no own color. */
+  color?: string;
   /** Bookmark folder id on this device. */
   folderId: string;
   /** Folder titles from the top-level folder down. Fallback key across devices (ADR-0003). */

@@ -2,6 +2,7 @@
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { openAllInFolder, openFolderAsTabGroup, removeItem } from '$lib/actions';
   import { getChildren, getNode, type BookmarkNode } from '$lib/bookmarks';
+  import { findGroupColor, groupColorVars } from '$lib/colors';
   import type { GroupItem, GroupView } from '$lib/settings';
   import { bookmarks, folderIdOf, settings, ui } from '$lib/state.svelte';
   import Panel from '../ui/Panel.svelte';
@@ -17,6 +18,17 @@
   const folderId = $derived(folderIdOf(item));
   const view = $derived<GroupView>(item.view ?? 'cards');
   const title = $derived(folder?.title ?? item.folderPath.at(-1) ?? 'Priečinok');
+  const colorVars = $derived.by(() => {
+    const hs = findGroupColor(item.color);
+    return hs ? groupColorVars(hs, ui.theme) : undefined;
+  });
+
+  function setColor(color: string | undefined) {
+    settings.update((s) => {
+      const it = s.items.find((i) => i.id === item.id);
+      if (it?.kind === 'group') it.color = color;
+    });
+  }
 
   $effect(() => {
     void bookmarks.version;
@@ -54,6 +66,10 @@
     ui.openMenu(event, [
       { label: 'Pridať odkaz', run: () => (ui.bookmarkDialog = { mode: 'add', parentId: folderId }) },
       { label: 'Nový podpriečinok', run: () => (ui.bookmarkDialog = { mode: 'addFolder', parentId: folderId }) },
+      {
+        label: 'Farba skupiny…',
+        run: () => (ui.colorPicker = { x: event.clientX, y: event.clientY, value: item.color, pick: setColor }),
+      },
       ...VIEWS.filter((v) => v.id !== view).map((v) => ({ label: `Zobraziť: ${v.label}`, run: () => setView(v.id) })),
       { label: 'Otvoriť ako skupinu kariet', run: () => void openFolderAsTabGroup(folderId, title) },
       { label: 'Otvoriť všetky odkazy', run: () => void openAllInFolder(folderId) },
@@ -63,7 +79,13 @@
   }
 </script>
 
-<Panel {title} subtitle={missing ? undefined : String(children.length)} drop={missing ? undefined : drop} highlight={over}>
+<Panel
+  {title}
+  subtitle={missing ? undefined : String(children.length)}
+  drop={missing ? undefined : drop}
+  highlight={over}
+  vars={colorVars}
+>
   {#snippet actions()}
     <button class="icon-btn" aria-label="Menu skupiny" onclick={menu}><Ellipsis size={18} /></button>
   {/snippet}

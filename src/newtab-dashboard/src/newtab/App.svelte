@@ -7,6 +7,7 @@
   import SearchIcon from '@lucide/svelte/icons/search';
   import CommandPalette from './components/CommandPalette.svelte';
   import HoverPreview from './components/groups/HoverPreview.svelte';
+  import ColorPicker from './components/ui/ColorPicker.svelte';
   import Settings from '@lucide/svelte/icons/settings';
   import { PREVIEW_MESSAGE } from '$lib/previews';
   import { bookmarks, groupFolders, previews, settings, ui } from '$lib/state.svelte';
@@ -89,6 +90,7 @@
 
   $effect(() => {
     document.documentElement.dataset.theme = theme;
+    ui.theme = theme;
     try {
       localStorage.setItem('theme', theme);
     } catch {
@@ -179,6 +181,7 @@
 <BookmarkDialog />
 <SettingsDrawer />
 <ContextMenu />
+<ColorPicker />
 <ConfirmDialog />
 <Toasts />
 
