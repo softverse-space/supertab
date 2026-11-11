@@ -22,3 +22,5 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0016](0016-palette-handoff-by-tab-id.md) | Odovzdanie ⌘K dashboardu podľa ID karty | Prijaté |
 | [0017](0017-wider-grid-and-ui-scale.md) | Širší grid (14 stĺpcov) a veľkosť rozhrania | Prijaté |
 | [0018](0018-search-field-morphs-into-palette.md) | Vyhľadávacie pole sa mení na paletu | Prijaté |
+| [0019](0019-weather-widget-v2.md) | Widget počasia v2: obsah podľa veľkosti a farby počasia | Prijaté |
+| [0020](0020-screen-time-widget.md) | Widget Čas na webe: meranie aktívneho času | Prijaté |

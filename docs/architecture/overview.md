@@ -7,7 +7,7 @@
 | Nová karta | `src/newtab/` | UI dashboardu (Svelte 5). |
 | Popup | `src/popup/` | Cieľ skratky ⌘K. Rozhodne, kde sa hľadanie otvorí (ADR-0013, ADR-0015). |
 | Overlay | `src/overlay/` | Hľadanie v strede bežnej stránky (iframe, ADR-0015). |
-| Service worker | `src/background/` | Screenshoty pre náhľady (`previews.ts`). Listenery sa registrujú synchrónne pri štarte. |
+| Service worker | `src/background/` | Screenshoty pre náhľady (`previews.ts`), meranie aktívneho času (`screenTime.ts`, ADR-0020). Listenery sa registrujú synchrónne pri štarte. |
 | Knižnica | `src/lib/` | Prístup k Chrome API a k úložiskám. UI nevolá Chrome API priamo. |
 
 ## Moduly v `src/lib/`
@@ -21,6 +21,7 @@
 | `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
 | `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
 | `cache.ts`, `weather.ts`, `currency.ts` | Sieťové dáta widgetov a ich cache (ADR-0008). |
+| `screenTime.ts` | Aktívny čas: denné záznamy v IndexedDB, súhrn pre widget (ADR-0020). Používa ho aj service worker. |
 | `previews.ts` | Náhľady stránok: čítanie, zápis, oprávnenie (ADR-0004). Používa ho aj service worker. |
 | `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
 | `favicon.ts`, `url.ts`, `search.ts` | Favicony, práca s URL, vyhľadávanie. |
@@ -43,6 +44,8 @@
 | Cache počasia a kurzov | `chrome.storage.local` (`cache:*`) | Dáta zariadenia, nesynchronizujú sa. |
 | Príznak sync, mapa `groupFolderIds` | `chrome.storage.local` | Dáta zariadenia (ADR-0009). |
 | Pozadie, náhľady | IndexedDB | Veľké binárne dáta, `unlimitedStorage`. |
+| Aktívny čas po dňoch | IndexedDB (`screenTime`) | Zápis každú minútu, 90 dní (ADR-0020). |
+| Otvorený úsek merania | `chrome.storage.session` | Prežije ukončenie service workera (ADR-0020). |
 
 ## Tok dát pri otvorení novej karty
 

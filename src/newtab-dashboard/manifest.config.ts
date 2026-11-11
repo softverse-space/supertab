@@ -35,6 +35,7 @@ export default defineManifest({
   },
   // activeTab + scripting: the ⌘K search opens in the middle of the current page (ADR-0015).
   // Both give access only to the tab where the user pressed the shortcut, and show no install warning.
+  // idle + alarms: the screen time widget measures active time (ADR-0020). No install warning.
   permissions: [
     'bookmarks',
     'topSites',
@@ -46,6 +47,8 @@ export default defineManifest({
     'tabGroups',
     'activeTab',
     'scripting',
+    'idle',
+    'alarms',
   ],
   web_accessible_resources: [
     {
@@ -54,7 +57,7 @@ export default defineManifest({
       matches: ['<all_urls>'],
     },
   ],
-  // Requested at runtime: "tabs" by the recently closed widget, "history" by the search palette,
+  // Requested at runtime: "tabs" by the recently closed and screen time widgets, "history" by the search palette,
   // <all_urls> by page previews (ADR-0004, ADR-0005, ADR-0014).
   optional_permissions: ['tabs', 'history'],
   optional_host_permissions: ['<all_urls>'],
