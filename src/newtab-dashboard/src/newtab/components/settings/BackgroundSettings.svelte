@@ -72,18 +72,6 @@
   />
 </label>
 
-<label class="field">
-  <span>Rozmazanie panelov: {settings.value.glassBlur} px</span>
-  <input
-    type="range"
-    min="0"
-    max="48"
-    step="2"
-    value={settings.value.glassBlur}
-    oninput={(e) => settings.update((s) => (s.glassBlur = Number(e.currentTarget.value)))}
-  />
-</label>
-
 <style>
   .presets {
     display: flex;

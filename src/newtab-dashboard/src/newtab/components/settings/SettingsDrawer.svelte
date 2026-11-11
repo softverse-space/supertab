@@ -3,6 +3,7 @@
   import { WIDGET_DEFAULTS, type WidgetType } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
   import { AVAILABLE_WIDGETS } from '../widgets/registry';
+  import AppearanceSettings from './AppearanceSettings.svelte';
   import BackgroundSettings from './BackgroundSettings.svelte';
   import FolderPicker from './FolderPicker.svelte';
   import PreviewSettings from './PreviewSettings.svelte';
@@ -41,6 +42,11 @@
     <section>
       <h3>Náhľady stránok</h3>
       <PreviewSettings />
+    </section>
+
+    <section>
+      <h3>Vzhľad</h3>
+      <AppearanceSettings />
     </section>
 
     <section>

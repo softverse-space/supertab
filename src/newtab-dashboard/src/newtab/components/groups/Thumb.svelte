@@ -44,12 +44,12 @@
   .thumb {
     position: relative;
     aspect-ratio: 16 / 10;
-    border-radius: 10px;
     overflow: hidden;
     display: grid;
     place-items: center;
-    background: linear-gradient(145deg, hsl(var(--hue) 35% 32%), hsl(var(--hue) 40% 18%));
-    border: 1px solid var(--glass-border);
+    background:
+      radial-gradient(circle at 50% 45%, hsl(var(--hue) 35% 45% / 0.35), transparent 70%),
+      rgb(255 255 255 / 0.05);
   }
   .shot {
     position: absolute;
@@ -60,8 +60,8 @@
     object-position: top;
   }
   .fallback-icon {
-    width: 36px;
-    height: 36px;
-    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.4));
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35));
   }
 </style>

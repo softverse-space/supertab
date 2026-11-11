@@ -74,9 +74,12 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Google: `chrome.search.query` (predvolený vyhľadávač používateľa).
 - YouTube: presmerovanie na `youtube.com/results?search_query=…`.
 
-### F7: Pozadie
+### F7: Pozadie a vzhľad
 - Päť farebných gradientov, vlastný obrázok (uložený v IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
-- Stmavenie pozadia (0 až 80 %) a rozmazanie panelov (0 až 48 px).
+- Stmavenie pozadia (0 až 80 %).
+- Nastavenia › Vzhľad (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.
+- Karta odkazu: náhľad hore a pod ním lišta s ikonou a názvom, celé ako jedna zaoblená karta s tieňom. Karta podpriečinka má rovnaký tvar.
+- Scrollbary sú skryté. Ukážu sa, až keď je myš nad oblasťou, ktorá sa posúva.
 
 ### F8: Dátum, čas a meniny
 - Čas, dátum v slovenčine, meniny podľa slovenského kalendára.

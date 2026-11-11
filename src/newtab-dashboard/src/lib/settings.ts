@@ -38,6 +38,17 @@ export interface WeatherLocation {
   longitude: number;
 }
 
+export interface Appearance {
+  /** Opacity of the panel background, 0 to 0.9. */
+  panelOpacity: number;
+  /** Shadow strength of panels and cards, 0 to 1. */
+  shadow: number;
+  /** Corner radius of panels in px. */
+  panelRadius: number;
+  /** Corner radius of bookmark cards in px. */
+  tileRadius: number;
+}
+
 export interface Settings {
   version: 1;
   items: DashboardItem[];
@@ -46,6 +57,7 @@ export interface Settings {
   backgroundDim: number;
   /** Blur of glass panels in px. */
   glassBlur: number;
+  appearance: Appearance;
   previews: { enabled: boolean };
   weather: WeatherLocation | null;
   currency: { symbols: string[] };
@@ -84,6 +96,7 @@ export function defaultSettings(): Settings {
     background: { kind: 'gradient', preset: 'forest' },
     backgroundDim: 0.25,
     glassBlur: 24,
+    appearance: { panelOpacity: 0.4, shadow: 0.45, panelRadius: 20, tileRadius: 14 },
     previews: { enabled: false },
     weather: null,
     currency: { symbols: ['USD', 'CZK', 'HUF', 'PLN', 'GBP'] },
@@ -121,6 +134,7 @@ export function migrateSettings(raw: unknown): Settings {
     version: 1,
     items: Array.isArray(raw.items) ? raw.items.filter(isItem) : base.items,
     previews: { ...base.previews, ...(isObject(raw.previews) ? raw.previews : {}) },
+    appearance: { ...base.appearance, ...(isObject(raw.appearance) ? raw.appearance : {}) },
     currency: { ...base.currency, ...(isObject(raw.currency) ? raw.currency : {}) },
     topSites: { ...base.topSites, ...(isObject(raw.topSites) ? raw.topSites : {}) },
   };

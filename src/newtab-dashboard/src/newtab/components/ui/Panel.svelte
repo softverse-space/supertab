@@ -44,8 +44,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 14px 6px 16px;
-    min-height: 40px;
+    padding: 14px 14px 6px 18px;
+    min-height: 44px;
   }
   h3 {
     margin: 0;
@@ -67,6 +67,6 @@
   .content {
     flex: 1;
     overflow: auto;
-    padding: 6px 14px 14px;
+    padding: 6px 18px 18px;
   }
 </style>

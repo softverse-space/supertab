@@ -33,7 +33,7 @@
 
 <div class="wrap" class:over role="listitem" {...drop}>
   <a
-    class="tile"
+    class="card"
     href={url}
     title="{node.title}&#10;{url}"
     draggable="true"
@@ -42,7 +42,7 @@
   >
     <Thumb {url} />
     <span class="label">
-      <img src={faviconUrl(url, 16)} alt="" width="14" height="14" />
+      <img src={faviconUrl(url, 32)} alt="" width="18" height="18" />
       <span class="title">{node.title || hostname(url)}</span>
     </span>
   </a>
@@ -53,31 +53,45 @@
   .wrap {
     position: relative;
     min-width: 0;
-    border-radius: 12px;
+    border-radius: var(--tile-radius);
   }
   .wrap.over {
-    box-shadow: -3px 0 0 var(--accent);
+    box-shadow: -4px 0 0 var(--accent);
   }
-  .tile {
-    display: grid;
-    gap: 6px;
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     color: inherit;
     text-decoration: none;
-    border-radius: 12px;
-    padding: 4px;
-    min-width: 0;
+    border-radius: var(--tile-radius);
+    overflow: hidden;
+    background: rgb(28 30 34 / 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: var(--card-shadow);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
   }
-  .tile:hover,
-  .tile:focus-visible {
-    background: var(--hover);
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--card-shadow),
+      0 0 0 1px rgb(255 255 255 / 0.14);
     outline: none;
   }
   .label {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 8px;
+    padding: 9px 11px;
+    font-size: 0.84rem;
+    font-weight: 500;
     min-width: 0;
+    background: rgb(255 255 255 / 0.09);
+    border-top: 1px solid rgb(255 255 255 / 0.07);
   }
   .title {
     white-space: nowrap;
@@ -92,7 +106,8 @@
     height: 26px;
     border-radius: 8px;
     border: 0;
-    background: rgb(0 0 0 / 0.55);
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(8px);
     color: #fff;
     cursor: pointer;
     opacity: 0;

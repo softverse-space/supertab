@@ -38,10 +38,9 @@
 <style>
   .tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
-    gap: 8px;
-    min-height: 100%;
-    border-radius: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    gap: 14px;
+    border-radius: var(--tile-radius);
     transition: background 0.15s;
   }
   .tiles.over {
@@ -50,10 +49,9 @@
     outline-offset: 2px;
   }
   .add {
-    aspect-ratio: 16 / 10;
-    margin: 4px;
-    border-radius: 10px;
-    border: 1px dashed var(--glass-border);
+    min-height: 96px;
+    border-radius: var(--tile-radius);
+    border: 1px dashed rgb(255 255 255 / 0.16);
     background: none;
     color: var(--text-muted);
     font-size: 1.6rem;

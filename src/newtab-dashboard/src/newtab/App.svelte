@@ -42,6 +42,11 @@
     const root = document.documentElement.style;
     root.setProperty('--bg-dim', String(settings.value.backgroundDim));
     root.setProperty('--glass-blur', `${settings.value.glassBlur}px`);
+    const a = settings.value.appearance;
+    root.setProperty('--glass-alpha', String(a.panelOpacity));
+    root.setProperty('--shadow', String(a.shadow));
+    root.setProperty('--radius', `${a.panelRadius}px`);
+    root.setProperty('--tile-radius', `${a.tileRadius}px`);
   });
 
   $effect(() => {
