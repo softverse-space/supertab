@@ -14,7 +14,7 @@
 |---|---|
 | `settings.ts` | Model nastavení, predvolené hodnoty, migrácia (ADR-0006). Bez Chrome API. |
 | `storage.ts` | Čítanie a zápis do `chrome.storage` (local alebo sync). |
-| `state.svelte.ts` | Reaktívny stav: nastavenia, signál zmien bookmarkov, stav UI, oznamy (toasts). |
+| `state.svelte.ts` | Reaktívny stav: nastavenia, mapa priečinkov skupín (`folderIdOf`), signály zmien bookmarkov a náhľadov, stav UI, oznamy. |
 | `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku. |
 | `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
 | `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
@@ -39,6 +39,7 @@
 | Bookmarky a priečinky | Chrome bookmarks | Jediný zdroj pravdy (ADR-0003). |
 | Nastavenia, pripnuté skupiny, grid, úlohy | `chrome.storage.local` alebo `sync` | Malé dáta. Prístup len cez `lib/storage.ts`. |
 | Cache počasia a kurzov | `chrome.storage.local` (`cache:*`) | Dáta zariadenia, nesynchronizujú sa. |
+| Príznak sync, mapa `groupFolderIds` | `chrome.storage.local` | Dáta zariadenia (ADR-0009). |
 | Pozadie, náhľady | IndexedDB | Veľké binárne dáta, `unlimitedStorage`. |
 
 ## Tok dát pri otvorení novej karty
@@ -54,3 +55,10 @@ Chrome otvorí novú kartu
 
 ## Monorepo
 Každá služba je samostatný npm workspace v `src/<názov>/` (ADR-0001).
+
+## Skripty v `src/newtab-dashboard/scripts/`
+
+| Skript | Úloha |
+|---|---|
+| `generate-icons.mjs` | Vygeneruje ikony do `public/icons/` (`npm run icons`). Bez závislostí. |
+| `package.mjs` | Zabalí `dist/` do `release/newtab-dashboard-<verzia>.zip` (`npm run package`). Potrebuje príkaz `zip`. |

@@ -1,6 +1,6 @@
 # Špecifikácia: Newtab Dashboard
 
-- **Stav:** vo vývoji (fázy 1 až 4 hotové)
+- **Stav:** fázy 1 až 5 hotové lokálne (verzia 0.9.0), čaká na test používateľom a nahratie na remote
 - **Služba:** `src/newtab-dashboard`
 - **Posledná zmena:** 2026-11-11
 
@@ -103,17 +103,23 @@ Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Un
 - Dashboard sa vykreslí okamžite. Sieťové dáta sa načítajú až po prvom vykreslení.
 - Oprávnenia sú minimálne (ADR-0005).
 - Inštalácia: zatiaľ „unpacked“. Kód je pripravený na Chrome Web Store.
-- Synchronizácia medzi zariadeniami: nie v MVP. `GroupItem.folderPath` (pole názvov priečinkov) je pripravený ako náhradný kľúč, lebo ID bookmarkov sú na každom zariadení iné.
+- Synchronizácia medzi zariadeniami je voliteľná (Nastavenia › Synchronizácia, ADR-0009).
 
 ## Fázy
 1. **MVP:** nová karta, pozadie, hodiny, dátum, meniny, vyhľadávanie, pripnuté skupiny s faviconmi, modal priečinka, Top Sites.
 2. **Grid a správa:** drag a resize skupín, správa bookmarkov (F2), nastavenia.
 3. **Náhľady:** screenshoty, IndexedDB, fallback.
 4. **Widgety:** počasie, nedávno zatvorené karty, kurzy, poznámky.
-5. **Sync a Web Store:** `storage.sync`, ikony, privacy policy, zverejnenie.
+5. **Sync a Web Store:** `storage.sync`, ikony, balíček `npm run package`, privacy policy a podklady pre obchod (`docs/store/`). Zverejnenie v obchode urobí používateľ.
+
+### F10: Synchronizácia
+- Prepínač v nastaveniach. Synchronizujú sa skupiny, rozloženie, widgety, pozadie (okrem vlastného obrázka) a úlohy.
+- Pri zapnutí majú prednosť nastavenia, ktoré už sú v účte Chrome (z iného zariadenia).
+- Skupina nájde svoj priečinok na inom zariadení podľa cesty (ADR-0009).
 
 ## Otvorené otázky
 - Overenie kalendára menín podľa oficiálneho zdroja.
+- Rôzny jazyk Chrome na zariadeniach mení názvy najvyšších priečinkov a sync ich podľa cesty nenájde (ADR-0009).
 - Správanie vnorených podpriečinkov pri drag & drop do modalu.
 
 ## Známe obmedzenia Chrome

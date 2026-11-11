@@ -6,6 +6,7 @@
   import BackgroundSettings from './BackgroundSettings.svelte';
   import FolderPicker from './FolderPicker.svelte';
   import PreviewSettings from './PreviewSettings.svelte';
+  import SyncSettings from './SyncSettings.svelte';
 
   const used = $derived(new Set(settings.value.items.flatMap((i) => (i.kind === 'widget' ? [i.widget] : []))));
 </script>
@@ -46,6 +47,13 @@
       <h3>Pozadie</h3>
       <BackgroundSettings />
     </section>
+
+    <section>
+      <h3>Synchronizácia</h3>
+      <SyncSettings />
+    </section>
+
+    <footer>Newtab Dashboard {chrome.runtime.getManifest().version}</footer>
   </aside>
 {/if}
 
@@ -84,6 +92,11 @@
   h3 {
     margin: 0 0 8px;
     font-size: 0.95rem;
+  }
+  footer {
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
   }
   .widgets {
     display: flex;

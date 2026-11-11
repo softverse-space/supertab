@@ -1,7 +1,7 @@
 /** Reactive app state (Svelte 5 runes). */
 import { onBookmarksChanged } from './bookmarks';
 import type { BookmarkNode } from './bookmarks';
-import { type Settings, defaultSettings, migrateSettings } from './settings';
+import { type GroupItem, type Settings, defaultSettings, migrateSettings } from './settings';
 import { loadSettings, onValueChanged, saveSettings } from './storage';
 
 class SettingsStore {
@@ -36,8 +36,45 @@ class SettingsStore {
     const json = JSON.stringify(snapshot);
     if (json === this.#lastSaved) return;
     this.#lastSaved = json;
-    await saveSettings(snapshot);
+    try {
+      await saveSettings(snapshot);
+    } catch (e) {
+      // storage.sync has quotas (8 KB per item, write rate limits).
+      toasts.push(`Nastavenia sa nepodarilo uložiť: ${e instanceof Error ? e.message : String(e)}`);
+    }
   }
+
+  /** Reloads settings, e.g. after sync was turned on or off. */
+  async reload(): Promise<void> {
+    this.value = await loadSettings();
+    this.#lastSaved = JSON.stringify(this.value);
+  }
+}
+
+/**
+ * Folder id of each group on this device: { [groupItemId]: folderId }.
+ * Stored only in storage.local, because bookmark ids differ between devices (ADR-0009).
+ */
+class GroupFolderMap {
+  ids = $state<Record<string, string>>({});
+
+  async load(): Promise<void> {
+    const r = await chrome.storage.local.get('groupFolderIds');
+    this.ids = (r.groupFolderIds as Record<string, string> | undefined) ?? {};
+  }
+
+  async set(next: Record<string, string>): Promise<void> {
+    if (JSON.stringify(next) === JSON.stringify(this.ids)) return;
+    this.ids = next;
+    await chrome.storage.local.set({ groupFolderIds: next });
+  }
+}
+
+export const groupFolders = new GroupFolderMap();
+
+/** Folder id of a group on this device. */
+export function folderIdOf(item: GroupItem): string {
+  return groupFolders.ids[item.id] ?? item.folderId;
 }
 
 export const settings = new SettingsStore();

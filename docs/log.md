@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | ADR-0009, spec F10, store/, architecture, glossary, index | Fáza 5 hotová: sync, ID priečinkov na zariadení, ikony, balíček, podklady pre Web Store.
 - 2026-11-11 | spec F7 a F9, ADR-0005, ADR-0008, architecture | Fáza 4 hotová: widgety počasie, kurzy, nedávno zatvorené, úlohy; voliteľné oprávnenie `tabs`.
 - 2026-11-11 | spec F4, architecture | Fáza 3 hotová: náhľady stránok, voliteľné oprávnenie, pravidlá zachytenia.
 - 2026-11-11 | spec, ADR-0007, glossary | Fáza 2 hotová: gridstack, režim úprav, správa bookmarkov a pravidlá drag & drop.

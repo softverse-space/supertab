@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { handleNodeRemoved, refreshGroupPaths } from '$lib/actions';
+  import { handleNodeRemoved, refreshGroupPaths, resolveGroupFolders } from '$lib/actions';
   import { resolveBackground } from '$lib/background';
   import { PREVIEW_MESSAGE } from '$lib/previews';
-  import { bookmarks, previews, settings, ui } from '$lib/state.svelte';
+  import { bookmarks, groupFolders, previews, settings, ui } from '$lib/state.svelte';
   import BookmarkDialog from './components/groups/BookmarkDialog.svelte';
   import Clock from './components/Clock.svelte';
   import Dashboard from './components/Dashboard.svelte';
@@ -17,7 +17,7 @@
   onMount(() => {
     bookmarks.start();
     previews.start(PREVIEW_MESSAGE);
-    void settings.init();
+    void groupFolders.load().then(() => settings.init());
     const onRemoved = (_id: string, info: { node: chrome.bookmarks.BookmarkTreeNode }) => handleNodeRemoved(info.node);
     chrome.bookmarks.onRemoved.addListener(onRemoved);
     const flush = () => void settings.flush();
@@ -28,10 +28,13 @@
     };
   });
 
-  // Keep folder paths of pinned groups current after a rename or move.
+  // Find group folders on this device, then keep folder paths current after a rename or move.
   $effect(() => {
     void bookmarks.version;
-    if (settings.loaded) void refreshGroupPaths();
+    const groups = settings.value.items.filter((i) => i.kind === 'group').map((i) => i.id).join();
+    if (!settings.loaded) return;
+    void groups;
+    void resolveGroupFolders().then(refreshGroupPaths);
   });
 
   // Apply background and glass settings to the document.

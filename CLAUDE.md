@@ -25,6 +25,7 @@ Spustite ich v koreni repozitára.
 - `npm run build`: build všetkých služieb.
 - `npm run check`: kontrola typov.
 - `npm test`: unit testy.
+- `npm run package -w newtab-dashboard`: zip pre Chrome Web Store.
 
 Pred dokončením úlohy spustite `npm run check`, `npm test` a `npm run build`. Všetky tri musia prejsť.
 
@@ -52,7 +53,9 @@ Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava k
 - Len Manifest V3. Žiadny vzdialene načítaný kód (požiadavka Chrome Web Store).
 - Oprávnenia držte na minime. Nové oprávnenie zdôvodnite v ADR. Široký prístup (`<all_urls>`) patrí do `optional_host_permissions`.
 - Bookmarky Chrome sú jediný zdroj dát pre skupiny (ADR-0003). Extension neukladá kópiu bookmarkov.
-- Nastavenia čítajte a zapisujte len cez `src/newtab-dashboard/src/lib/storage.ts`.
+- Nastavenia čítajte a zapisujte len cez `src/newtab-dashboard/src/lib/storage.ts` a `settings.update()`.
+- ID priečinka skupiny získajte cez `folderIdOf(item)`, nikdy nie priamo `item.folderId` (ADR-0009).
+- Popover a `<dialog>` sú v top layer. Prvok, ktorý musí byť nad modalom (menu, oznamy), musí byť popover.
 - Obrázky (pozadie, náhľady) patria do IndexedDB, nie do `chrome.storage`.
 - Nová karta sa musí zobraziť okamžite. Sieťové dáta načítajte až po prvom vykreslení.
 - Svelte 5: používajte runes (`$state`, `$derived`, `$effect`, `$props`), nie starú syntax `export let`.

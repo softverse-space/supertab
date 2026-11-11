@@ -11,6 +11,10 @@ Vstupný bod znalostnej bázy projektu. Každá stránka wiki má odkaz tu. Prav
 ## Rozhodnutia (ADR)
 - [Zoznam ADR](adr/README.md)
 
+## Chrome Web Store
+- [Podklady pre obchod](store/listing.md): účel, zdôvodnenie oprávnení, postup zverejnenia.
+- [Zásady ochrany súkromia](store/privacy-policy.md)
+
 ## Triáž a podklady
 - [2026-11-11: Úvodná triáž](triage/2026-11-11-newtab-dashboard.md): uskutočniteľnosť a riziká.
 

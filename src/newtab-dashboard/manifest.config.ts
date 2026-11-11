@@ -7,6 +7,13 @@ export default defineManifest({
   name: 'Newtab Dashboard',
   description: 'Personal new tab dashboard: pinned bookmark groups, top sites, search and name days.',
   version: pkg.version,
+  icons: {
+    16: 'icons/icon-16.png',
+    32: 'icons/icon-32.png',
+    48: 'icons/icon-48.png',
+    128: 'icons/icon-128.png',
+  },
+  minimum_chrome_version: '120',
   chrome_url_overrides: {
     newtab: 'src/newtab/index.html',
   },

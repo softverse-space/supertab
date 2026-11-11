@@ -12,3 +12,4 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0006](0006-settings-model.md) | Model nastavení a jednotný grid | Prijaté |
 | [0007](0007-gridstack-layout.md) | Grid s knižnicou gridstack.js | Prijaté |
 | [0008](0008-external-data-apis.md) | Externé dáta pre widgety bez API kľúča | Prijaté |
+| [0009](0009-settings-sync.md) | Synchronizácia nastavení a ID priečinkov na zariadení | Prijaté |

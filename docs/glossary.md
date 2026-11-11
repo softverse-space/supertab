@@ -17,3 +17,5 @@ Pre jednu vec používajte vždy ten istý pojem.
 | **Služba** | Samostatný projekt v `src/<názov>/`, napr. extension alebo backend. |
 | **Režim úprav** | Stav dashboardu, v ktorom používateľ presúva panely a mení ich veľkosť. Zapína ho tlačidlo „✎“. |
 | **Panel** | Jedna položka na gride: skupina alebo widget. |
+| **Cesta priečinka** (`folderPath`) | Názvy priečinkov od najvyššej úrovne po priečinok skupiny. Slúži na nájdenie priečinka na inom zariadení. |
+| **Synchronizácia** | Ukladanie nastavení do `chrome.storage.sync` cez účet Chrome. Je voliteľná. |

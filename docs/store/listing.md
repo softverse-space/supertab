@@ -1,0 +1,39 @@
+# Podklady pre Chrome Web Store
+
+Texty a odpovede pre formulár v Chrome Web Store Developer Dashboard.
+
+## Základné údaje
+
+- **Názov:** Newtab Dashboard
+- **Kategória:** Productivity (Produktivita)
+- **Jediný účel (single purpose):** Extension nahradí stránku novej karty osobným dashboardom s pripnutými priečinkami bookmarkov, vyhľadávaním a widgetmi.
+- **Krátky popis (max. 132 znakov):** Osobná nová karta: pripnuté priečinky bookmarkov s náhľadmi, Top Sites, vyhľadávanie, počasie, kurzy a meniny.
+
+## Zdôvodnenie oprávnení
+
+| Oprávnenie | Typ | Zdôvodnenie |
+|---|---|---|
+| `bookmarks` | povinné | Zobrazenie pripnutých priečinkov a správa bookmarkov (pridať, upraviť, presunúť, vymazať) na pokyn používateľa. |
+| `topSites` | povinné | Widget Top Sites. |
+| `favicon` | povinné | Ikony stránok na dlaždiciach z cache Chrome. |
+| `storage` | povinné | Nastavenia, rozloženie a úlohy. |
+| `unlimitedStorage` | povinné | Náhľady stránok a vlastný obrázok pozadia v IndexedDB. |
+| `sessions` | povinné | Widget Nedávno zatvorené karty (obnovenie karty). |
+| `search` | povinné | Vyhľadávanie cez predvolený vyhľadávač používateľa. |
+| `tabs` | voliteľné | Názvy a URL nedávno zatvorených kariet. Extension ho vypýta až po kliknutí na „Povoliť“ vo widgete. |
+| `<all_urls>` | voliteľné (host) | Screenshot navštívenej stránky z bookmarkov pre náhľad (`chrome.tabs.captureVisibleTab`). Extension ho vypýta až po zapnutí náhľadov. |
+
+## Vzdialený kód
+Nie. Celý kód je v balíčku.
+
+## Dáta používateľa
+Pozri [privacy-policy.md](privacy-policy.md). Extension nezbiera dáta pre autora.
+
+## Postup zverejnenia
+
+1. Zvýšte verziu v `src/newtab-dashboard/package.json`.
+2. Spustite `npm run package -w newtab-dashboard`.
+3. Nahrajte `src/newtab-dashboard/release/newtab-dashboard-<verzia>.zip` do Developer Dashboard.
+4. Vyplňte formulár podľa tohto dokumentu.
+5. Pridajte screenshoty 1280×800 px a ikonu 128 px (`public/icons/icon-128.png`).
+6. Zverejnite privacy policy na verejnej URL a vložte odkaz do formulára.

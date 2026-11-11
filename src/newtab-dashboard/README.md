@@ -14,6 +14,8 @@ Spustite príkazy v tomto priečinku, alebo v koreni repozitára s prepínačom 
 | `npm run build` | Produkčný build do `dist/`. |
 | `npm run check` | Kontrola typov (TypeScript a Svelte). |
 | `npm test` | Unit testy (Vitest). |
+| `npm run package` | Build a zip pre Chrome Web Store do `release/`. |
+| `npm run icons` | Vygeneruje ikony do `public/icons/`. |
 
 ## Štruktúra
 
@@ -24,3 +26,4 @@ Spustite príkazy v tomto priečinku, alebo v koreni repozitára s prepínačom 
 | `src/background/` | Service worker. |
 | `src/lib/` | Zdieľaná logika: bookmarky, nastavenia, vyhľadávanie, dátum, meniny. |
 | `public/` | Statické súbory (ikony). |
+| `scripts/` | Generovanie ikon a balenie pre Web Store. |
