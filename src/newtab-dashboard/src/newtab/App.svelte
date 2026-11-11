@@ -10,7 +10,7 @@
   import ColorPicker from './components/ui/ColorPicker.svelte';
   import Settings from '@lucide/svelte/icons/settings';
   import { PREVIEW_MESSAGE } from '$lib/previews';
-  import { bookmarks, groupFolders, previews, settings, ui } from '$lib/state.svelte';
+  import { bookmarks, groupFolders, previews, settings, toasts, ui } from '$lib/state.svelte';
   import BookmarkDialog from './components/groups/BookmarkDialog.svelte';
   import Clock from './components/Clock.svelte';
   import Dashboard from './components/Dashboard.svelte';
@@ -25,6 +25,7 @@
     bookmarks.start();
     previews.start(PREVIEW_MESSAGE);
     void groupFolders.load().then(() => settings.init());
+    void checkShortcut();
     // "#folder=<id>" opens a folder modal (link from the toolbar popup).
     const folder = new URLSearchParams(location.hash.slice(1)).get('folder');
     if (folder) {
@@ -40,6 +41,27 @@
       window.removeEventListener('pagehide', flush);
     };
   });
+
+  /**
+   * Chrome assigns the suggested shortcut (⌘K) only when it is free and mostly only at install.
+   * When no shortcut is set, tell the user once a day and offer the settings page (ADR-0013).
+   */
+  async function checkShortcut() {
+    try {
+      const cmd = (await chrome.commands.getAll()).find((c) => c.name === '_execute_action');
+      if (cmd?.shortcut) return;
+      const today = new Date().toDateString();
+      if (localStorage.getItem('shortcutHint') === today) return;
+      localStorage.setItem('shortcutHint', today);
+      toasts.push(
+        'Klávesová skratka pre hľadanie nie je nastavená.',
+        { label: 'Nastaviť', run: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
+        12000,
+      );
+    } catch {
+      // commands API or storage not available: nothing to show.
+    }
+  }
 
   // Find group folders on this device, then keep folder paths current after a rename or move.
   $effect(() => {
