@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PickedItem } from './PaletteView.svelte';
     import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
   import { ui } from '$lib/state.svelte';
   import PaletteView from './PaletteView.svelte';
@@ -11,8 +12,9 @@
     if (!ui.paletteOpen && dialog.open) dialog.close();
   });
 
-  function pick(hit: { id?: string; url?: string }, newTab: boolean) {
+  function pick(hit: PickedItem, newTab: boolean) {
     ui.paletteOpen = false;
+    if (hit.handled) return;
     if (!hit.url) {
       if (hit.id) ui.folderModal = hit.id;
       return;

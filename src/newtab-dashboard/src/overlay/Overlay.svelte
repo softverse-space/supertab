@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PickedItem } from '../newtab/components/PaletteView.svelte';
   import { OVERLAY_CLOSE } from '$lib/overlay';
   import PaletteView from '../newtab/components/PaletteView.svelte';
 
@@ -7,7 +8,11 @@
     window.parent.postMessage({ type: OVERLAY_CLOSE }, '*');
   }
 
-  async function pick(hit: { id?: string; url?: string }, newTab: boolean) {
+  async function pick(hit: PickedItem, newTab: boolean) {
+    if (hit.handled) {
+      close();
+      return;
+    }
     if (!hit.url) {
       await chrome.tabs.create({ url: chrome.runtime.getURL(`src/newtab/index.html#folder=${encodeURIComponent(hit.id ?? '')}`) });
     } else if (newTab) {

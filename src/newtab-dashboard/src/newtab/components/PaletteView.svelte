@@ -3,7 +3,9 @@
   import CornerDownLeft from '@lucide/svelte/icons/corner-down-left';
   import Folder from '@lucide/svelte/icons/folder';
   import History from '@lucide/svelte/icons/history';
+  import Globe from '@lucide/svelte/icons/globe';
   import Search from '@lucide/svelte/icons/search';
+  import { asUrl } from '$lib/search';
   import { onMount, tick } from 'svelte';
   import {
     flattenTree,
@@ -21,7 +23,13 @@
    * Search in bookmarks and browsing history (B2, ADR-0014). Used by the dashboard dialog
    * and by the toolbar popup. The parent mounts it on open, so every open starts empty.
    */
-  let { onpick }: { onpick: (hit: { id?: string; url?: string }, newTab: boolean) => void } = $props();
+  /** A picked item. `handled: true` = the palette already did the action (web row); the parent only closes. */
+  export interface PickedItem {
+    id?: string;
+    url?: string;
+    handled?: boolean;
+  }
+  let { onpick }: { onpick: (hit: PickedItem, newTab: boolean) => void } = $props();
 
   let input: HTMLInputElement | undefined = $state();
   let list: HTMLDivElement | undefined = $state();
@@ -79,15 +87,35 @@
   );
   const browsing = $derived(!query.trim());
   /** One list for keyboard navigation: bookmarks first, then history. */
-  const all = $derived<{ id?: string; url?: string }[]>([...bookmarkHits, ...historyHits]);
+  /**
+   * Last row, like the Chrome address bar: an address opens, other text is searched with the
+   * default search engine. Both in a new tab. With no other result it is the only row.
+   */
+  const web = $derived.by(() => {
+    const text = query.trim();
+    if (!text) return null;
+    const url = asUrl(text);
+    return url ? { kind: 'url' as const, text, url } : { kind: 'search' as const, text };
+  });
+  const all = $derived<PickedItem[]>([...bookmarkHits, ...historyHits, ...(web ? [{ web: true } as PickedItem] : [])]);
+  const webIndex = $derived(bookmarkHits.length + historyHits.length);
+
+  async function openWeb() {
+    if (!web) return;
+    if (web.kind === 'url') await chrome.tabs.create({ url: web.url });
+    else await chrome.search.query({ text: web.text, disposition: 'NEW_TAB' });
+    onpick({ handled: true }, true);
+  }
 
   $effect(() => {
     void query;
     active = 0;
   });
 
-  function open(hit: { id?: string; url?: string } | undefined, newTab: boolean) {
-    if (hit) onpick(hit, newTab);
+  function open(hit: PickedItem | undefined, newTab: boolean) {
+    if (!hit) return;
+    if ((hit as { web?: boolean }).web) void openWeb();
+    else onpick(hit, newTab);
   }
 
   function onKeydown(e: KeyboardEvent) {
@@ -190,8 +218,26 @@
       {/each}
     {/if}
 
-    {#if !all.length && !browsing}
-      <div class="empty">Nič sa nenašlo.</div>
+    {#if web}
+      {#if webIndex === 0}<div class="nothing">V bookmarkoch ani histórii sa nič nenašlo.</div>{/if}
+      <div class="section" role="presentation">Web</div>
+      <div
+        role="option"
+        tabindex="-1"
+        aria-selected={webIndex === active}
+        class="row"
+        class:active={webIndex === active}
+        onmousemove={() => (active = webIndex)}
+        onclick={() => void openWeb()}
+        onkeydown={() => undefined}
+      >
+        <span class="icon web">{#if web.kind === 'url'}<Globe size={18} />{:else}<Search size={18} />{/if}</span>
+        <span class="text">
+          <span class="title">{web.kind === 'url' ? web.text : `„${web.text}“`}</span>
+          <span class="sub">{web.kind === 'url' ? 'Otvoriť adresu na novej karte' : 'Hľadať na webe na novej karte'}</span>
+        </span>
+        {#if webIndex === active}<span class="enter"><CornerDownLeft size={16} /></span>{/if}
+      </div>
     {/if}
 
     {#if historyAllowed === false && !browsing}
@@ -327,10 +373,14 @@
     display: grid;
     color: var(--text-muted);
   }
-  .empty {
-    padding: 24px;
-    text-align: center;
+  .nothing {
+    padding: 14px 12px 2px;
+    font-size: 0.85rem;
     color: var(--text-muted);
+  }
+  .web {
+    color: var(--accent);
+    background: rgb(var(--accent-rgb) / 0.14);
   }
   .allow {
     display: flex;

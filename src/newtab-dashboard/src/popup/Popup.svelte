@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PickedItem } from '../newtab/components/PaletteView.svelte';
   import { onMount } from 'svelte';
   import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
   import { openOverlay } from '$lib/overlay';
@@ -37,7 +38,11 @@
     ready = true;
   });
 
-  async function pick(hit: { id?: string; url?: string }, newTab: boolean) {
+  async function pick(hit: PickedItem, newTab: boolean) {
+    if (hit.handled) {
+      window.close();
+      return;
+    }
     if (!hit.url) {
       // A folder opens in the dashboard, in its folder modal.
       await chrome.tabs.create({ url: chrome.runtime.getURL(`src/newtab/index.html#folder=${encodeURIComponent(hit.id ?? '')}`) });
