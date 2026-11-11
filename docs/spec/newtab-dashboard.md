@@ -1,6 +1,6 @@
 # Špecifikácia: Newtab Dashboard
 
-- **Stav:** vo vývoji (fázy 1 až 3 hotové)
+- **Stav:** vo vývoji (fázy 1 až 4 hotové)
 - **Služba:** `src/newtab-dashboard`
 - **Posledná zmena:** 2026-11-11
 
@@ -75,16 +75,29 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - YouTube: presmerovanie na `youtube.com/results?search_query=…`.
 
 ### F7: Pozadie
-- Vlastný obrázok (uložený v IndexedDB), farebný gradient.
-- Neskôr: Unsplash, Bing obrázok dňa.
+- Päť farebných gradientov, vlastný obrázok (uložený v IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
+- Stmavenie pozadia (0 až 80 %) a rozmazanie panelov (0 až 48 px).
 
 ### F8: Dátum, čas a meniny
 - Čas, dátum v slovenčine, meniny podľa slovenského kalendára.
 - Kalendár menín je statická tabuľka v extension (366 dní, `src/lib/namedays.ts`). **Údaje treba overiť** podľa oficiálneho kalendára.
 - Štátne sviatky a pamätné dni SR (`src/lib/holidays.ts`). Veľký piatok a Veľkonočný pondelok sa počítajú z dátumu Veľkej noci. Zoznam neurčuje, či je deň voľný.
 
-### Neskoršie widgety
-Počasie (Open-Meteo alebo MET.no), nedávno zatvorené karty (`chrome.sessions`), kurzy mien s EUR, poznámky/TODO, udalosti z Google Calendar.
+### F9: Widgety
+Widgety pridáva používateľ v nastaveniach. Každý widget môže byť na dashboarde najviac raz.
+
+| Widget | Zdroj | Poznámka |
+|---|---|---|
+| Top Sites | `chrome.topSites` | Počet: `settings.topSites.limit` (predvolene 8). |
+| Počasie | Open-Meteo (ADR-0008) | Mesto používateľ vyhľadá vo widgete. Aktuálne počasie a 3 dni dopredu. Cache 30 min. |
+| Kurzy mien | Frankfurter / ECB (ADR-0008) | Prevodník medzi všetkými menami ECB a zoznam kurzov voči EUR (`settings.currency.symbols`). Cache 6 h. |
+| Nedávno zatvorené | `chrome.sessions` | Potrebuje voliteľné oprávnenie `tabs`. Widget ho vypýta tlačidlom „Povoliť“. Klik kartu obnoví. |
+| Úlohy | `chrome.storage` (kľúč `todos`) | Pridať, označiť ako hotové, vymazať, vymazať hotové. |
+
+Predvolený dashboard po inštalácii: Top Sites a Počasie.
+
+### Neskoršie nápady
+Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Unsplash.
 
 ## Nefunkčné požiadavky
 - Dashboard sa vykreslí okamžite. Sieťové dáta sa načítajú až po prvom vykreslení.

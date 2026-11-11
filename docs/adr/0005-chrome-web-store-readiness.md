@@ -9,7 +9,7 @@ Teraz stačí inštalácia „unpacked“. Neskôr môže extension ísť do Chr
 ## Rozhodnutie
 Od začiatku dodržiavame pravidlá Web Store:
 - Manifest V3, žiadny vzdialene načítaný kód.
-- Minimálne oprávnenia. `<all_urls>` je voliteľné a extension ho vypýta za behu.
+- Minimálne oprávnenia. `<all_urls>` (náhľady) a `tabs` (nedávno zatvorené karty) sú voliteľné. Extension ich vypýta za behu po akcii používateľa.
 - Vyhľadávanie Google cez `chrome.search` (rešpektuje predvolený vyhľadávač).
 - Jeden jasný účel: dashboard novej karty.
 

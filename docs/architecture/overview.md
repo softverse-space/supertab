@@ -18,6 +18,7 @@
 | `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku. |
 | `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
 | `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
+| `cache.ts`, `weather.ts`, `currency.ts` | Sieťové dáta widgetov a ich cache (ADR-0008). |
 | `previews.ts` | Náhľady stránok: čítanie, zápis, oprávnenie (ADR-0004). Používa ho aj service worker. |
 | `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
 | `favicon.ts`, `url.ts`, `search.ts` | Favicony, práca s URL, vyhľadávanie. |
@@ -36,7 +37,8 @@
 | Dáta | Úložisko | Dôvod |
 |---|---|---|
 | Bookmarky a priečinky | Chrome bookmarks | Jediný zdroj pravdy (ADR-0003). |
-| Nastavenia, pripnuté skupiny, grid | `chrome.storage.local` (neskôr `sync`) | Malé dáta. Prístup len cez `lib/storage.ts`. |
+| Nastavenia, pripnuté skupiny, grid, úlohy | `chrome.storage.local` alebo `sync` | Malé dáta. Prístup len cez `lib/storage.ts`. |
+| Cache počasia a kurzov | `chrome.storage.local` (`cache:*`) | Dáta zariadenia, nesynchronizujú sa. |
 | Pozadie, náhľady | IndexedDB | Veľké binárne dáta, `unlimitedStorage`. |
 
 ## Tok dát pri otvorení novej karty

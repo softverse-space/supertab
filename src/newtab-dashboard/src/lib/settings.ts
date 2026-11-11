@@ -56,7 +56,7 @@ export const GRID_COLUMNS = 12;
 
 export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number }> = {
   topSites: { title: 'Top Sites', w: 6, h: 3 },
-  weather: { title: 'Počasie', w: 6, h: 3 },
+  weather: { title: 'Počasie', w: 6, h: 4 },
   currency: { title: 'Kurzy mien', w: 6, h: 4 },
   recentlyClosed: { title: 'Nedávno zatvorené', w: 4, h: 4 },
   todo: { title: 'Úlohy', w: 4, h: 4 },
@@ -79,6 +79,7 @@ export function defaultSettings(): Settings {
     version: 1,
     items: [
       { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 6, h: 3 } },
+      { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 6, y: 0, w: 6, h: 4 } },
     ],
     background: { kind: 'gradient', preset: 'forest' },
     backgroundDim: 0.25,

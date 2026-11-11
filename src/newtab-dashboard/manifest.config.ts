@@ -15,6 +15,7 @@ export default defineManifest({
     type: 'module',
   },
   permissions: ['bookmarks', 'topSites', 'favicon', 'storage', 'unlimitedStorage', 'sessions', 'search'],
-  // Requested at runtime only when the user turns on page previews (ADR 0004).
+  // Requested at runtime: "tabs" by the recently closed widget, <all_urls> by page previews (ADR-0004, ADR-0005).
+  optional_permissions: ['tabs'],
   optional_host_permissions: ['<all_urls>'],
 });
