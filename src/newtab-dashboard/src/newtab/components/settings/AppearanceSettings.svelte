@@ -6,6 +6,7 @@
 
   type Key = Exclude<keyof Appearance, 'accent'>;
   const sliders: { key: Key; label: string; min: number; max: number; step: number; format: (v: number) => string }[] = [
+    { key: 'scale', label: 'Veľkosť rozhrania', min: 0.8, max: 1.15, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
     { key: 'panelOpacity', label: 'Sýtosť panelov', min: 0, max: 0.9, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
     { key: 'shadow', label: 'Tieň', min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
     { key: 'panelRadius', label: 'Zaoblenie panelov', min: 0, max: 32, step: 1, format: (v) => `${v} px` },

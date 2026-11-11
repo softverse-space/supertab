@@ -54,7 +54,7 @@
         <span class="title">{title}</span>
       </span>
     {:else if view === 'icons'}
-      <span class="app-icon"><Favicon {url} size={28} /></span>
+      <span class="app-icon"><Favicon {url} size={24} /></span>
       <span class="title">{title}</span>
     {:else}
       <Favicon {url} size={16} />
@@ -107,7 +107,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 11px;
+    padding: calc(7px * var(--s)) 10px;
     font-size: 0.84rem;
     font-weight: 500;
     min-width: 0;
@@ -120,8 +120,8 @@
     display: grid;
     justify-items: center;
     gap: 8px;
-    padding: 10px 4px 8px;
-    border-radius: 14px;
+    padding: calc(6px * var(--s)) 4px calc(4px * var(--s));
+    border-radius: 12px;
     font-size: 0.78rem;
     font-weight: 500;
     transition: background 0.15s;
@@ -134,8 +134,8 @@
     max-width: 100%;
   }
   .app-icon {
-    width: 52px;
-    height: 52px;
+    width: calc(44px * var(--s));
+    height: calc(44px * var(--s));
     border-radius: 16px;
     display: grid;
     place-items: center;
@@ -150,7 +150,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 38px;
+    height: calc(34px * var(--s));
     padding: 0 40px 0 10px;
     border-radius: 10px;
     font-size: 0.875rem;

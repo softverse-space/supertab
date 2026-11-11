@@ -66,8 +66,8 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    height: 52px;
-    padding: 0 8px 0 18px;
+    height: calc(46px * var(--s));
+    padding: 0 6px 0 16px;
     border-radius: 999px;
     background: var(--noise), var(--search-bg);
     border: 1px solid var(--glass-border);
@@ -111,8 +111,8 @@
     gap: 2px;
   }
   .engines button {
-    width: 38px;
-    height: 38px;
+    width: calc(36px * var(--s));
+    height: calc(36px * var(--s));
     border-radius: 999px;
     border: 0;
     background: none;

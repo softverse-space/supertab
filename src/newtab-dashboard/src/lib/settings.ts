@@ -59,10 +59,13 @@ export interface Appearance {
   tileRadius: number;
   /** Theme color: from the background, neutral, or an accent preset id (src/lib/colors.ts). */
   accent: string;
+  /** Size of the whole interface, 0.8 to 1.15 (ADR-0017). */
+  scale: number;
 }
 
 export interface Settings {
-  version: 1;
+  /** 2 = grid with 14 columns (ADR-0017). */
+  version: 2;
   theme: ThemeMode;
   items: DashboardItem[];
   background: Background;
@@ -77,11 +80,13 @@ export interface Settings {
   topSites: { limit: number };
 }
 
-export const GRID_COLUMNS = 12;
+export const GRID_COLUMNS = 14;
+/** Row height of the grid in px at scale 1. */
+export const GRID_ROW = 70;
 
 export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number }> = {
-  topSites: { title: 'Top Sites', w: 12, h: 2 },
-  weather: { title: 'Počasie', w: 6, h: 4 },
+  topSites: { title: 'Top Sites', w: 14, h: 2 },
+  weather: { title: 'Počasie', w: 7, h: 4 },
   currency: { title: 'Kurzy mien', w: 6, h: 4 },
   recentlyClosed: { title: 'Nedávno zatvorené', w: 4, h: 4 },
   todo: { title: 'Úlohy', w: 4, h: 4 },
@@ -103,16 +108,16 @@ export function newId(): string {
 
 export function defaultSettings(): Settings {
   return {
-    version: 1,
+    version: 2,
     theme: 'system',
     items: [
-      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 12, h: 2 } },
-      { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 0, y: 2, w: 6, h: 4 } },
+      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 14, h: 2 } },
+      { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 0, y: 2, w: 7, h: 4 } },
     ],
     background: { kind: 'photo', id: 'misty-ridges' },
     backgroundDim: 0.15,
     glassBlur: 24,
-    appearance: { panelOpacity: 0.5, shadow: 0.45, panelRadius: 20, tileRadius: 14, accent: 'auto' },
+    appearance: { panelOpacity: 0.5, shadow: 0.45, panelRadius: 20, tileRadius: 14, accent: 'auto', scale: 0.9 },
     previews: { enabled: false },
     weather: null,
     currency: { symbols: ['USD', 'CZK', 'HUF', 'PLN', 'GBP'] },
@@ -140,16 +145,28 @@ function isItem(v: unknown): v is DashboardItem {
   return false;
 }
 
-/** Merges stored data with defaults and drops invalid items. */
+/**
+ * Version 1 had 12 columns. The grid now has one more column on each side (ADR-0017):
+ * full-width items grow to 14 columns, the others move one column right and stay centered.
+ */
+export function migrateGrid12to14(items: DashboardItem[]): DashboardItem[] {
+  return items.map((i) => ({
+    ...i,
+    grid: i.grid.x === 0 && i.grid.w >= 12 ? { ...i.grid, w: GRID_COLUMNS } : { ...i.grid, x: i.grid.x + 1 },
+  }));
+}
+
+/** Merges stored data with defaults, drops invalid items and migrates old versions. */
 export function migrateSettings(raw: unknown): Settings {
   const base = defaultSettings();
   if (!isObject(raw)) return base;
+  const items = Array.isArray(raw.items) ? raw.items.filter(isItem) : base.items;
   return {
     ...base,
     ...(raw as Partial<Settings>),
-    version: 1,
+    version: 2,
     theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'system',
-    items: Array.isArray(raw.items) ? raw.items.filter(isItem) : base.items,
+    items: raw.version === 2 || !Array.isArray(raw.items) ? items : migrateGrid12to14(items),
     previews: { ...base.previews, ...(isObject(raw.previews) ? raw.previews : {}) },
     appearance: { ...base.appearance, ...(isObject(raw.appearance) ? raw.appearance : {}) },
     currency: { ...base.currency, ...(isObject(raw.currency) ? raw.currency : {}) },

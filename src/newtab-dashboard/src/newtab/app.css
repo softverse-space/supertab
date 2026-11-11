@@ -49,8 +49,10 @@
   --bg: linear-gradient(160deg, #2b2d33 0%, #1b1d22 60%, #121317 100%);
   --bg-dim: 0.2;
   --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  /* Interface scale (Settings › Vzhľad › Veľkosť rozhrania, ADR-0017). Sizes use rem or calc(… * var(--s)). */
+  --s: 0.9;
   font-family: var(--font);
-  font-size: 15px;
+  font-size: calc(15px * var(--s));
   -webkit-font-smoothing: antialiased;
   accent-color: var(--accent);
 }

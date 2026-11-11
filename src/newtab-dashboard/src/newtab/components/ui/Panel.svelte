@@ -58,8 +58,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 12px 4px 20px;
-    min-height: 46px;
+    padding: calc(12px * var(--s)) 10px calc(2px * var(--s)) calc(16px * var(--s));
+    min-height: calc(40px * var(--s));
   }
   .dot {
     width: 9px;
@@ -105,11 +105,11 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
-    padding: 8px 20px 20px;
-    --fade: 28px;
+    padding: calc(6px * var(--s)) calc(16px * var(--s)) calc(16px * var(--s));
+    --fade: 24px;
   }
   .content.bare {
-    padding: 8px 4px;
+    padding: 0 4px;
     display: grid;
     align-content: center;
   }

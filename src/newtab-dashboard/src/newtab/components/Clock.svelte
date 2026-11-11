@@ -30,15 +30,15 @@
     text-shadow: var(--clock-shadow);
   }
   .time {
-    font-size: clamp(3.5rem, 9vw, 6rem);
+    font-size: clamp(3rem, 7vw, 5.25rem);
     font-weight: 250;
     line-height: 1;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
   }
   .date {
-    margin-top: 10px;
-    font-size: 1.1rem;
+    margin-top: 6px;
+    font-size: 1.05rem;
     font-weight: 500;
     letter-spacing: 0.01em;
   }

@@ -20,3 +20,4 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0014](0014-history-in-search.md) | História prehliadania v palete hľadania | Prijaté |
 | [0015](0015-search-overlay-in-page.md) | Hľadanie ⌘K v strede stránky (overlay) | Prijaté |
 | [0016](0016-palette-handoff-by-tab-id.md) | Odovzdanie ⌘K dashboardu podľa ID karty | Prijaté |
+| [0017](0017-wider-grid-and-ui-scale.md) | Širší grid (14 stĺpcov) a veľkosť rozhrania | Prijaté |

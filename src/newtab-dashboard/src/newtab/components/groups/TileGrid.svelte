@@ -42,11 +42,11 @@
     transition: background 0.15s;
   }
   .view-cards {
-    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(calc(140px * var(--s)), 100%), 1fr));
+    gap: calc(12px * var(--s));
   }
   .view-icons {
-    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(calc(80px * var(--s)), 1fr));
     gap: 4px 6px;
   }
   .view-list {
@@ -71,19 +71,19 @@
       color 0.15s;
   }
   .view-cards .add {
-    min-height: 96px;
+    min-height: calc(84px * var(--s));
     border-radius: var(--tile-radius);
   }
   .view-icons .add {
-    width: 52px;
-    height: 52px;
+    width: calc(44px * var(--s));
+    height: calc(44px * var(--s));
     margin: 10px auto 0;
     border-radius: 16px;
   }
   .view-list .add {
     display: flex;
     gap: 10px;
-    height: 38px;
+    height: calc(34px * var(--s));
     padding: 0 10px;
     border: 0;
     border-radius: 10px;

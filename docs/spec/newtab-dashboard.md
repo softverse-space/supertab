@@ -65,6 +65,7 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - V režime úprav má každý panel tlačidlo „✕“ (odopnúť skupinu alebo odstrániť widget).
 - Rozloženie sa uloží do nastavení (`DashboardItem.grid`, ADR-0006).
 - Knižnica: `gridstack.js` (ADR-0007).
+- Grid má 14 stĺpcov, šírka obsahu je 1400 px × veľkosť rozhrania (ADR-0017).
 
 ### F4: Náhľady stránok
 - Používateľ zapne náhľady v nastaveniach. Až vtedy si extension vypýta oprávnenie `<all_urls>`. Pri vypnutí extension oprávnenie vráti.
@@ -95,6 +96,7 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Farba: podľa pozadia (predvolene), neutrálna alebo 8 predvolieb ako v „Customize Chrome“ (ADR-0011). Farba tónuje panely a určuje zvýraznenie (accent).
 - Pozadie: 22 fotiek z Unsplash (Príroda, Mesto, Abstraktné), 7 farebných prechodov, vlastný obrázok (IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
 - Prekrytie pozadia (0 až 80 %): v tmavom režime stmaví, vo svetlom zosvetlí pozadie.
+- Nastavenia › Vzhľad › Veľkosť rozhrania (80–115 %, predvolene 90 %) zmenší alebo zväčší celý dashboard aj výšku riadkov gridu (ADR-0017).
 - Nastavenia › Vzhľad (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.
 - Karta odkazu: náhľad hore a pod ním lišta s ikonou a názvom, celé ako jedna zaoblená karta s tieňom. Karta podpriečinka má rovnaký tvar.
 - Scrollbary sú skryté. Ukážu sa, až keď je myš nad oblasťou, ktorá sa posúva.

@@ -61,7 +61,7 @@
         <span class="count">{children.length}</span>
       </span>
     {:else if view === 'icons'}
-      <span class="app-icon folder"><Folder size={26} strokeWidth={1.75} /></span>
+      <span class="app-icon folder"><Folder size={22} strokeWidth={1.75} /></span>
       <span class="title">{node.title}</span>
     {:else}
       <span class="folder-icon" aria-hidden="true"><Folder size={16} /></span>
@@ -148,7 +148,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 11px;
+    padding: calc(7px * var(--s)) 10px;
     font-size: 0.84rem;
     font-weight: 500;
     min-width: 0;
@@ -161,8 +161,8 @@
     display: grid;
     justify-items: center;
     gap: 8px;
-    padding: 10px 4px 8px;
-    border-radius: 14px;
+    padding: calc(6px * var(--s)) 4px calc(4px * var(--s));
+    border-radius: 12px;
     font-size: 0.78rem;
     font-weight: 500;
     text-align: center;
@@ -176,8 +176,8 @@
     max-width: 100%;
   }
   .app-icon {
-    width: 52px;
-    height: 52px;
+    width: calc(44px * var(--s));
+    height: calc(44px * var(--s));
     border-radius: 16px;
     display: grid;
     place-items: center;
@@ -193,7 +193,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 38px;
+    height: calc(34px * var(--s));
     padding: 0 10px;
     border-radius: 10px;
     font-size: 0.875rem;

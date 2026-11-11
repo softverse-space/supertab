@@ -24,7 +24,7 @@ export async function pinFolder(folderId: string): Promise<void> {
   const id = newId();
   await groupFolders.set({ ...groupFolders.ids, [id]: folderId });
   settings.update((s) => {
-    s.items.push({ id, kind: 'group', folderId, folderPath, grid: { x: 0, y: bottomRow(s.items), w: 6, h: 4 } });
+    s.items.push({ id, kind: 'group', folderId, folderPath, grid: { x: 0, y: bottomRow(s.items), w: 7, h: 4 } });
   });
   toasts.push(`Priečinok „${folderPath.at(-1) ?? ''}“ je pripnutý.`);
 }

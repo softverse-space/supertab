@@ -130,6 +130,7 @@
     root.setProperty('--shadow', String(a.shadow));
     root.setProperty('--radius', `${a.panelRadius}px`);
     root.setProperty('--tile-radius', `${a.tileRadius}px`);
+    root.setProperty('--s', String(a.scale));
   });
 
   $effect(() => {
@@ -209,19 +210,20 @@
 
 <style>
   main {
-    max-width: 1200px;
+    /* 14 grid columns of ~100 px (ADR-0017). */
+    max-width: calc(1400px * var(--s) + 32px);
     margin: 0 auto;
-    padding: 56px 16px 64px;
+    padding: calc(36px * var(--s)) 16px 48px;
     display: grid;
-    gap: 36px;
+    gap: calc(22px * var(--s));
   }
   .top {
     display: grid;
-    gap: 28px;
+    gap: calc(20px * var(--s));
     justify-items: center;
   }
   .top :global(form) {
-    width: min(680px, 100%);
+    width: min(calc(640px * var(--s)), 100%);
   }
   .toolbar {
     position: fixed;

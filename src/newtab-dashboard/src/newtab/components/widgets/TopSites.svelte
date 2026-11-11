@@ -18,7 +18,7 @@
   <div class="sites">
     {#each visible as site (site.url)}
       <a href={site.url} title="{site.title}&#10;{site.url}">
-        <span class="icon"><Favicon url={site.url} size={28} /></span>
+        <span class="icon"><Favicon url={site.url} size={24} /></span>
         <span class="name">{site.title || hostname(site.url)}</span>
       </a>
     {:else}
@@ -35,15 +35,15 @@
     gap: 4px 8px;
   }
   a {
-    width: 104px;
+    width: calc(92px * var(--s));
     display: grid;
     justify-items: center;
-    gap: 8px;
+    gap: calc(6px * var(--s));
     /* Frameless on the background, like Chrome shortcuts. */
     color: var(--text-on-bg);
     text-shadow: 0 1px 6px rgb(0 0 0 / 0.55);
     text-decoration: none;
-    padding: 12px 6px 10px;
+    padding: calc(6px * var(--s)) 4px calc(4px * var(--s));
     border-radius: 16px;
     transition: background 0.15s;
   }
@@ -54,8 +54,8 @@
     outline: none;
   }
   .icon {
-    width: 52px;
-    height: 52px;
+    width: calc(44px * var(--s));
+    height: calc(44px * var(--s));
     border-radius: 50%;
     display: grid;
     place-items: center;

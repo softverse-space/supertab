@@ -4,7 +4,7 @@
   import 'gridstack/dist/gridstack.min.css';
   import { onMount, tick } from 'svelte';
   import { removeItem } from '$lib/actions';
-  import { GRID_COLUMNS, type DashboardItem } from '$lib/settings';
+  import { GRID_COLUMNS, GRID_ROW, type DashboardItem } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
   import BookmarkGroup from './groups/BookmarkGroup.svelte';
   import { WIDGET_COMPONENTS } from './widgets/registry';
@@ -19,14 +19,14 @@
     const g = GridStack.init(
       {
         column: GRID_COLUMNS,
-        cellHeight: 80,
-        margin: 6,
+        cellHeight: Math.round(GRID_ROW * settings.value.appearance.scale),
+        margin: 5,
         mode: 'top',
         // Animation only in edit mode. On open, panels must not slide into place.
         animate: false,
         staticGrid: true,
         resizable: { handles: 'e,se,s,sw,w' },
-        columnOpts: { breakpoints: [{ w: 760, c: 1 }], layout: 'list' },
+        columnOpts: { breakpoints: [{ w: 760, c: 1 }], layout: 'list', columnMax: GRID_COLUMNS },
       },
       gridEl,
     );
@@ -36,6 +36,12 @@
     // Svelte renders the items after `grid` is set. Show the grid in the next frame.
     void tick().then(() => requestAnimationFrame(() => (ready = true)));
     return () => g.destroy(false);
+  });
+
+  // Row height follows the interface scale (ADR-0017).
+  $effect(() => {
+    const height = Math.round(GRID_ROW * settings.value.appearance.scale);
+    if (grid && grid.getCellHeight() !== height) grid.cellHeight(height);
   });
 
   $effect(() => {
@@ -121,7 +127,7 @@
 
 <style>
   .grid-stack {
-    margin: 0 -6px;
+    margin: 0 -5px;
     opacity: 0;
   }
   .grid-stack.ready {
