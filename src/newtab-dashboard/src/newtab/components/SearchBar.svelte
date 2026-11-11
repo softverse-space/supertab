@@ -1,64 +1,59 @@
 <script lang="ts">
-  import Favicon from './ui/Favicon.svelte';
   import Search from '@lucide/svelte/icons/search';
-  import X from '@lucide/svelte/icons/x';
-  import { search, type SearchTarget } from '$lib/search';
+  import { ui } from '$lib/state.svelte';
 
-  let query = $state('');
-  let target = $state<SearchTarget>('default');
+  /**
+   * Entry to the palette (ADR-0018). A click only focuses the field. The first typed character
+   * opens the palette with this text: the field morphs into the palette (View Transition).
+   */
+  let value = $state('');
   let input: HTMLInputElement | undefined = $state();
+  let wasOpen = false;
 
-  const ENGINES: { id: SearchTarget; label: string; site: string; placeholder: string }[] = [
-    { id: 'default', label: 'Google', site: 'https://www.google.com', placeholder: 'Hľadať v Google alebo zadať URL' },
-    { id: 'youtube', label: 'YouTube', site: 'https://www.youtube.com', placeholder: 'Hľadať na YouTube' },
-  ];
-  const engine = $derived(ENGINES.find((e) => e.id === target)!);
+  // After the palette closes, the caret returns to the field.
+  $effect(() => {
+    const open = ui.paletteOpen;
+    if (wasOpen && !open) input?.focus();
+    wasOpen = open;
+  });
+  let shortcut = $state('⌘K');
 
-  function onSubmit(event: SubmitEvent) {
-    event.preventDefault();
-    void search(query, target);
-  }
+  $effect(() => {
+    chrome.commands
+      .getAll()
+      .then((cmds) => (shortcut = cmds.find((c) => c.name === '_execute_action')?.shortcut || '/'))
+      .catch(() => undefined);
+  });
 
-  function choose(id: SearchTarget) {
-    target = id;
-    input?.focus();
+  function onInput() {
+    if (!value.trim()) return;
+    const text = value;
+    value = '';
+    ui.openPalette(text);
   }
 </script>
 
-<form class="search" onsubmit={onSubmit} role="search">
+<form
+  class="search"
+  class:hidden={ui.paletteOpen}
+  style:view-transition-name={ui.paletteOpen ? 'none' : 'search-box'}
+  onsubmit={(e) => e.preventDefault()}
+  role="search"
+>
   <span class="lead" aria-hidden="true"><Search size={20} strokeWidth={2} /></span>
   <!-- svelte-ignore a11y_autofocus -->
   <input
     bind:this={input}
-    bind:value={query}
+    bind:value
+    oninput={onInput}
     type="text"
     autofocus
     autocomplete="off"
     spellcheck="false"
-    placeholder={engine.placeholder}
-    aria-label={engine.placeholder}
+    placeholder="Hľadať v bookmarkoch, histórii a na webe"
+    aria-label="Hľadať v bookmarkoch, histórii a na webe"
   />
-  {#if query}
-    <button type="button" class="icon-btn" aria-label="Vymazať" onclick={() => ((query = ''), input?.focus())}>
-      <X size={18} />
-    </button>
-    <span class="divider" aria-hidden="true"></span>
-  {/if}
-  <div class="engines" role="radiogroup" aria-label="Vyhľadávač">
-    {#each ENGINES as e (e.id)}
-      <button
-        type="button"
-        role="radio"
-        aria-checked={target === e.id}
-        class:active={target === e.id}
-        title={e.label}
-        aria-label={e.label}
-        onclick={() => choose(e.id)}
-      >
-        <Favicon url={e.site} size={18} />
-      </button>
-    {/each}
-  </div>
+  <kbd>{shortcut}</kbd>
 </form>
 
 <style>
@@ -67,13 +62,16 @@
     align-items: center;
     gap: 4px;
     height: calc(46px * var(--s));
-    padding: 0 6px 0 16px;
+    padding: 0 12px 0 16px;
     border-radius: 999px;
     background: var(--noise), var(--search-bg);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(24px) saturate(140%);
     box-shadow: var(--glass-highlight), var(--card-shadow);
     transition: box-shadow 0.2s;
+  }
+  .search.hidden {
+    visibility: hidden;
   }
   .search:focus-within {
     box-shadow:
@@ -85,6 +83,9 @@
     display: grid;
     color: var(--text-muted);
     margin-right: 8px;
+  }
+  .search:focus-within .lead {
+    color: var(--accent);
   }
   input {
     flex: 1;
@@ -100,39 +101,13 @@
   input::placeholder {
     color: var(--text-muted);
   }
-  .divider {
-    width: 1px;
-    height: 24px;
-    background: var(--card-border-hover);
-    margin: 0 4px;
-  }
-  .engines {
-    display: flex;
-    gap: 2px;
-  }
-  .engines button {
-    width: calc(36px * var(--s));
-    height: calc(36px * var(--s));
-    border-radius: 999px;
-    border: 0;
-    background: none;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    opacity: 0.5;
-    filter: grayscale(0.6);
-    transition:
-      opacity 0.15s,
-      background 0.15s,
-      filter 0.15s;
-  }
-  .engines button:hover {
-    opacity: 0.9;
-    background: var(--hover);
-  }
-  .engines button.active {
-    opacity: 1;
-    filter: none;
+  kbd {
+    padding: 2px 8px;
+    border-radius: 7px;
     background: var(--surface-strong);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.75rem;
   }
 </style>

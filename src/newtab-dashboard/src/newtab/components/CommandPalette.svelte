@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PickedItem } from './PaletteView.svelte';
-    import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
+  import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
   import { ui } from '$lib/state.svelte';
   import PaletteView from './PaletteView.svelte';
 
@@ -13,7 +13,7 @@
   });
 
   function pick(hit: PickedItem, newTab: boolean) {
-    ui.paletteOpen = false;
+    ui.closePalette(false);
     if (hit.handled) return;
     if (!hit.url) {
       if (hit.id) ui.folderModal = hit.id;
@@ -30,10 +30,11 @@
     const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]');
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      ui.paletteOpen = !ui.paletteOpen;
+      if (ui.paletteOpen) ui.closePalette();
+      else ui.openPalette();
     } else if (e.key === '/' && !typing && !ui.paletteOpen) {
       e.preventDefault();
-      ui.paletteOpen = true;
+      ui.openPalette();
     }
   }
 
@@ -48,7 +49,7 @@
       void isTargetTab(msg).then((target) => {
         // Only the target dashboard answers. Others stay silent, so they do not answer "false" first.
         if (!target) return;
-        ui.paletteOpen = true;
+        ui.openPalette();
         respond(true);
       });
       return true; // Async response.
@@ -75,38 +76,39 @@
 <dialog
   bind:this={dialog}
   class="palette"
-  aria-label="Hľadať v bookmarkoch"
-  onclose={() => (ui.paletteOpen = false)}
-  onclick={(e) => e.target === dialog && (ui.paletteOpen = false)}
+  style:view-transition-name={ui.paletteOpen ? 'search-box' : 'none'}
+  aria-label="Hľadať v bookmarkoch, histórii a na webe"
+  oncancel={(e) => {
+    // Esc: close with the morph back into the search field.
+    e.preventDefault();
+    ui.closePalette();
+  }}
+  onclose={() => ui.closePalette(false)}
+  onclick={(e) => e.target === dialog && ui.closePalette()}
 >
-  {#if ui.paletteOpen}<PaletteView onpick={pick} />{/if}
+  {#if ui.paletteOpen}<PaletteView onpick={pick} initialQuery={ui.paletteQuery} />{/if}
 </dialog>
 
 <style>
   .palette {
-    width: min(640px, calc(100vw - 32px));
-    margin: 14vh auto auto;
+    width: min(calc(680px * var(--s) + 40px), calc(100vw - 32px));
+    margin: 12vh auto auto;
     padding: 0;
     border: 1px solid var(--glass-border);
-    border-radius: 20px;
+    border-radius: calc(var(--radius) + 4px);
     color: var(--text);
-    background: var(--noise), var(--panel-solid);
+    /* Same glass as the panels, a bit more opaque, so the results are easy to read. */
+    background: var(--noise), rgb(var(--glass-rgb) / 0.82);
+    backdrop-filter: blur(30px) saturate(140%);
     box-shadow:
-      0 30px 80px rgb(0 0 0 / 0.4),
-      0 6px 20px rgb(0 0 0 / 0.2);
+      var(--glass-highlight),
+      0 30px 80px rgb(0 0 0 / calc(0.3 * var(--shadow-k))),
+      0 6px 18px rgb(0 0 0 / calc(0.16 * var(--shadow-k)));
     overflow: hidden;
   }
+  /* A light sheet: the dashboard stays visible behind the palette. */
   .palette::backdrop {
-    background: rgb(0 0 0 / 0.35);
-    backdrop-filter: blur(6px);
-  }
-  .palette[open] {
-    animation: drop-in 0.16s ease-out;
-  }
-  @keyframes drop-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.98);
-    }
+    background: rgb(0 0 0 / 0.14);
+    backdrop-filter: blur(2px);
   }
 </style>

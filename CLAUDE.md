@@ -61,6 +61,7 @@ Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava k
 - Farby píšte len cez tokeny z `src/newtab/app.css` (svetlý a tmavý režim, ADR-0010). Nepíšte farby natvrdo.
 - Novú HTML stránku, na ktorú manifest priamo neodkazuje (napr. `web_accessible_resources`), pridajte do `build.rollupOptions.input` vo `vite.config.ts`. Inak ju CRXJS skopíruje nezostavenú.
 - Nepíšte `-webkit-backdrop-filter`. Minifikátor CSS potom zahodí štandardný `backdrop-filter` a rozmazanie v Chrome nefunguje.
+- Paletu otvárajte a zatvárajte len cez `ui.openPalette()` a `ui.closePalette()` (animácia, ADR-0018).
 - Popover a `<dialog>` sú v top layer. Prvok, ktorý musí byť nad modalom (menu, oznamy), musí byť popover.
 - Obrázky (pozadie, náhľady) patria do IndexedDB, nie do `chrome.storage`.
 - Nová karta sa musí zobraziť okamžite. Sieťové dáta načítajte až po prvom vykreslení.

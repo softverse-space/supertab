@@ -173,7 +173,7 @@
     class="icon-btn"
     title="Hľadať v bookmarkoch (⌘K)"
     aria-label="Hľadať v bookmarkoch"
-    onclick={() => (ui.paletteOpen = true)}><SearchIcon size={18} /></button
+    onclick={() => ui.openPalette()}><SearchIcon size={18} /></button
   >
   <button
     class="icon-btn"

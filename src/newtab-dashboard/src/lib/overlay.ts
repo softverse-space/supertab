@@ -22,8 +22,8 @@ export function mountOverlay(src: string, theme: string, closeType: string): voi
   const root = host.attachShadow({ mode: 'closed' });
   const style = document.createElement('style');
   style.textContent = `
-    .backdrop { position: fixed; inset: 0; z-index: 2147483646; background: rgb(0 0 0 / 0.32);
-      backdrop-filter: blur(6px) saturate(120%); animation: fade .14s ease-out; }
+    .backdrop { position: fixed; inset: 0; z-index: 2147483646; background: rgb(0 0 0 / 0.16);
+      backdrop-filter: blur(2px); animation: fade .16s ease-out; }
     iframe { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; margin: 0; padding: 0;
       z-index: 2147483647; background: transparent; color-scheme: ${theme === 'light' ? 'light' : 'dark'}; }
     @keyframes fade { from { opacity: 0; } }`;

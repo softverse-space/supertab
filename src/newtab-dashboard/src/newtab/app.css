@@ -265,6 +265,34 @@ input[type='range']::-webkit-slider-thumb {
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
 }
 
+/* Search field ↔ palette morph (View Transitions, ADR-0018). */
+::view-transition-group(search-box) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
+  border-radius: calc(var(--radius) + 4px);
+  overflow: clip;
+}
+::view-transition-old(search-box) {
+  animation: vt-out 0.14s ease-out both;
+}
+::view-transition-new(search-box) {
+  animation: vt-in 0.24s 0.08s ease-out both;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
 ::selection {
   background: rgb(var(--accent-rgb) / 0.35);
 }

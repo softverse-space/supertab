@@ -55,19 +55,20 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 16vh 16px 16px;
+    padding: 14vh 16px 16px;
   }
   .card {
-    width: min(680px, 100%);
+    width: min(calc(680px * var(--s) + 40px), 100%);
     border: 1px solid var(--glass-border);
-    border-radius: 22px;
+    border-radius: calc(var(--radius) + 4px);
     overflow: hidden;
     color: var(--text);
-    background: var(--noise), var(--panel-solid);
+    /* The iframe cannot blur the page behind it, so the card is almost opaque (same tint as panels). */
+    background: var(--noise), rgb(var(--glass-rgb) / 0.96);
     box-shadow:
-      0 40px 100px rgb(0 0 0 / 0.45),
-      0 8px 24px rgb(0 0 0 / 0.22),
-      var(--glass-highlight);
+      var(--glass-highlight),
+      0 30px 80px rgb(0 0 0 / calc(0.32 * var(--shadow-k))),
+      0 6px 18px rgb(0 0 0 / calc(0.16 * var(--shadow-k)));
     animation: drop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
   }
   @keyframes drop-in {

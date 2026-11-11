@@ -1,4 +1,5 @@
 /** Reactive app state (Svelte 5 runes). */
+import { flushSync } from 'svelte';
 import { onBookmarksChanged } from './bookmarks';
 import { urlKey } from './url';
 import type { BookmarkNode } from './bookmarks';
@@ -161,6 +162,22 @@ class UiState {
   theme = $state<'light' | 'dark'>('dark');
   colorPicker = $state<ColorPickerState | null>(null);
   paletteOpen = $state(false);
+  /** Text that the palette starts with (typed into the search field on the dashboard). */
+  paletteQuery = $state('');
+
+  /** Opens the palette. The search field morphs into the palette (ADR-0018). */
+  openPalette(query = ''): void {
+    if (this.paletteOpen) return;
+    this.paletteQuery = query;
+    morph(() => (this.paletteOpen = true));
+  }
+
+  /** Closes the palette. With `animate`, the palette morphs back into the search field. */
+  closePalette(animate = true): void {
+    if (!this.paletteOpen) return;
+    if (animate) morph(() => (this.paletteOpen = false));
+    else this.paletteOpen = false;
+  }
   /** Where a dragged bookmark will land. One hint for the whole page. */
   dropHint = $state<DropHint | null>(null);
   /** Large preview shown after the pointer rests on a tile. */
@@ -207,3 +224,19 @@ class ToastStore {
 }
 
 export const toasts = new ToastStore();
+
+/**
+ * Runs a DOM change as a View Transition: elements with the same view-transition-name
+ * (search field ↔ palette) morph into each other. Without support or with reduced motion: no animation.
+ */
+function morph(update: () => void): void {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduce) {
+    update();
+    return;
+  }
+  document.startViewTransition(() => {
+    update();
+    flushSync();
+  });
+}

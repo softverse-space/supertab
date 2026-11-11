@@ -29,7 +29,8 @@
     url?: string;
     handled?: boolean;
   }
-  let { onpick }: { onpick: (hit: PickedItem, newTab: boolean) => void } = $props();
+  let { onpick, initialQuery = '' }: { onpick: (hit: PickedItem, newTab: boolean) => void; initialQuery?: string } =
+    $props();
 
   let input: HTMLInputElement | undefined = $state();
   let list: HTMLDivElement | undefined = $state();
@@ -54,7 +55,12 @@
 
   onMount(() => {
     loadAll();
-    void tick().then(() => input?.focus());
+    // Continue with the text typed into the search field; the caret goes to the end.
+    query = initialQuery;
+    void tick().then(() => {
+      input?.focus();
+      input?.setSelectionRange(query.length, query.length);
+    });
     chrome.commands
       .getAll()
       .then((cmds) => (shortcut = cmds.find((c) => c.name === '_execute_action')?.shortcut ?? ''))
@@ -91,19 +97,30 @@
    * Last row, like the Chrome address bar: an address opens, other text is searched with the
    * default search engine. Both in a new tab. With no other result it is the only row.
    */
-  const web = $derived.by(() => {
+  type WebItem = { kind: 'url'; text: string; url: string } | { kind: 'search' | 'youtube'; text: string };
+  const webItems = $derived.by<WebItem[]>(() => {
     const text = query.trim();
-    if (!text) return null;
+    if (!text) return [];
     const url = asUrl(text);
-    return url ? { kind: 'url' as const, text, url } : { kind: 'search' as const, text };
+    if (url) return [{ kind: 'url', text, url }];
+    return [
+      { kind: 'search', text },
+      { kind: 'youtube', text },
+    ];
   });
-  const all = $derived<PickedItem[]>([...bookmarkHits, ...historyHits, ...(web ? [{ web: true } as PickedItem] : [])]);
   const webIndex = $derived(bookmarkHits.length + historyHits.length);
+  const all = $derived<PickedItem[]>([
+    ...bookmarkHits,
+    ...historyHits,
+    ...webItems.map((_, k) => ({ web: k }) as PickedItem),
+  ]);
 
-  async function openWeb() {
-    if (!web) return;
-    if (web.kind === 'url') await chrome.tabs.create({ url: web.url });
-    else await chrome.search.query({ text: web.text, disposition: 'NEW_TAB' });
+  async function openWeb(item: WebItem | undefined) {
+    if (!item) return;
+    if (item.kind === 'url') await chrome.tabs.create({ url: item.url });
+    else if (item.kind === 'youtube')
+      await chrome.tabs.create({ url: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.text)}` });
+    else await chrome.search.query({ text: item.text, disposition: 'NEW_TAB' });
     onpick({ handled: true }, true);
   }
 
@@ -114,7 +131,8 @@
 
   function open(hit: PickedItem | undefined, newTab: boolean) {
     if (!hit) return;
-    if ((hit as { web?: boolean }).web) void openWeb();
+    const web = (hit as { web?: number }).web;
+    if (web !== undefined) void openWeb(webItems[web]);
     else onpick(hit, newTab);
   }
 
@@ -149,7 +167,7 @@
     bind:this={input}
     bind:value={query}
     onkeydown={onKeydown}
-    placeholder={historyAllowed ? 'Hľadať v bookmarkoch a histórii…' : 'Hľadať v bookmarkoch…'}
+    placeholder={historyAllowed ? 'Hľadať v bookmarkoch, histórii a na webe…' : 'Hľadať v bookmarkoch a na webe…'}
     aria-label="Hľadať v bookmarkoch a histórii"
     aria-controls="palette-results"
     autocomplete="off"
@@ -218,26 +236,41 @@
       {/each}
     {/if}
 
-    {#if web}
+    {#if webItems.length}
       {#if webIndex === 0}<div class="nothing">V bookmarkoch ani histórii sa nič nenašlo.</div>{/if}
       <div class="section" role="presentation">Web</div>
-      <div
-        role="option"
-        tabindex="-1"
-        aria-selected={webIndex === active}
-        class="row"
-        class:active={webIndex === active}
-        onmousemove={() => (active = webIndex)}
-        onclick={() => void openWeb()}
-        onkeydown={() => undefined}
-      >
-        <span class="icon web">{#if web.kind === 'url'}<Globe size={18} />{:else}<Search size={18} />{/if}</span>
-        <span class="text">
-          <span class="title">{web.kind === 'url' ? web.text : `„${web.text}“`}</span>
-          <span class="sub">{web.kind === 'url' ? 'Otvoriť adresu na novej karte' : 'Hľadať na webe na novej karte'}</span>
-        </span>
-        {#if webIndex === active}<span class="enter"><CornerDownLeft size={16} /></span>{/if}
-      </div>
+      {#each webItems as item, k (item.kind)}
+        {@const i = webIndex + k}
+        <div
+          role="option"
+          tabindex="-1"
+          aria-selected={i === active}
+          class="row"
+          class:active={i === active}
+          onmousemove={() => (active = i)}
+          onclick={() => void openWeb(item)}
+          onkeydown={() => undefined}
+        >
+          {#if item.kind === 'url'}
+            <span class="icon web"><Globe size={18} /></span>
+          {:else if item.kind === 'search'}
+            <span class="icon"><Favicon url="https://www.google.com" size={18} /></span>
+          {:else}
+            <span class="icon"><Favicon url="https://www.youtube.com" size={18} /></span>
+          {/if}
+          <span class="text">
+            <span class="title">{item.kind === 'url' ? item.text : `„${item.text}“`}</span>
+            <span class="sub"
+              >{item.kind === 'url'
+                ? 'Otvoriť adresu na novej karte'
+                : item.kind === 'search'
+                  ? 'Hľadať na webe na novej karte'
+                  : 'Hľadať na YouTube na novej karte'}</span
+            >
+          </span>
+          {#if i === active}<span class="enter"><CornerDownLeft size={16} /></span>{/if}
+        </div>
+      {/each}
     {/if}
 
     {#if historyAllowed === false && !browsing}
@@ -264,7 +297,7 @@
     align-items: center;
     gap: 14px;
     padding: 0 20px;
-    height: 64px;
+    height: calc(60px * var(--s) + 4px);
     color: var(--accent);
     border-bottom: 1px solid var(--card-border);
   }
@@ -278,8 +311,8 @@
     background: none;
     color: var(--text);
     font: inherit;
-    font-size: 1.15rem;
-    font-weight: 400;
+    font-size: 1.2rem;
+    font-weight: 300;
     outline: none;
   }
   input::placeholder {
@@ -304,7 +337,7 @@
     align-items: center;
     gap: 12px;
     padding: 7px 12px 7px 10px;
-    border-radius: 12px;
+    border-radius: var(--tile-radius);
     cursor: pointer;
     outline: none;
     transition: background 0.1s;
@@ -423,9 +456,10 @@
   footer {
     display: flex;
     gap: 18px;
-    padding: 10px 18px;
+    padding: 9px 20px;
     font-size: 0.75rem;
     color: var(--text-muted);
+    background: var(--surface);
     border-top: 1px solid var(--card-border);
   }
   kbd {

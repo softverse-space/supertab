@@ -87,10 +87,8 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Zobrazenie bez rámu, priamo na pozadí, vycentrované, ako skratky v Chrome.
 
 ### F6: Vyhľadávanie
-- Google: `chrome.search.query` (predvolený vyhľadávač používateľa).
-- YouTube: presmerovanie na `youtube.com/results?search_query=…`.
-- Text bez medzier, ktorý vyzerá ako adresa (`github.com`, `localhost:5173`), sa otvorí ako URL.
-- Vyhľadávač sa prepína ikonami (favicon Google a YouTube) vpravo v poli.
+- Pole pod hodinami je vstup do palety (ADR-0018). Klik nastaví kurzor, prvý napísaný znak plynulo zmení pole na paletu s týmto textom. Esc ju vráti späť do poľa.
+- Sekcia Web v palete: „Hľadať na webe“ (`chrome.search.query`, predvolený vyhľadávač), „Hľadať na YouTube“, pre adresu „Otvoriť adresu“ (`github.com`, `localhost:5173`). Všetko na novej karte.
 
 ### F7: Pozadie a vzhľad
 - Režim: podľa systému, svetlý, tmavý (Nastavenia › Vzhľad, ADR-0010). Platí pre panely, karty, nastavenia aj dialógy.
