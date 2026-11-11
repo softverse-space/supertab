@@ -4,8 +4,10 @@ import pkg from './package.json' with { type: 'json' };
 // Keep permissions minimal. See docs/adr/0005-chrome-web-store-readiness.md.
 export default defineManifest({
   manifest_version: 3,
-  name: 'Newtab Dashboard',
-  description: 'Personal new tab dashboard: pinned bookmark groups, top sites, search and name days.',
+  // Texts in public/_locales. Chrome picks them by the browser language (ADR-0021).
+  default_locale: 'en',
+  name: '__MSG_extName__',
+  description: '__MSG_extDescription__',
   version: pkg.version,
   icons: {
     16: 'icons/icon-16.png',
@@ -19,14 +21,14 @@ export default defineManifest({
   },
   // The popup is the bookmark search. The global shortcut opens it on any page (B2).
   action: {
-    default_title: 'Hľadať v bookmarkoch',
+    default_title: '__MSG_searchBookmarks__',
     default_popup: 'src/popup/index.html',
     default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },
   },
   commands: {
     _execute_action: {
       suggested_key: { default: 'Ctrl+K', mac: 'Command+K' },
-      description: 'Hľadať v bookmarkoch',
+      description: '__MSG_searchBookmarks__',
     },
   },
   background: {

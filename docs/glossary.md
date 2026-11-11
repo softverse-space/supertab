@@ -16,6 +16,7 @@ Pre jednu vec používajte vždy ten istý pojem.
 | **Widget** | Samostatný blok dashboardu, napr. hodiny, počasie, Top Sites. |
 | **Služba** | Samostatný projekt v `src/<názov>/`, napr. extension alebo backend. |
 | **Režim úprav** | Stav dashboardu, v ktorom používateľ presúva panely a mení ich veľkosť. Zapína ho tlačidlo „✎“. |
+| **Jazyk rozhrania** | Jazyk textov v UI: slovenčina alebo angličtina. Určuje ho jazyk prehliadača (ADR-0021). |
 | **Panel** | Jedna položka na gride: skupina alebo widget. |
 | **Cesta priečinka** (`folderPath`) | Názvy priečinkov od najvyššej úrovne po priečinok skupiny. Slúži na nájdenie priečinka na inom zariadení. |
 | **Synchronizácia** | Ukladanie nastavení do `chrome.storage.sync` cez účet Chrome. Je voliteľná. |

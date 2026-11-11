@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { resolveGroupFolders } from '$lib/actions';
   import { settings, toasts } from '$lib/state.svelte';
   import { isSyncEnabled, setSyncEnabled } from '$lib/storage';
@@ -19,9 +20,9 @@
       await settings.reload();
       await resolveGroupFolders();
       enabled = on;
-      toasts.push(on ? 'Synchronizácia je zapnutá.' : 'Synchronizácia je vypnutá. Nastavenia sú len v tomto prehliadači.');
+      toasts.push(on ? t.syncSettings.on : t.syncSettings.off);
     } catch (e) {
-      toasts.push(`Synchronizáciu sa nepodarilo zmeniť: ${e instanceof Error ? e.message : String(e)}`);
+      toasts.push(t.syncSettings.failed(e instanceof Error ? e.message : String(e)));
     } finally {
       busy = false;
     }
@@ -30,13 +31,9 @@
 
 <label class="switch">
   <input type="checkbox" checked={enabled} disabled={busy} onchange={toggle} />
-  <span>Synchronizovať nastavenia cez účet Chrome</span>
+  <span>{t.syncSettings.enable}</span>
 </label>
-<p class="hint">
-  Synchronizujú sa skupiny, rozloženie, widgety, pozadie (okrem vlastného obrázka) a úlohy. Bookmarky synchronizuje
-  Chrome sám. Náhľady stránok zostanú na každom zariadení zvlášť. Ak iné zariadenie už má synchronizované nastavenia,
-  použijú sa tie.
-</p>
+<p class="hint">{t.syncSettings.hint}</p>
 
 <style>
   .switch {

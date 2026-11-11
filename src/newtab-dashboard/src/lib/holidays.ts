@@ -1,20 +1,21 @@
 import { dayKey } from './date';
+import { t } from './i18n';
 
 /** Fixed state holidays and memorial days of the Slovak Republic, key "MM-DD". */
 const FIXED: Readonly<Record<string, string>> = {
-  '01-01': 'Deň vzniku Slovenskej republiky',
-  '01-06': 'Zjavenie Pána (Traja králi)',
-  '05-01': 'Sviatok práce',
-  '05-08': 'Deň víťazstva nad fašizmom',
-  '07-05': 'Sviatok svätého Cyrila a Metoda',
-  '08-29': 'Výročie Slovenského národného povstania',
-  '09-01': 'Deň Ústavy Slovenskej republiky',
-  '09-15': 'Sedembolestná Panna Mária',
-  '11-01': 'Sviatok všetkých svätých',
-  '11-17': 'Deň boja za slobodu a demokraciu',
-  '12-24': 'Štedrý deň',
-  '12-25': 'Prvý sviatok vianočný',
-  '12-26': 'Druhý sviatok vianočný',
+  '01-01': t.holidays.republic,
+  '01-06': t.holidays.epiphany,
+  '05-01': t.holidays.labour,
+  '05-08': t.holidays.victory,
+  '07-05': t.holidays.cyrilMethodius,
+  '08-29': t.holidays.uprising,
+  '09-01': t.holidays.constitution,
+  '09-15': t.holidays.sorrows,
+  '11-01': t.holidays.allSaints,
+  '11-17': t.holidays.freedom,
+  '12-24': t.holidays.christmasEve,
+  '12-25': t.holidays.christmasDay,
+  '12-26': t.holidays.stStephen,
 };
 
 /** Easter Sunday (Gregorian calendar), anonymous Gregorian algorithm (Meeus/Jones/Butcher). */
@@ -45,7 +46,7 @@ export function getHoliday(date: Date): string | undefined {
   if (fixed) return fixed;
   const easter = easterSunday(date.getFullYear());
   const key = dayKey(date);
-  if (key === dayKey(addDays(easter, -2))) return 'Veľký piatok';
-  if (key === dayKey(addDays(easter, 1))) return 'Veľkonočný pondelok';
+  if (key === dayKey(addDays(easter, -2))) return t.holidays.goodFriday;
+  if (key === dayKey(addDays(easter, 1))) return t.holidays.easterMonday;
   return undefined;
 }

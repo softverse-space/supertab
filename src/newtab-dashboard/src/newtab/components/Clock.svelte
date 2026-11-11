@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { formatDate } from '$lib/date';
+  import { intlLocale, t } from '$lib/i18n';
   import { getHoliday } from '$lib/holidays';
   import { getNameDay } from '$lib/namedays';
 
@@ -8,7 +9,7 @@
   const timer = setInterval(() => (now = new Date()), 1000);
   onDestroy(() => clearInterval(timer));
 
-  const time = $derived(now.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' }));
+  const time = $derived(now.toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' }));
   const day = $derived(now.toDateString());
   const nameDay = $derived((void day, getNameDay(now)));
   const holiday = $derived((void day, getHoliday(now)));
@@ -18,7 +19,7 @@
   <div class="time">{time}</div>
   <div class="date">{formatDate(now)}</div>
   <div class="extra">
-    {#if nameDay}<span>Meniny: <strong>{nameDay}</strong></span>{/if}
+    {#if nameDay}<span>{t.clock.nameDay}: <strong>{nameDay}</strong></span>{/if}
     {#if holiday}<span class="holiday">{holiday}</span>{/if}
   </div>
 </div>

@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Newtab Dashboard" },
+  "extDescription": { "message": "Osobný dashboard na novej karte: pripnuté skupiny bookmarkov, top stránky, hľadanie a meniny." },
+  "searchBookmarks": { "message": "Hľadať v bookmarkoch" }
+}

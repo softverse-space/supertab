@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Favicon from '../ui/Favicon.svelte';
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { deleteBookmark } from '$lib/actions';
@@ -25,13 +26,13 @@
   function menu(event: MouseEvent) {
     ui.hover = null;
     ui.openMenu(event, [
-      { label: 'Otvoriť na novej karte', run: () => void chrome.tabs.create({ url, active: true }) },
-      { label: 'Upraviť', run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
-      { label: 'Kopírovať URL', run: () => void navigator.clipboard.writeText(url) },
+      { label: t.bookmarks.openNewTab, run: () => void chrome.tabs.create({ url, active: true }) },
+      { label: t.bookmarks.edit, run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
+      { label: t.bookmarks.copyUrl, run: () => void navigator.clipboard.writeText(url) },
       ...(settings.value.previews.enabled
-        ? [{ label: 'Obnoviť náhľad', run: () => void deletePreview(url).then(() => previews.bump(url)) }]
+        ? [{ label: t.bookmarks.refreshPreview, run: () => void deletePreview(url).then(() => previews.bump(url)) }]
         : []),
-      { label: 'Vymazať', danger: true, run: () => void deleteBookmark(node) },
+      { label: t.common.delete, danger: true, run: () => void deleteBookmark(node) },
     ]);
   }
 </script>
@@ -62,7 +63,7 @@
       <span class="host">{hostname(url)}</span>
     {/if}
   </a>
-  <button class="more" aria-label="Možnosti pre {node.title}" onclick={menu}><Ellipsis size={16} /></button>
+  <button class="more" aria-label={t.bookmarks.options(node.title)} onclick={menu}><Ellipsis size={16} /></button>
 </div>
 
 <style>

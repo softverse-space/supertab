@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { intlLocale, t } from '$lib/i18n';
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import type { WeatherLocation } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
@@ -15,7 +16,7 @@
 
   const location = $derived(settings.value.weather);
   const now = $derived(weather ? describeWeather(weather.current.code, weather.current.isDay) : undefined);
-  const dayName = new Intl.DateTimeFormat('sk-SK', { weekday: 'short' });
+  const dayName = new Intl.DateTimeFormat(intlLocale, { weekday: 'short' });
 
   $effect(() => {
     const loc = location ? ($state.snapshot(location) as WeatherLocation) : null;
@@ -24,7 +25,7 @@
     let cancelled = false;
     getWeather(loc).then(
       (w) => !cancelled && (weather = w),
-      () => !cancelled && (error = 'Počasie sa nepodarilo načítať.'),
+      () => !cancelled && (error = t.weatherWidget.loadFailed),
     );
     return () => (cancelled = true);
   });
@@ -35,10 +36,10 @@
     searching = true;
     try {
       results = await searchCity(query.trim());
-      if (!results.length) error = 'Mesto sa nenašlo.';
+      if (!results.length) error = t.weatherWidget.cityNotFound;
       else error = '';
     } catch {
-      error = 'Vyhľadávanie mesta zlyhalo.';
+      error = t.weatherWidget.searchFailed;
     } finally {
       searching = false;
     }
@@ -52,19 +53,19 @@
   }
 
   function menu(event: MouseEvent) {
-    ui.openMenu(event, [{ label: 'Zmeniť mesto', run: () => (editing = true) }]);
+    ui.openMenu(event, [{ label: t.weatherWidget.changeCity, run: () => (editing = true) }]);
   }
 </script>
 
-<Panel title="Počasie">
+<Panel title={t.widgets.weather}>
   {#snippet actions()}
-    <button class="icon-btn" aria-label="Menu počasia" onclick={menu}><Ellipsis size={18} /></button>
+    <button class="icon-btn" aria-label={t.weatherWidget.menu} onclick={menu}><Ellipsis size={18} /></button>
   {/snippet}
 
   {#if !location || editing}
     <form class="search" onsubmit={search}>
-      <input class="input" placeholder="Mesto, napr. Rimavská Sobota" bind:value={query} />
-      <button class="btn" disabled={searching}>Hľadať</button>
+      <input class="input" placeholder={t.weatherWidget.cityPlaceholder} bind:value={query} />
+      <button class="btn" disabled={searching}>{t.weatherWidget.search}</button>
     </form>
     <ul class="results">
       {#each results as city (`${city.latitude},${city.longitude}`)}
@@ -85,11 +86,11 @@
         <div class="muted">{now.label}</div>
       </div>
       <dl>
-        <dt>Pocitovo</dt>
+        <dt>{t.weatherWidget.feelsLike}</dt>
         <dd>{Math.round(weather.current.feelsLike)} °C</dd>
-        <dt>Zrážky</dt>
+        <dt>{t.weatherWidget.precipitation}</dt>
         <dd>{weather.current.precipitation.toFixed(1)} mm</dd>
-        <dt>Vietor</dt>
+        <dt>{t.weatherWidget.wind}</dt>
         <dd>{weather.current.wind.toFixed(1)} m/s</dd>
       </dl>
     </div>
@@ -102,11 +103,11 @@
         </div>
       {/each}
     </div>
-    <p class="source">Predpoveď: Open-Meteo</p>
+    <p class="source">{t.weatherWidget.source}: Open-Meteo</p>
   {:else if error}
     <p class="muted">{error}</p>
   {:else}
-    <p class="muted">Načítavam…</p>
+    <p class="muted">{t.common.loading}</p>
   {/if}
 </Panel>
 

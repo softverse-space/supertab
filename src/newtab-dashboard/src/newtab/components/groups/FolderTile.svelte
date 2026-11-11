@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Favicon from '../ui/Favicon.svelte';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import Folder from '@lucide/svelte/icons/folder';
@@ -27,12 +28,12 @@
 
   function menu(event: MouseEvent) {
     ui.openMenu(event, [
-      { label: 'Otvoriť', run: () => (ui.folderModal = node.id) },
-      ...(isPinned(node.id) ? [] : [{ label: 'Pripnúť ako skupinu', run: () => void pinFolder(node.id) }]),
-      { label: 'Otvoriť ako skupinu kariet', run: () => void openFolderAsTabGroup(node.id, node.title) },
-      { label: 'Otvoriť všetky odkazy', run: () => void openAllInFolder(node.id) },
-      { label: 'Premenovať', run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
-      { label: 'Vymazať priečinok', danger: true, run: () => void deleteFolder(node, children.length) },
+      { label: t.bookmarks.open, run: () => (ui.folderModal = node.id) },
+      ...(isPinned(node.id) ? [] : [{ label: t.bookmarks.pinAsGroup, run: () => void pinFolder(node.id) }]),
+      { label: t.bookmarks.openAsTabGroup, run: () => void openFolderAsTabGroup(node.id, node.title) },
+      { label: t.bookmarks.openAll, run: () => void openAllInFolder(node.id) },
+      { label: t.bookmarks.rename, run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
+      { label: t.bookmarks.deleteFolder, danger: true, run: () => void deleteFolder(node, children.length) },
     ]);
   }
 </script>

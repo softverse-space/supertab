@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Favicon from '../ui/Favicon.svelte';
   import { hostname, isHttpUrl } from '$lib/url';
   import Panel from '../ui/Panel.svelte';
@@ -44,10 +45,10 @@
   }
 </script>
 
-<Panel title="Nedávno zatvorené">
+<Panel title={t.widgets.recentlyClosed}>
   {#if !granted}
-    <p class="muted">Chrome ukáže názvy zatvorených kariet, až keď extension povolíte čítať karty.</p>
-    <button class="btn small" onclick={grant}>Povoliť</button>
+    <p class="muted">{t.recentlyClosed.permission}</p>
+    <button class="btn small" onclick={grant}>{t.recentlyClosed.allow}</button>
   {:else}
   <ul>
     {#each sessions as s, i (s.tab?.sessionId ?? s.window?.sessionId ?? i)}
@@ -64,7 +65,7 @@
         </button>
       </li>
     {:else}
-      <li class="muted">Žiadne zatvorené karty.</li>
+      <li class="muted">{t.recentlyClosed.empty}</li>
     {/each}
   </ul>
   {/if}

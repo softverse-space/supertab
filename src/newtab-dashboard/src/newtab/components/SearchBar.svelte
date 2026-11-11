@@ -1,5 +1,6 @@
 <script lang="ts">
   import Search from '@lucide/svelte/icons/search';
+  import { t } from '$lib/i18n';
   import { ui } from '$lib/state.svelte';
 
   /**
@@ -50,8 +51,8 @@
     autofocus
     autocomplete="off"
     spellcheck="false"
-    placeholder="Hľadať v bookmarkoch, histórii a na webe"
-    aria-label="Hľadať v bookmarkoch, histórii a na webe"
+    placeholder={t.search.placeholder}
+    aria-label={t.search.placeholder}
   />
   <kbd>{shortcut}</kbd>
 </form>

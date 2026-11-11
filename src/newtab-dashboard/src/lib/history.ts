@@ -1,5 +1,6 @@
 /** Browsing history for the palette (optional permission "history", ADR-0014). */
 import type { HistoryEntry } from './bookmarkSearch';
+import { intlLocale } from './i18n';
 
 export const HISTORY_PERMISSION: chrome.permissions.Permissions = { permissions: ['history'] };
 const DAYS = 90;
@@ -32,9 +33,9 @@ export async function loadHistory(): Promise<HistoryEntry[]> {
   );
 }
 
-const rtf = new Intl.RelativeTimeFormat('sk', { numeric: 'auto' });
+const rtf = new Intl.RelativeTimeFormat(intlLocale, { numeric: 'auto' });
 
-/** "pred 5 minútami", "včera", "pred 3 týždňami". */
+/** "pred 5 minútami", "včera" in Slovak; "5 minutes ago", "yesterday" in English. */
 export function relativeTime(time: number, now = Date.now()): string {
   const sec = Math.round((time - now) / 1000);
   const abs = Math.abs(sec);

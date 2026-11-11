@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { PickedItem } from './PaletteView.svelte';
+  import { t } from '$lib/i18n';
   import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
   import { ui } from '$lib/state.svelte';
   import PaletteView from './PaletteView.svelte';
@@ -77,7 +78,7 @@
   bind:this={dialog}
   class="palette"
   style:view-transition-name={ui.paletteOpen ? 'search-box' : 'none'}
-  aria-label="Hľadať v bookmarkoch, histórii a na webe"
+  aria-label={t.search.placeholder}
   oncancel={(e) => {
     // Esc: close with the morph back into the search field.
     e.preventDefault();

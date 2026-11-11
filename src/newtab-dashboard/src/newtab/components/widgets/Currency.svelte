@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { intlLocale, t } from '$lib/i18n';
   import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
   import { convert, getRates, type Rates } from '$lib/currency';
   import { settings } from '$lib/state.svelte';
@@ -13,28 +14,28 @@
   $effect(() => {
     getRates().then(
       (r) => (rates = r),
-      () => (error = 'Kurzy sa nepodarilo načítať.'),
+      () => (error = t.currency.loadFailed),
     );
   });
 
   const codes = $derived(rates ? Object.keys(rates.rates).sort() : []);
   const result = $derived(rates ? convert(amount, from, to, rates.rates) : undefined);
-  const fmt = new Intl.NumberFormat('sk-SK', { maximumFractionDigits: 4 });
+  const fmt = new Intl.NumberFormat(intlLocale, { maximumFractionDigits: 4 });
 
   function swap() {
     [from, to] = [to, from];
   }
 </script>
 
-<Panel title="Kurzy mien" subtitle={rates ? `ECB, ${new Date(rates.date).toLocaleDateString('sk-SK')}` : undefined}>
+<Panel title={t.widgets.currency} subtitle={rates ? `ECB, ${new Date(rates.date).toLocaleDateString(intlLocale)}` : undefined}>
   {#if rates}
     <div class="converter">
-      <input class="input" type="number" min="0" step="any" bind:value={amount} aria-label="Suma" />
-      <select class="input" bind:value={from} aria-label="Z meny">
+      <input class="input" type="number" min="0" step="any" bind:value={amount} aria-label={t.currency.amount} />
+      <select class="input" bind:value={from} aria-label={t.currency.from}>
         {#each codes as code (code)}<option>{code}</option>{/each}
       </select>
-      <button class="icon-btn swap" onclick={swap} aria-label="Vymeniť meny"><ArrowLeftRight size={16} /></button>
-      <select class="input" bind:value={to} aria-label="Do meny">
+      <button class="icon-btn swap" onclick={swap} aria-label={t.currency.swap}><ArrowLeftRight size={16} /></button>
+      <select class="input" bind:value={to} aria-label={t.currency.to}>
         {#each codes as code (code)}<option>{code}</option>{/each}
       </select>
     </div>
@@ -54,7 +55,7 @@
       </tbody>
     </table>
   {:else}
-    <p class="muted">{error || 'Načítavam…'}</p>
+    <p class="muted">{error || t.common.loading}</p>
   {/if}
 </Panel>
 

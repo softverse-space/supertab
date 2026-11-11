@@ -46,7 +46,7 @@ Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava k
 
 - Dokumentácia (`docs/`, `README.md`, `CLAUDE.md`): slovenčina so správnou diakritikou, štýl ASD STE100 (krátke vety, jeden pojem pre jednu vec).
 - Kód, identifikátory, komentáre v kóde, commit správy: angličtina.
-- Texty v UI extension: slovenčina.
+- Texty v UI extension: slovenčina a angličtina (ADR-0021). Píšte ich len cez `t` z `$lib/i18n`. Nový text pridajte do `src/lib/i18n/sk.ts` aj `en.ts`. Formát dátumu a čísel berte z `intlLocale`, nie `'sk-SK'`.
 
 ## Pravidlá pre Chrome extension
 

@@ -1,4 +1,6 @@
-const formatter = new Intl.DateTimeFormat('sk-SK', {
+import { intlLocale } from './i18n';
+
+const formatter = new Intl.DateTimeFormat(intlLocale, {
   weekday: 'long',
   day: 'numeric',
   month: 'long',

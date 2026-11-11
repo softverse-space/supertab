@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import X from '@lucide/svelte/icons/x';
   import Check from '@lucide/svelte/icons/check';
   import Plus from '@lucide/svelte/icons/plus';
@@ -20,19 +21,19 @@
 
 {#if ui.settingsOpen}
   <div class="backdrop" onclick={() => (ui.settingsOpen = false)} role="presentation"></div>
-  <aside class="glass drawer" aria-label="Nastavenia">
+  <aside class="glass drawer" aria-label={t.settings.title}>
     <header>
-      <h2>Nastavenia</h2>
-      <button class="icon-btn" aria-label="Zavrieť" onclick={() => (ui.settingsOpen = false)}><X size={18} /></button>
+      <h2>{t.settings.title}</h2>
+      <button class="icon-btn" aria-label={t.common.close} onclick={() => (ui.settingsOpen = false)}><X size={18} /></button>
     </header>
 
     <section>
-      <h3>Skupiny z bookmarkov</h3>
+      <h3>{t.settings.groups}</h3>
       <FolderPicker />
     </section>
 
     <section>
-      <h3>Widgety</h3>
+      <h3>{t.settings.widgets}</h3>
       <div class="widgets">
         {#each AVAILABLE_WIDGETS as widget (widget)}
           <button class="btn small" disabled={used.has(widget)} onclick={() => addWidget(widget as WidgetType)}>
@@ -44,27 +45,27 @@
     </section>
 
     <section>
-      <h3>Hľadanie</h3>
+      <h3>{t.settings.search}</h3>
       <SearchSettings />
     </section>
 
     <section>
-      <h3>Náhľady stránok</h3>
+      <h3>{t.settings.previews}</h3>
       <PreviewSettings />
     </section>
 
     <section>
-      <h3>Vzhľad</h3>
+      <h3>{t.settings.appearance}</h3>
       <AppearanceSettings />
     </section>
 
     <section>
-      <h3>Pozadie</h3>
+      <h3>{t.settings.background}</h3>
       <BackgroundSettings />
     </section>
 
     <section>
-      <h3>Synchronizácia</h3>
+      <h3>{t.settings.sync}</h3>
       <SyncSettings />
     </section>
 

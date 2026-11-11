@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { openAllInFolder, openFolderAsTabGroup, removeItem } from '$lib/actions';
   import { getChildren, getNode, type BookmarkNode } from '$lib/bookmarks';
@@ -17,7 +18,7 @@
   let over = $state(false);
   const folderId = $derived(folderIdOf(item));
   const view = $derived<GroupView>(item.view ?? 'cards');
-  const title = $derived(folder?.title ?? item.folderPath.at(-1) ?? 'Priečinok');
+  const title = $derived(folder?.title ?? item.folderPath.at(-1) ?? t.bookmarks.folder);
   const colorVars = $derived.by(() => {
     const hs = findGroupColor(item.color);
     return hs ? groupColorVars(hs, ui.theme) : undefined;
@@ -50,9 +51,9 @@
   );
 
   const VIEWS: { id: GroupView; label: string }[] = [
-    { id: 'cards', label: 'Karty s náhľadom' },
-    { id: 'icons', label: 'Ikony' },
-    { id: 'list', label: 'Zoznam' },
+    { id: 'cards', label: t.views.cardsWithPreview },
+    { id: 'icons', label: t.views.icons },
+    { id: 'list', label: t.views.list },
   ];
 
   function setView(v: GroupView) {
@@ -64,17 +65,17 @@
 
   function menu(event: MouseEvent) {
     ui.openMenu(event, [
-      { label: 'Pridať odkaz', run: () => (ui.bookmarkDialog = { mode: 'add', parentId: folderId }) },
-      { label: 'Nový podpriečinok', run: () => (ui.bookmarkDialog = { mode: 'addFolder', parentId: folderId }) },
+      { label: t.bookmarks.addLink, run: () => (ui.bookmarkDialog = { mode: 'add', parentId: folderId }) },
+      { label: t.bookmarks.newSubfolder, run: () => (ui.bookmarkDialog = { mode: 'addFolder', parentId: folderId }) },
       {
-        label: 'Farba skupiny…',
+        label: `${t.groups.color}…`,
         run: () => (ui.colorPicker = { x: event.clientX, y: event.clientY, value: item.color, pick: setColor }),
       },
-      ...VIEWS.filter((v) => v.id !== view).map((v) => ({ label: `Zobraziť: ${v.label}`, run: () => setView(v.id) })),
-      { label: 'Otvoriť ako skupinu kariet', run: () => void openFolderAsTabGroup(folderId, title) },
-      { label: 'Otvoriť všetky odkazy', run: () => void openAllInFolder(folderId) },
-      { label: 'Upraviť rozloženie', run: () => (ui.editMode = true) },
-      { label: 'Odopnúť skupinu', run: () => removeItem(item.id) },
+      ...VIEWS.filter((v) => v.id !== view).map((v) => ({ label: `${t.groups.show}: ${v.label}`, run: () => setView(v.id) })),
+      { label: t.bookmarks.openAsTabGroup, run: () => void openFolderAsTabGroup(folderId, title) },
+      { label: t.bookmarks.openAll, run: () => void openAllInFolder(folderId) },
+      { label: t.app.editLayout, run: () => (ui.editMode = true) },
+      { label: t.dashboard.unpinGroup, run: () => removeItem(item.id) },
     ]);
   }
 </script>
@@ -87,13 +88,13 @@
   vars={colorVars}
 >
   {#snippet actions()}
-    <button class="icon-btn" aria-label="Menu skupiny" onclick={menu}><Ellipsis size={18} /></button>
+    <button class="icon-btn" aria-label={t.groups.menu} onclick={menu}><Ellipsis size={18} /></button>
   {/snippet}
   {#if missing}
     <p class="muted">
-      Priečinok „{item.folderPath.join(' › ')}“ sa na tomto zariadení nenašiel. Možno ste ho vymazali alebo presunuli.
+      {t.groups.missing(item.folderPath.join(' › '))}
     </p>
-    <button class="btn" onclick={() => removeItem(item.id)}>Odopnúť</button>
+    <button class="btn" onclick={() => removeItem(item.id)}>{t.groups.unpin}</button>
   {:else}
     <TileGrid nodes={children} parentId={folderId} {view} />
   {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { intlLocale, t } from '$lib/i18n';
   import { getPreview, type PreviewRecord } from '$lib/previews';
   import { ui } from '$lib/state.svelte';
   import { hostname } from '$lib/url';
@@ -10,7 +11,7 @@
   let pos = $state({ x: 0, y: 0 });
 
   const WIDTH = 440;
-  const dateFmt = new Intl.DateTimeFormat('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const dateFmt = new Intl.DateTimeFormat(intlLocale, { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   $effect(() => {
     const hover = ui.hover;
@@ -53,7 +54,7 @@
       <div class="url">{ui.hover.url}</div>
       {#if record}
         <div class="source">
-          {record.source === 'og' ? 'Obrázok stránky' : 'Snímka obrazovky'} · {dateFmt.format(record.capturedAt)}
+          {record.source === 'og' ? t.previews.pageImage : t.previews.screenshot} · {dateFmt.format(record.capturedAt)}
         </div>
       {/if}
     </div>

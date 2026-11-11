@@ -24,6 +24,7 @@
 | `previews.ts` | Náhľady stránok: čítanie, zápis, oprávnenie (ADR-0004). Používa ho aj service worker. |
 | `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
 | `favicon.ts`, `url.ts`, `search.ts` | Favicony, práca s URL, vyhľadávanie. |
+| `i18n/` | Texty UI v slovenčine a angličtine, jazyk podľa prehliadača, `intlLocale` pre formát dátumu a čísel (ADR-0021). |
 
 ## Komponenty v `src/newtab/components/`
 

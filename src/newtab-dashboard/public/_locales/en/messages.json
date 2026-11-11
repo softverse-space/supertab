@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Newtab Dashboard" },
+  "extDescription": { "message": "Personal new tab dashboard: pinned bookmark groups, top sites, search and name days." },
+  "searchBookmarks": { "message": "Search bookmarks" }
+}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import X from '@lucide/svelte/icons/x';
   import { toasts } from '$lib/state.svelte';
 
@@ -26,7 +27,7 @@
           }}>{toast.action.label}</button
         >
       {/if}
-      <button class="icon-btn" aria-label="Zavrieť" onclick={() => toasts.dismiss(toast.id)}><X size={16} /></button>
+      <button class="icon-btn" aria-label={t.common.close} onclick={() => toasts.dismiss(toast.id)}><X size={16} /></button>
     </div>
   {/each}
 </div>

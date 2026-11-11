@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { t } from '$lib/i18n';
   import { handleNodeRemoved, refreshGroupPaths, resolveGroupFolders } from '$lib/actions';
   import { resolveBackground } from '$lib/background';
   import { ACCENT_PRESETS, hsFromGradient, hsFromImage, NEUTRAL, snapHs, themeColorVars, type Hs } from '$lib/colors';
@@ -54,8 +55,8 @@
       if (localStorage.getItem('shortcutHint') === today) return;
       localStorage.setItem('shortcutHint', today);
       toasts.push(
-        'Klávesová skratka pre hľadanie nie je nastavená.',
-        { label: 'Nastaviť', run: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
+        t.app.shortcutMissing,
+        { label: t.app.shortcutSet, run: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
         12000,
       );
     } catch {
@@ -171,19 +172,19 @@
 <div class="toolbar">
   <button
     class="icon-btn"
-    title="Hľadať v bookmarkoch (⌘K)"
-    aria-label="Hľadať v bookmarkoch"
+    title={`${t.common.searchBookmarks} (⌘K)`}
+    aria-label={t.common.searchBookmarks}
     onclick={() => ui.openPalette()}><SearchIcon size={18} /></button
   >
   <button
     class="icon-btn"
     class:active={ui.editMode}
-    title="Upraviť rozloženie"
-    aria-label="Upraviť rozloženie"
+    title={t.app.editLayout}
+    aria-label={t.app.editLayout}
     aria-pressed={ui.editMode}
     onclick={() => (ui.editMode = !ui.editMode)}><LayoutGrid size={18} /></button
   >
-  <button class="icon-btn" title="Nastavenia" aria-label="Nastavenia" onclick={() => (ui.settingsOpen = true)}
+  <button class="icon-btn" title={t.settings.title} aria-label={t.settings.title} onclick={() => (ui.settingsOpen = true)}
     ><Settings size={18} /></button
   >
 </div>

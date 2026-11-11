@@ -1,6 +1,7 @@
 /** Reactive app state (Svelte 5 runes). */
 import { flushSync } from 'svelte';
 import { onBookmarksChanged } from './bookmarks';
+import { t } from './i18n';
 import { urlKey } from './url';
 import type { BookmarkNode } from './bookmarks';
 import { type GroupItem, type Settings, defaultSettings, migrateSettings } from './settings';
@@ -42,7 +43,7 @@ class SettingsStore {
       await saveSettings(snapshot);
     } catch (e) {
       // storage.sync has quotas (8 KB per item, write rate limits).
-      toasts.push(`Nastavenia sa nepodarilo uložiť: ${e instanceof Error ? e.message : String(e)}`);
+      toasts.push(t.settings.saveFailed(e instanceof Error ? e.message : String(e)));
     }
   }
 
@@ -195,7 +196,7 @@ class UiState {
     this.menu = { x: event.clientX, y: event.clientY, items };
   }
 
-  ask(message: string, confirmLabel = 'Potvrdiť'): Promise<boolean> {
+  ask(message: string, confirmLabel = t.common.confirm): Promise<boolean> {
     return new Promise((resolve) => (this.confirm = { message, confirmLabel, resolve }));
   }
 }

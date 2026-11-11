@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { isPinned, pinFolder } from '$lib/actions';
   import { getAncestors, getChildren, type BookmarkNode } from '$lib/bookmarks';
   import { bookmarks, settings, ui } from '$lib/state.svelte';
@@ -35,7 +36,7 @@
 
 <Dialog open={ui.folderModal !== null} title={current?.title ?? ''} wide onclose={() => (ui.folderModal = null)}>
   {#snippet header()}
-    <nav class="crumbs" aria-label="Cesta k priečinku">
+    <nav class="crumbs" aria-label={t.bookmarks.folderPath}>
       {#each ancestors as node, i (node.id)}
         {#if i > 0}<span class="sep">›</span>{/if}
         <button class="crumb" class:current={i === ancestors.length - 1} onclick={() => (ui.folderModal = node.id)}>
@@ -46,21 +47,21 @@
   {/snippet}
   <div class="toolbar">
     <button class="btn" disabled={pinned} onclick={() => ui.folderModal && void pinFolder(ui.folderModal)}>
-      {pinned ? 'Pripnuté' : 'Pripnúť ako skupinu'}
+      {pinned ? t.folderPicker.pinned : t.bookmarks.pinAsGroup}
     </button>
     <button class="btn" onclick={() => ui.folderModal && (ui.bookmarkDialog = { mode: 'add', parentId: ui.folderModal })}>
-      + Pridať odkaz
+      + {t.bookmarks.addLink}
     </button>
     <button class="btn" onclick={() => ui.folderModal && (ui.bookmarkDialog = { mode: 'addFolder', parentId: ui.folderModal })}>
-      + Nový priečinok
+      + {t.bookmarks.newFolder}
     </button>
       <button
       class="btn"
       onclick={() => ui.folderModal && current && void openFolderAsTabGroup(ui.folderModal, current.title)}
-      ><Layers size={15} /> Otvoriť ako skupinu kariet</button
+      ><Layers size={15} /> {t.bookmarks.openAsTabGroup}</button
     >
-    <div class="views" role="radiogroup" aria-label="Zobrazenie">
-      {#each [{ id: 'cards', label: 'Karty', Icon: LayoutGrid }, { id: 'icons', label: 'Ikony', Icon: Grid3x3 }, { id: 'list', label: 'Zoznam', Icon: List }] as v (v.id)}
+    <div class="views" role="radiogroup" aria-label={t.views.label}>
+      {#each [{ id: 'cards', label: t.views.cards, Icon: LayoutGrid }, { id: 'icons', label: t.views.icons, Icon: Grid3x3 }, { id: 'list', label: t.views.list, Icon: List }] as v (v.id)}
         <button
           role="radio"
           aria-checked={view === v.id}

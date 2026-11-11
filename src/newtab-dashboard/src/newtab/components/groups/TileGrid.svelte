@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Plus from '@lucide/svelte/icons/plus';
   import { flip } from 'svelte/animate';
   import { isFolder, type BookmarkNode } from '$lib/bookmarks';
@@ -29,9 +30,9 @@
       {/if}
     </div>
   {/each}
-  <button class="add" title="Pridať odkaz" onclick={() => (ui.bookmarkDialog = { mode: 'add', parentId })}>
+  <button class="add" title={t.bookmarks.addLink} onclick={() => (ui.bookmarkDialog = { mode: 'add', parentId })}>
     <Plus size={view === 'list' ? 16 : 22} />
-    {#if view === 'list'}<span>Pridať odkaz</span>{:else}<span class="sr">Pridať odkaz</span>{/if}
+    {#if view === 'list'}<span>{t.bookmarks.addLink}</span>{:else}<span class="sr">{t.bookmarks.addLink}</span>{/if}
   </button>
 </div>
 

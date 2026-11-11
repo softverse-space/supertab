@@ -1,4 +1,5 @@
 /** User actions that change settings or bookmarks. */
+import { t } from './i18n';
 import {
   collectIds,
   createBookmark,
@@ -26,7 +27,7 @@ export async function pinFolder(folderId: string): Promise<void> {
   settings.update((s) => {
     s.items.push({ id, kind: 'group', folderId, folderPath, grid: { x: 0, y: bottomRow(s.items), w: 7, h: 4 } });
   });
-  toasts.push(`Priečinok „${folderPath.at(-1) ?? ''}“ je pripnutý.`);
+  toasts.push(t.actions.folderPinned(folderPath.at(-1) ?? ''));
 }
 
 export function isPinned(folderId: string): boolean {
@@ -52,7 +53,7 @@ const TAB_GROUP_COLORS = ['blue', 'cyan', 'green', 'yellow', 'orange', 'red', 'p
 export async function openFolderAsTabGroup(folderId: string, title: string): Promise<void> {
   const links = (await getChildren(folderId)).filter((n) => !isFolder(n) && n.url);
   if (!links.length) {
-    toasts.push('Priečinok nemá žiadne odkazy.');
+    toasts.push(t.actions.folderEmpty);
     return;
   }
   const tabs = [];
@@ -77,20 +78,20 @@ export const BOOKMARK_MIME = 'application/x-newtab-bookmark-id';
 export async function deleteBookmark(node: BookmarkNode): Promise<void> {
   const { parentId, index, title, url } = node;
   await removeBookmark(node.id);
-  toasts.push(`Odkaz „${title}“ je vymazaný.`, {
-    label: 'Vrátiť späť',
+  toasts.push(t.actions.linkDeleted(title), {
+    label: t.common.undo,
     run: () => void createBookmark({ parentId, index, title, url }),
   });
 }
 
 export async function deleteFolder(node: BookmarkNode, itemCount: number): Promise<void> {
   const ok = await ui.ask(
-    `Vymazať priečinok „${node.title}“ a celý jeho obsah (${itemCount} položiek)? Túto akciu nemožno vrátiť späť.`,
-    'Vymazať',
+    t.actions.deleteFolderConfirm(node.title, itemCount),
+    t.common.delete,
   );
   if (!ok) return;
   await removeFolderTree(node.id);
-  toasts.push(`Priečinok „${node.title}“ je vymazaný.`);
+  toasts.push(t.actions.folderDeleted(node.title));
 }
 
 /** Moves a bookmark before the target node, or to the end of a folder when index is undefined. */
@@ -98,7 +99,7 @@ export async function moveBookmarkTo(id: string, parentId: string, index?: numbe
   try {
     await moveBookmark(id, index === undefined ? { parentId } : { parentId, index });
   } catch {
-    toasts.push('Položku nemožno presunúť sem. Priečinok nemožno presunúť do seba.');
+    toasts.push(t.actions.cannotMove);
   }
 }
 
@@ -131,7 +132,7 @@ export function handleNodeRemoved(node: BookmarkNode): void {
   settings.update((s) => {
     s.items = s.items.filter((i) => !removed.includes(i));
   });
-  toasts.push(`Skupina „${node.title}“ zmizla, lebo jej priečinok bol vymazaný.`);
+  toasts.push(t.actions.groupRemoved(node.title));
 }
 
 /** Keeps folderPath of pinned groups current after a rename or move. */

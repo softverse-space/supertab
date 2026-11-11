@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Favicon from '../ui/Favicon.svelte';
   import { settings } from '$lib/state.svelte';
   import { hostname } from '$lib/url';
@@ -14,7 +15,7 @@
 </script>
 
 <!-- Chrome-like shortcuts: a centered row without a header. -->
-<Panel title="Top Sites" bare>
+<Panel title={t.widgets.topSites} bare>
   <div class="sites">
     {#each visible as site (site.url)}
       <a href={site.url} title="{site.title}&#10;{site.url}">
@@ -22,7 +23,7 @@
         <span class="name">{site.title || hostname(site.url)}</span>
       </a>
     {:else}
-      <p class="muted">Chrome zatiaľ nemá najnavštevovanejšie stránky.</p>
+      <p class="muted">{t.topSites.empty}</p>
     {/each}
   </div>
 </Panel>

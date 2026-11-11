@@ -101,9 +101,9 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Scrollbary sú skryté. Ukážu sa, až keď je myš nad oblasťou, ktorá sa posúva.
 
 ### F8: Dátum, čas a meniny
-- Čas, dátum v slovenčine, meniny podľa slovenského kalendára.
+- Čas a dátum v jazyku rozhrania (F11). Meniny podľa slovenského kalendára, aj v angličtine.
 - Kalendár menín je statická tabuľka v extension (366 dní, `src/lib/namedays.ts`). **Údaje treba overiť** podľa oficiálneho kalendára.
-- Štátne sviatky a pamätné dni SR (`src/lib/holidays.ts`). Veľký piatok a Veľkonočný pondelok sa počítajú z dátumu Veľkej noci. Zoznam neurčuje, či je deň voľný.
+- Štátne sviatky a pamätné dni SR (`src/lib/holidays.ts`). Názvy sviatkov sú v jazyku rozhrania. Veľký piatok a Veľkonočný pondelok sa počítajú z dátumu Veľkej noci. Zoznam neurčuje, či je deň voľný.
 
 ### F9: Widgety
 Widgety pridáva používateľ v nastaveniach. Každý widget môže byť na dashboarde najviac raz.
@@ -139,6 +139,13 @@ Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Un
 - Prepínač v nastaveniach. Synchronizujú sa skupiny, rozloženie, widgety, pozadie (okrem vlastného obrázka) a úlohy.
 - Pri zapnutí majú prednosť nastavenia, ktoré už sú v účte Chrome (z iného zariadenia).
 - Skupina nájde svoj priečinok na inom zariadení podľa cesty (ADR-0009).
+
+### F11: Jazyk rozhrania
+1. UI je po slovensky alebo po anglicky (ADR-0021).
+2. Jazyk určuje jazyk prehliadača: slovenčina pre `sk`, angličtina pre každý iný jazyk.
+3. Používateľ jazyk nenastavuje.
+4. Dátum, čas a čísla majú formát podľa jazyka rozhrania.
+5. Popis extension v manifeste a v obchode je v oboch jazykoch (`public/_locales`).
 
 ## Otvorené otázky
 - Overenie kalendára menín podľa oficiálneho zdroja.

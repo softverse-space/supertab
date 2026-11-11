@@ -1,5 +1,6 @@
 /** Weather from Open-Meteo (no API key, ADR-0008). */
 import { cached, fetchJson } from './cache';
+import { locale, t } from './i18n';
 import type { WeatherLocation } from './settings';
 
 export interface CityResult extends WeatherLocation {
@@ -23,7 +24,7 @@ const TTL_MS = 30 * 60 * 1000;
 
 export async function searchCity(name: string): Promise<CityResult[]> {
   const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
-  url.search = new URLSearchParams({ name, count: '6', language: 'sk', format: 'json' }).toString();
+  url.search = new URLSearchParams({ name, count: '6', language: locale, format: 'json' }).toString();
   const data = await fetchJson<{
     results?: { name: string; latitude: number; longitude: number; country?: string; admin1?: string }[];
   }>(url.toString());
@@ -86,16 +87,16 @@ export function getWeather(loc: WeatherLocation): Promise<Weather> {
 
 export type WeatherIcon = 'sun' | 'moon' | 'cloud-sun' | 'cloud-moon' | 'cloud' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm';
 
-/** WMO weather code to a Slovak label and an icon name. */
+/** WMO weather code to a label in the UI language and an icon name. */
 export function describeWeather(code: number, isDay = true): { label: string; icon: WeatherIcon } {
-  if (code === 0) return { label: 'Jasno', icon: isDay ? 'sun' : 'moon' };
-  if (code <= 2) return { label: 'Polojasno', icon: isDay ? 'cloud-sun' : 'cloud-moon' };
-  if (code === 3) return { label: 'Zamračené', icon: 'cloud' };
-  if (code <= 48) return { label: 'Hmla', icon: 'fog' };
-  if (code <= 57) return { label: 'Mrholenie', icon: 'drizzle' };
-  if (code <= 67) return { label: 'Dážď', icon: 'rain' };
-  if (code <= 77) return { label: 'Sneženie', icon: 'snow' };
-  if (code <= 82) return { label: 'Prehánky', icon: 'rain' };
-  if (code <= 86) return { label: 'Snehové prehánky', icon: 'snow' };
-  return { label: 'Búrka', icon: 'storm' };
+  if (code === 0) return { label: t.weather.clear, icon: isDay ? 'sun' : 'moon' };
+  if (code <= 2) return { label: t.weather.partlyCloudy, icon: isDay ? 'cloud-sun' : 'cloud-moon' };
+  if (code === 3) return { label: t.weather.overcast, icon: 'cloud' };
+  if (code <= 48) return { label: t.weather.fog, icon: 'fog' };
+  if (code <= 57) return { label: t.weather.drizzle, icon: 'drizzle' };
+  if (code <= 67) return { label: t.weather.rain, icon: 'rain' };
+  if (code <= 77) return { label: t.weather.snow, icon: 'snow' };
+  if (code <= 82) return { label: t.weather.showers, icon: 'rain' };
+  if (code <= 86) return { label: t.weather.snowShowers, icon: 'snow' };
+  return { label: t.weather.storm, icon: 'storm' };
 }

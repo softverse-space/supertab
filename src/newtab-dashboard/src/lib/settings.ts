@@ -1,4 +1,6 @@
 /** Settings model and migration. Pure module: no Chrome API calls. */
+import { t } from './i18n';
+
 export interface GridPos {
   x: number;
   y: number;
@@ -85,11 +87,11 @@ export const GRID_COLUMNS = 14;
 export const GRID_ROW = 70;
 
 export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number }> = {
-  topSites: { title: 'Top Sites', w: 14, h: 2 },
-  weather: { title: 'Počasie', w: 7, h: 4 },
-  currency: { title: 'Kurzy mien', w: 6, h: 4 },
-  recentlyClosed: { title: 'Nedávno zatvorené', w: 4, h: 4 },
-  todo: { title: 'Úlohy', w: 4, h: 4 },
+  topSites: { title: t.widgets.topSites, w: 14, h: 2 },
+  weather: { title: t.widgets.weather, w: 7, h: 4 },
+  currency: { title: t.widgets.currency, w: 6, h: 4 },
+  recentlyClosed: { title: t.widgets.recentlyClosed, w: 4, h: 4 },
+  todo: { title: t.widgets.todo, w: 4, h: 4 },
 };
 
 export const GRADIENT_PRESETS: Record<string, string> = {

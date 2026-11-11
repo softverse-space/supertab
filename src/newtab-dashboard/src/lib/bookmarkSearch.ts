@@ -1,5 +1,6 @@
 /** Search in all bookmarks for the command palette (B2). Pure module: no Chrome API. */
 import type { BookmarkNode } from './bookmarks';
+import { intlLocale } from './i18n';
 
 export interface SearchEntry {
   id: string;
@@ -65,7 +66,7 @@ export function searchEntries(entries: SearchEntry[], query: string, limit = 50)
     if (!e.url) score += 1; // Folders slightly up: they group many links.
     hits.push({ ...e, score });
   }
-  return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'sk')).slice(0, limit);
+  return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, intlLocale)).slice(0, limit);
 }
 
 export interface HistoryEntry {

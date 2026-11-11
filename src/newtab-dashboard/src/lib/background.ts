@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { idbDelete, idbGet, idbPut } from './idb';
 import { findPhoto, photoUrl } from './photos';
 import { GRADIENT_PRESETS, type Background } from './settings';
@@ -10,7 +11,7 @@ let wantedPhotoId: string | undefined;
 export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
 export async function saveBackgroundImage(file: Blob): Promise<void> {
-  if (file.size > MAX_IMAGE_BYTES) throw new Error('Obrázok je väčší ako 20 MB.');
+  if (file.size > MAX_IMAGE_BYTES) throw new Error(t.background.imageTooLarge);
   await idbPut('backgrounds', IMAGE_KEY, file);
 }
 

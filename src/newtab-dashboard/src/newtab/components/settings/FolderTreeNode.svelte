@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import Folder from '@lucide/svelte/icons/folder';
   import { isPinned, pinFolder } from '$lib/actions';
@@ -17,7 +18,7 @@
   <div class="row" style:padding-left="{depth * 16}px">
     <button
       class="toggle"
-      aria-label={expanded ? 'Zbaliť' : 'Rozbaliť'}
+      aria-label={expanded ? t.folderPicker.collapse : t.folderPicker.expand}
       aria-expanded={expanded}
       disabled={folders.length === 0}
       onclick={() => (expanded = !expanded)}
@@ -25,7 +26,7 @@
     >
     <span class="name"><Folder size={16} /> {node.title}</span>
     <button class="btn small" disabled={pinned} onclick={() => void pinFolder(node.id)}>
-      {pinned ? 'Pripnuté' : 'Pripnúť'}
+      {pinned ? t.folderPicker.pinned : t.folderPicker.pin}
     </button>
   </div>
   {#if expanded}

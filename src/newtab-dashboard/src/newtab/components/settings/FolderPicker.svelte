@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { getTree, type BookmarkNode } from '$lib/bookmarks';
   import { bookmarks } from '$lib/state.svelte';
   import FolderTreeNode from './FolderTreeNode.svelte';
@@ -11,7 +12,7 @@
   });
 </script>
 
-<p class="hint">Vyberte priečinok. Každý pripnutý priečinok bude jedna skupina na dashboarde.</p>
+<p class="hint">{t.folderPicker.hint}</p>
 <ul class="tree">
   {#each roots as node (node.id)}
     <FolderTreeNode {node} />

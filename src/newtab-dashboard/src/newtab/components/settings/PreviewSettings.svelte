@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import {
     clearPreviews,
     countPreviews,
@@ -26,7 +27,7 @@
       const ok = await requestPreviewPermission();
       granted = ok;
       if (!ok) {
-        toasts.push('Bez prístupu k stránkam extension nemôže robiť náhľady.');
+        toasts.push(t.previewSettings.denied);
         return;
       }
       settings.update((s) => (s.previews.enabled = true));
@@ -39,21 +40,18 @@
   async function clearAll() {
     await clearPreviews();
     previews.bump();
-    toasts.push('Všetky náhľady sú vymazané.');
+    toasts.push(t.previewSettings.cleared);
   }
 </script>
 
 <label class="switch">
   <input type="checkbox" checked={enabled} onchange={toggle} />
-  <span>Robiť náhľady stránok</span>
+  <span>{t.previewSettings.enable}</span>
 </label>
-<p class="hint">
-  Keď otvoríte stránku z bookmarkov alebo z Top Sites, extension urobí jej malý screenshot. Screenshoty zostanú len
-  v tomto prehliadači. Funkcia potrebuje prístup ku všetkým stránkam.
-</p>
+<p class="hint">{t.previewSettings.hint}</p>
 <div class="row">
-  <span class="hint">Uložené náhľady: {count}</span>
-  <button class="btn small" disabled={count === 0} onclick={clearAll}>Vymazať všetky</button>
+  <span class="hint">{t.previewSettings.count}: {count}</span>
+  <button class="btn small" disabled={count === 0} onclick={clearAll}>{t.previewSettings.clearAll}</button>
 </div>
 
 <style>

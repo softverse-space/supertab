@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import type { PickedItem } from '../newtab/components/PaletteView.svelte';
   import { OVERLAY_CLOSE } from '$lib/overlay';
   import PaletteView from '../newtab/components/PaletteView.svelte';
@@ -35,7 +36,7 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="stage" onclick={(e) => e.target === e.currentTarget && close()}>
-  <div class="card" role="dialog" aria-modal="true" aria-label="Hľadať v bookmarkoch">
+  <div class="card" role="dialog" aria-modal="true" aria-label={t.common.searchBookmarks}>
     <PaletteView onpick={(hit, newTab) => void pick(hit, newTab)} />
   </div>
 </div>

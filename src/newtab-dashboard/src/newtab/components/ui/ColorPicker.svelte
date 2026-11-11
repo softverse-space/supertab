@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Ban from '@lucide/svelte/icons/ban';
   import Check from '@lucide/svelte/icons/check';
   import { tick } from 'svelte';
@@ -46,14 +47,14 @@
 />
 
 <div bind:this={el} popover="manual" class="picker" style:left="{pos.x}px" style:top="{pos.y}px">
-  <div class="heading">Farba skupiny</div>
-  <div class="swatches" role="radiogroup" aria-label="Farba skupiny">
+  <div class="heading">{t.groups.color}</div>
+  <div class="swatches" role="radiogroup" aria-label={t.groups.color}>
     <button
       role="radio"
       class="swatch none"
       aria-checked={!ui.colorPicker?.value}
-      title="Bez farby"
-      aria-label="Bez farby"
+      title={t.groups.noColor}
+      aria-label={t.groups.noColor}
       onclick={() => choose(undefined)}><Ban size={14} /></button
     >
     {#each GROUP_COLORS as c (c.id)}

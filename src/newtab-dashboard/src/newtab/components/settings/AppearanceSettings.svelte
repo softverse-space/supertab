@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { defaultSettings, type Appearance, type ThemeMode } from '$lib/settings';
   import { settings } from '$lib/state.svelte';
   import { ACCENT_PRESETS } from '$lib/colors';
@@ -6,17 +7,17 @@
 
   type Key = Exclude<keyof Appearance, 'accent'>;
   const sliders: { key: Key; label: string; min: number; max: number; step: number; format: (v: number) => string }[] = [
-    { key: 'scale', label: 'Veľkosť rozhrania', min: 0.8, max: 1.15, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
-    { key: 'panelOpacity', label: 'Sýtosť panelov', min: 0, max: 0.9, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
-    { key: 'shadow', label: 'Tieň', min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
-    { key: 'panelRadius', label: 'Zaoblenie panelov', min: 0, max: 32, step: 1, format: (v) => `${v} px` },
-    { key: 'tileRadius', label: 'Zaoblenie kariet', min: 0, max: 28, step: 1, format: (v) => `${v} px` },
+    { key: 'scale', label: t.appearance.scale, min: 0.8, max: 1.15, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
+    { key: 'panelOpacity', label: t.appearance.panelOpacity, min: 0, max: 0.9, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
+    { key: 'shadow', label: t.appearance.shadow, min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
+    { key: 'panelRadius', label: t.appearance.panelRadius, min: 0, max: 32, step: 1, format: (v) => `${v} px` },
+    { key: 'tileRadius', label: t.appearance.tileRadius, min: 0, max: 28, step: 1, format: (v) => `${v} px` },
   ];
 
   const THEMES: { value: ThemeMode; label: string }[] = [
-    { value: 'system', label: 'Podľa systému' },
-    { value: 'light', label: 'Svetlý' },
-    { value: 'dark', label: 'Tmavý' },
+    { value: 'system', label: t.appearance.themeSystem },
+    { value: 'light', label: t.appearance.themeLight },
+    { value: 'dark', label: t.appearance.themeDark },
   ];
 
   function set(key: Key, value: number) {
@@ -33,29 +34,29 @@
 </script>
 
 <div class="field">
-  <span>Režim</span>
-  <div class="segmented" role="radiogroup" aria-label="Režim">
-    {#each THEMES as t (t.value)}
+  <span>{t.appearance.theme}</span>
+  <div class="segmented" role="radiogroup" aria-label={t.appearance.theme}>
+    {#each THEMES as mode (mode.value)}
       <button
         role="radio"
-        aria-checked={settings.value.theme === t.value}
-        class:active={settings.value.theme === t.value}
-        onclick={() => settings.update((s) => (s.theme = t.value))}>{t.label}</button
+        aria-checked={settings.value.theme === mode.value}
+        class:active={settings.value.theme === mode.value}
+        onclick={() => settings.update((s) => (s.theme = mode.value))}>{mode.label}</button
       >
     {/each}
   </div>
 </div>
 
 <div class="field">
-  <span>Farba</span>
-  <div class="swatches" role="radiogroup" aria-label="Farba">
+  <span>{t.appearance.color}</span>
+  <div class="swatches" role="radiogroup" aria-label={t.appearance.color}>
     <button
       role="radio"
       class="swatch auto"
       aria-checked={settings.value.appearance.accent === 'auto'}
       class:active={settings.value.appearance.accent === 'auto'}
-      title="Podľa pozadia"
-      aria-label="Podľa pozadia"
+      title={t.appearance.colorAuto}
+      aria-label={t.appearance.colorAuto}
       onclick={() => settings.update((s) => (s.appearance.accent = 'auto'))}><Wand size={16} /></button
     >
     <button
@@ -64,8 +65,8 @@
       style:--c="hsl(0 0% 55%)"
       aria-checked={settings.value.appearance.accent === 'neutral'}
       class:active={settings.value.appearance.accent === 'neutral'}
-      title="Neutrálna"
-      aria-label="Neutrálna"
+      title={t.appearance.colorNeutral}
+      aria-label={t.appearance.colorNeutral}
       onclick={() => settings.update((s) => (s.appearance.accent = 'neutral'))}
     ></button>
     {#each ACCENT_PRESETS as p (p.id)}
@@ -84,7 +85,7 @@
 </div>
 
 <label class="field">
-  <span>Rozmazanie panelov: {settings.value.glassBlur} px</span>
+  <span>{t.appearance.blur}: {settings.value.glassBlur} px</span>
   <input
     type="range"
     min="0"
@@ -109,7 +110,7 @@
   </label>
 {/each}
 
-<button class="btn small" onclick={reset}>Obnoviť predvolený vzhľad</button>
+<button class="btn small" onclick={reset}>{t.appearance.reset}</button>
 
 <style>
   .swatches {

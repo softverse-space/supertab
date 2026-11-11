@@ -2,6 +2,8 @@
  * Theme color derived from the background (like Material You in Chrome) or chosen by the user.
  * One hue and saturation produce the panel tint and the accent for both themes (ADR-0011).
  */
+import { t } from './i18n';
+
 export interface Hs {
   h: number; // 0-360
   s: number; // 0-100
@@ -9,14 +11,14 @@ export interface Hs {
 
 /** Accent presets that follow the color choices in "Customize Chrome". */
 export const ACCENT_PRESETS: { id: string; label: string; hs: Hs }[] = [
-  { id: 'blue', label: 'Modrá', hs: { h: 217, s: 80 } },
-  { id: 'aqua', label: 'Tyrkysová', hs: { h: 187, s: 70 } },
-  { id: 'green', label: 'Zelená', hs: { h: 140, s: 55 } },
-  { id: 'citron', label: 'Citrónová', hs: { h: 65, s: 60 } },
-  { id: 'orange', label: 'Oranžová', hs: { h: 28, s: 80 } },
-  { id: 'rose', label: 'Ružová', hs: { h: 345, s: 70 } },
-  { id: 'fuchsia', label: 'Purpurová', hs: { h: 310, s: 60 } },
-  { id: 'violet', label: 'Fialová', hs: { h: 265, s: 65 } },
+  { id: 'blue', label: t.colors.blue, hs: { h: 217, s: 80 } },
+  { id: 'aqua', label: t.colors.aqua, hs: { h: 187, s: 70 } },
+  { id: 'green', label: t.colors.green, hs: { h: 140, s: 55 } },
+  { id: 'citron', label: t.colors.citron, hs: { h: 65, s: 60 } },
+  { id: 'orange', label: t.colors.orange, hs: { h: 28, s: 80 } },
+  { id: 'rose', label: t.colors.rose, hs: { h: 345, s: 70 } },
+  { id: 'fuchsia', label: t.colors.fuchsia, hs: { h: 310, s: 60 } },
+  { id: 'violet', label: t.colors.violet, hs: { h: 265, s: 65 } },
 ];
 
 export const NEUTRAL: Hs = { h: 217, s: 0 };
@@ -133,9 +135,9 @@ export function themeColorVars(hs: Hs, theme: ThemeName, tintHs: Hs = hs): Recor
 /** Extra colors for groups, in addition to the accent presets. */
 export const GROUP_COLORS: { id: string; label: string; hs: Hs }[] = [
   ...ACCENT_PRESETS,
-  { id: 'red', label: 'Červená', hs: { h: 4, s: 75 } },
-  { id: 'brown', label: 'Hnedá', hs: { h: 25, s: 35 } },
-  { id: 'slate', label: 'Bridlicová', hs: { h: 215, s: 18 } },
+  { id: 'red', label: t.colors.red, hs: { h: 4, s: 75 } },
+  { id: 'brown', label: t.colors.brown, hs: { h: 25, s: 35 } },
+  { id: 'slate', label: t.colors.slate, hs: { h: 215, s: 18 } },
 ];
 
 export function findGroupColor(id: string | undefined): Hs | undefined {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { deleteBackgroundImage, saveBackgroundImage } from '$lib/background';
   import { PHOTO_CATEGORIES, PHOTO_PRESETS, photoThumbUrl, type PhotoCategory } from '$lib/photos';
   import { GRADIENT_PRESETS } from '$lib/settings';
@@ -16,7 +17,7 @@
       settings.update((s) => (s.background = { kind: 'gradient', preset: 'night' }));
       settings.update((s) => (s.background = { kind: 'image' }));
     } catch (e) {
-      toasts.push(e instanceof Error ? e.message : 'Obrázok sa nepodarilo uložiť.');
+      toasts.push(e instanceof Error ? e.message : t.backgroundSettings.saveFailed);
     }
   }
 
@@ -35,7 +36,7 @@
     event.preventDefault();
     const url = urlInput.trim();
     if (!/^https:\/\//i.test(url)) {
-      toasts.push('Zadajte URL obrázka, ktorá začína na https://');
+      toasts.push(t.backgroundSettings.urlInvalid);
       return;
     }
     settings.update((s) => (s.background = { kind: 'url', url }));
@@ -60,9 +61,9 @@
     </div>
   </div>
 {/each}
-<p class="credit">Fotky: <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a> (Unsplash License).</p>
+<p class="credit">{t.backgroundSettings.photos}: <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a> (Unsplash License).</p>
 
-<div class="field"><span>Farebné prechody</span></div>
+<div class="field"><span>{t.backgroundSettings.gradients}</span></div>
 <div class="presets">
   {#each Object.entries(GRADIENT_PRESETS) as [name, css] (name)}
     <button
@@ -76,20 +77,20 @@
 </div>
 
 <label class="field">
-  <span>Vlastný obrázok (uloží sa len v tomto prehliadači)</span>
+  <span>{t.backgroundSettings.ownImage}</span>
   <input type="file" accept="image/*" onchange={onFile} />
 </label>
 
 <form class="field" onsubmit={applyUrl}>
-  <span>URL obrázka</span>
+  <span>{t.backgroundSettings.imageUrl}</span>
   <div class="row">
     <input class="input" type="url" placeholder="https://…" bind:value={urlInput} />
-    <button class="btn">Použiť</button>
+    <button class="btn">{t.backgroundSettings.apply}</button>
   </div>
 </form>
 
 <label class="field">
-  <span>Prekrytie pozadia: {Math.round(settings.value.backgroundDim * 100)} %</span>
+  <span>{t.backgroundSettings.dim}: {Math.round(settings.value.backgroundDim * 100)} %</span>
   <input
     type="range"
     min="0"

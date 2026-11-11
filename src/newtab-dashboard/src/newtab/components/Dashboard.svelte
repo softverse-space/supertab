@@ -4,6 +4,7 @@
   import 'gridstack/dist/gridstack.min.css';
   import { onMount, tick } from 'svelte';
   import { removeItem } from '$lib/actions';
+  import { t } from '$lib/i18n';
   import { GRID_COLUMNS, GRID_ROW, type DashboardItem } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
   import BookmarkGroup from './groups/BookmarkGroup.svelte';
@@ -81,15 +82,15 @@
 
 {#if settings.value.items.length === 0}
   <div class="glass empty">
-    <p>Dashboard je prázdny.</p>
-    <button class="btn" onclick={() => (ui.settingsOpen = true)}>Pripnúť priečinok z bookmarkov</button>
+    <p>{t.dashboard.empty}</p>
+    <button class="btn" onclick={() => (ui.settingsOpen = true)}>{t.dashboard.pinFolder}</button>
   </div>
 {/if}
 
 {#if ui.editMode}
   <div class="glass edit-bar">
-    <span>Upravujete rozloženie. Presúvajte panely a meňte ich veľkosť za okraj.</span>
-    <button class="btn primary" onclick={() => (ui.editMode = false)}>Hotovo</button>
+    <span>{t.dashboard.editHint}</span>
+    <button class="btn primary" onclick={() => (ui.editMode = false)}>{t.common.done}</button>
   </div>
 {/if}
 
@@ -112,8 +113,8 @@
             <div class="edit-overlay">
               <button
                 class="remove"
-                title={item.kind === 'group' ? 'Odopnúť skupinu' : 'Odstrániť widget'}
-                aria-label={item.kind === 'group' ? 'Odopnúť skupinu' : 'Odstrániť widget'}
+                title={item.kind === 'group' ? t.dashboard.unpinGroup : t.dashboard.removeWidget}
+                aria-label={item.kind === 'group' ? t.dashboard.unpinGroup : t.dashboard.removeWidget}
                 onmousedown={(e) => e.stopPropagation()}
                 onclick={() => removeItem(item.id)}><X size={16} strokeWidth={2.5} /></button
               >

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { hasHistoryPermission, removeHistoryPermission, requestHistoryPermission } from '$lib/history';
   import { toasts } from '$lib/state.svelte';
 
@@ -18,7 +19,7 @@
     if (on) {
       // The permission request must be the first await in the click handler.
       allowed = await requestHistoryPermission();
-      if (!allowed) toasts.push('Bez povolenia extension nemôže hľadať v histórii.');
+      if (!allowed) toasts.push(t.searchSettings.denied);
     } else {
       allowed = !(await removeHistoryPermission());
     }
@@ -27,15 +28,12 @@
 
 <label class="switch">
   <input type="checkbox" checked={allowed} onchange={toggle} />
-  <span>Hľadať aj v histórii prehliadania</span>
+  <span>{t.searchSettings.history}</span>
 </label>
-<p class="hint">
-  Paleta ukáže aj stránky z histórie za posledných 90 dní (názov a adresa). Stránky z bookmarkov sa neopakujú. História
-  zostane v prehliadači, extension ju nikam neposiela.
-</p>
+<p class="hint">{t.searchSettings.historyHint}</p>
 <div class="row">
-  <span class="hint">Klávesová skratka: <strong>{shortcut || 'nenastavená'}</strong></span>
-  <button class="btn small" onclick={() => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })}>Zmeniť</button>
+  <span class="hint">{t.searchSettings.shortcut}: <strong>{shortcut || t.searchSettings.shortcutNone}</strong></span>
+  <button class="btn small" onclick={() => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })}>{t.searchSettings.change}</button>
 </div>
 
 <style>

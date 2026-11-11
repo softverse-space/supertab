@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | ADR-0021, spec F8 F11, architecture, glossary, CLAUDE.md | Lokalizácia: UI po slovensky alebo po anglicky podľa jazyka prehliadača.
 - 2026-11-11 | ADR-0018, spec F6, CLAUDE.md | Vyhľadávacie pole sa animovane mení na paletu; YouTube v sekcii Web; zladený vzhľad palety a jemnejšia plachta.
 - 2026-11-11 | spec F3 | Úspornejšia hlavička panela: v nízkej skupine s ikonami sú vidieť názvy stránok.
 - 2026-11-11 | ADR-0017, spec F3 F7, CLAUDE.md | Kompaktnejší dashboard: grid 14 stĺpcov s migráciou, veľkosť rozhrania, menšie medzery.

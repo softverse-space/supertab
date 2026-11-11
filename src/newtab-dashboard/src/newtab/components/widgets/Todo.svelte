@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import X from '@lucide/svelte/icons/x';
   import { onValueChanged, readValue, writeValue } from '$lib/storage';
   import Panel from '../ui/Panel.svelte';
@@ -23,9 +24,9 @@
 
   function add(event: SubmitEvent) {
     event.preventDefault();
-    const t = text.trim();
-    if (!t) return;
-    items.push({ id: crypto.randomUUID(), text: t, done: false });
+    const value = text.trim();
+    if (!value) return;
+    items.push({ id: crypto.randomUUID(), text: value, done: false });
     text = '';
     save();
   }
@@ -48,12 +49,12 @@
   const doneCount = $derived(items.filter((i) => i.done).length);
 </script>
 
-<Panel title="Úlohy" subtitle={items.length ? `${items.length - doneCount}/${items.length}` : undefined}>
+<Panel title={t.widgets.todo} subtitle={items.length ? `${items.length - doneCount}/${items.length}` : undefined}>
   {#snippet actions()}
-    {#if doneCount}<button class="btn small" onclick={clearDone}>Vymazať hotové</button>{/if}
+    {#if doneCount}<button class="btn small" onclick={clearDone}>{t.todo.clearDone}</button>{/if}
   {/snippet}
   <form onsubmit={add}>
-    <input class="input" placeholder="Nová úloha…" bind:value={text} aria-label="Nová úloha" />
+    <input class="input" placeholder={`${t.todo.newTask}…`} bind:value={text} aria-label={t.todo.newTask} />
   </form>
   <ul>
     {#each items as item (item.id)}
@@ -62,7 +63,7 @@
           <input type="checkbox" checked={item.done} onchange={() => toggle(item)} />
           <span>{item.text}</span>
         </label>
-        <button class="icon-btn" aria-label="Vymazať úlohu {item.text}" onclick={() => remove(item.id)}><X size={15} /></button>
+        <button class="icon-btn" aria-label={t.todo.delete(item.text)} onclick={() => remove(item.id)}><X size={15} /></button>
       </li>
     {/each}
   </ul>

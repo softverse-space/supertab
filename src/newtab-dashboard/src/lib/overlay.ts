@@ -3,6 +3,8 @@
  * The popup injects `mountOverlay` into the active tab (activeTab + scripting). It adds a blurred
  * backdrop and a transparent iframe with the extension page src/overlay/index.html.
  */
+import { t } from './i18n';
+
 export const OVERLAY_CLOSE = 'ntd-overlay-close';
 export const OVERLAY_PATH = 'src/overlay/index.html';
 
@@ -10,7 +12,7 @@ export const OVERLAY_PATH = 'src/overlay/index.html';
  * Runs in the page (isolated world). Must be self-contained: it is serialized by chrome.scripting.
  * Calling it again while the overlay is open closes the overlay (⌘K toggles).
  */
-export function mountOverlay(src: string, theme: string, closeType: string): void {
+export function mountOverlay(src: string, theme: string, closeType: string, title: string): void {
   const ID = 'newtab-dashboard-search';
   const existing = document.getElementById(ID);
   if (existing) {
@@ -31,7 +33,7 @@ export function mountOverlay(src: string, theme: string, closeType: string): voi
   backdrop.className = 'backdrop';
   const frame = document.createElement('iframe');
   frame.src = src;
-  frame.title = 'Hľadať v bookmarkoch';
+  frame.title = title;
   frame.setAttribute('allowtransparency', 'true');
   root.append(style, backdrop, frame);
 
@@ -60,6 +62,6 @@ export async function openOverlay(tabId: number): Promise<void> {
   await chrome.scripting.executeScript({
     target: { tabId },
     func: mountOverlay,
-    args: [chrome.runtime.getURL(OVERLAY_PATH), theme, OVERLAY_CLOSE],
+    args: [chrome.runtime.getURL(OVERLAY_PATH), theme, OVERLAY_CLOSE, t.common.searchBookmarks],
   });
 }

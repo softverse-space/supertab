@@ -17,6 +17,7 @@
   } from '$lib/bookmarkSearch';
   import { getTree, onBookmarksChanged } from '$lib/bookmarks';
   import { hasHistoryPermission, loadHistory, relativeTime, requestHistoryPermission } from '$lib/history';
+  import { t } from '$lib/i18n';
   import { hostname } from '$lib/url';
 
   /**
@@ -167,8 +168,8 @@
     bind:this={input}
     bind:value={query}
     onkeydown={onKeydown}
-    placeholder={historyAllowed ? 'Hľadať v bookmarkoch, histórii a na webe…' : 'Hľadať v bookmarkoch a na webe…'}
-    aria-label="Hľadať v bookmarkoch a histórii"
+    placeholder={historyAllowed ? `${t.search.placeholder}…` : `${t.palette.placeholderNoHistory}…`}
+    aria-label={historyAllowed ? t.search.placeholder : t.palette.placeholderNoHistory}
     aria-controls="palette-results"
     autocomplete="off"
     spellcheck="false"
@@ -178,7 +179,7 @@
 
 <div id="palette-results" class="results" bind:this={list} role="listbox">
     {#if bookmarkHits.length}
-      <div class="section" role="presentation">{browsing ? 'Naposledy pridané' : 'Bookmarky'}</div>
+      <div class="section" role="presentation">{browsing ? t.palette.recentlyAdded : t.palette.bookmarks}</div>
       {#each bookmarkHits as hit, i (hit.id)}
         <div
           role="option"
@@ -199,7 +200,7 @@
             <span class="title">
               {#each highlight(hit.title, query) as part, k (k)}{#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
             </span>
-            <span class="sub">{hit.url ? hostname(hit.url) : 'Priečinok'}{hit.path ? ` · ${hit.path}` : ''}</span>
+            <span class="sub">{hit.url ? hostname(hit.url) : t.bookmarks.folder}{hit.path ? ` · ${hit.path}` : ''}</span>
           </span>
           {#if i === active}<span class="enter"><CornerDownLeft size={16} /></span>{/if}
         </div>
@@ -207,7 +208,7 @@
     {/if}
 
     {#if historyHits.length}
-      <div class="section" role="presentation">{browsing ? 'Nedávno navštívené' : 'História'}</div>
+      <div class="section" role="presentation">{browsing ? t.palette.recentlyVisited : t.palette.history}</div>
       {#each historyHits as hit, j (hit.url)}
         {@const i = bookmarkHits.length + j}
         <div
@@ -227,7 +228,7 @@
             </span>
             <span class="sub">{hostname(hit.url)}</span>
           </span>
-          <span class="meta" title="Počet návštev: {hit.visitCount}">
+          <span class="meta" title={t.palette.visits(hit.visitCount)}>
             <History size={13} />
             {relativeTime(hit.lastVisitTime)}
           </span>
@@ -237,8 +238,8 @@
     {/if}
 
     {#if webItems.length}
-      {#if webIndex === 0}<div class="nothing">V bookmarkoch ani histórii sa nič nenašlo.</div>{/if}
-      <div class="section" role="presentation">Web</div>
+      {#if webIndex === 0}<div class="nothing">{t.palette.nothing}</div>{/if}
+      <div class="section" role="presentation">{t.palette.web}</div>
       {#each webItems as item, k (item.kind)}
         {@const i = webIndex + k}
         <div
@@ -259,13 +260,13 @@
             <span class="icon"><Favicon url="https://www.youtube.com" size={18} /></span>
           {/if}
           <span class="text">
-            <span class="title">{item.kind === 'url' ? item.text : `„${item.text}“`}</span>
+            <span class="title">{item.kind === 'url' ? item.text : t.palette.quoted(item.text)}</span>
             <span class="sub"
               >{item.kind === 'url'
-                ? 'Otvoriť adresu na novej karte'
+                ? t.palette.openAddress
                 : item.kind === 'search'
-                  ? 'Hľadať na webe na novej karte'
-                  : 'Hľadať na YouTube na novej karte'}</span
+                  ? t.palette.searchWeb
+                  : t.palette.searchYouTube}</span
             >
           </span>
           {#if i === active}<span class="enter"><CornerDownLeft size={16} /></span>{/if}
@@ -276,18 +277,18 @@
     {#if historyAllowed === false && !browsing}
       <button class="allow" onclick={allowHistory}>
         <History size={16} />
-        <span>Hľadať aj v histórii prehliadania</span>
-        <span class="allow-cta">Povoliť</span>
+        <span>{t.searchSettings.history}</span>
+        <span class="allow-cta">{t.recentlyClosed.allow}</span>
       </button>
     {/if}
   </div>
 
 <footer>
-  <span><kbd>↑</kbd><kbd>↓</kbd> výber</span>
-  <span><kbd>Enter</kbd> otvoriť</span>
-  <span><kbd>⌘</kbd><kbd>Enter</kbd> na novej karte</span>
-  <button class="shortcut" onclick={changeShortcut} title="Zmeniť klávesovú skratku">
-    {shortcut ? `Skratka ${shortcut}` : 'Nastaviť skratku'}
+  <span><kbd>↑</kbd><kbd>↓</kbd> {t.palette.select}</span>
+  <span><kbd>Enter</kbd> {t.palette.open}</span>
+  <span><kbd>⌘</kbd><kbd>Enter</kbd> {t.palette.newTab}</span>
+  <button class="shortcut" onclick={changeShortcut} title={t.palette.changeShortcut}>
+    {shortcut ? t.palette.shortcut(shortcut) : t.palette.setShortcut}
   </button>
 </footer>
 
