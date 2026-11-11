@@ -27,7 +27,10 @@
 
   function menu(event: MouseEvent) {
     ui.openMenu(event, [
+      { label: 'Pridať odkaz', run: () => (ui.bookmarkDialog = { mode: 'add', parentId: item.folderId }) },
+      { label: 'Nový podpriečinok', run: () => (ui.bookmarkDialog = { mode: 'addFolder', parentId: item.folderId }) },
       { label: 'Otvoriť všetky odkazy', run: () => void openAllInFolder(item.folderId) },
+      { label: 'Upraviť rozloženie', run: () => (ui.editMode = true) },
       { label: 'Odopnúť skupinu', run: () => removeItem(item.id) },
     ]);
   }
@@ -41,7 +44,7 @@
     <p class="muted">Priečinok neexistuje. Možno ste ho vymazali alebo presunuli.</p>
     <button class="btn" onclick={() => removeItem(item.id)}>Odopnúť</button>
   {:else}
-    <TileGrid nodes={children} />
+    <TileGrid nodes={children} parentId={item.folderId} />
   {/if}
 </Panel>
 

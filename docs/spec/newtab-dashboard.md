@@ -1,6 +1,6 @@
 # Špecifikácia: Newtab Dashboard
 
-- **Stav:** vo vývoji (fáza 1 hotová)
+- **Stav:** vo vývoji (fázy 1 a 2 hotové)
 - **Služba:** `src/newtab-dashboard`
 - **Posledná zmena:** 2026-11-11
 
@@ -35,12 +35,27 @@ Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003)
 | Vymazať odkaz | kontextové menu; potom „Vrátiť späť“ 5 s | `bookmarks.remove` |
 | Vymazať podpriečinok | len po potvrdení | `bookmarks.removeTree` |
 
-Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalosti `onCreated`, `onChanged`, `onMoved` a `onRemoved`. Ak používateľ vymaže pripnutý priečinok, skupina zmizne a dashboard ukáže oznam.
+Pravidlá pre drag & drop:
+- Pustenie na odkaz: položka sa presunie **pred** tento odkaz.
+- Pustenie na dlaždicu podpriečinka: položka sa presunie **do** podpriečinka (na koniec).
+- Pustenie na voľné miesto skupiny alebo modalu: položka sa presunie na koniec priečinka.
+- Pustenie odkazu z inej stránky alebo z adresného riadka: vznikne nový bookmark.
+- Priečinok nemožno presunúť do seba ani do svojho podpriečinka. Dashboard ukáže oznam.
+
+Kontextové menu (pravý klik alebo tlačidlo „⋯“):
+- Odkaz: otvoriť na novej karte, upraviť, kopírovať URL, vymazať.
+- Podpriečinok: otvoriť, pripnúť ako skupinu, otvoriť všetky odkazy, premenovať, vymazať.
+- Skupina: pridať odkaz, nový podpriečinok, otvoriť všetky odkazy, upraviť rozloženie, odopnúť.
+
+Vymazanie priečinka nemá „Vrátiť späť“. Dashboard sa preto najprv opýta na potvrdenie.
+
+Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalosti `onCreated`, `onChanged`, `onMoved` a `onRemoved`. Ak používateľ vymaže pripnutý priečinok (aj nadradený priečinok), skupina zmizne a dashboard ukáže oznam. Po premenovaní alebo presune priečinka sa aktualizuje `folderPath`.
 
 ### F3: Grid
-- Používateľ mení polohu a veľkosť skupín (drag a resize).
+- Tlačidlo „✎“ zapne režim úprav. Len v ňom sa dajú panely presúvať a meniť ich veľkosť.
+- V režime úprav má každý panel tlačidlo „✕“ (odopnúť skupinu alebo odstrániť widget).
 - Rozloženie sa uloží do nastavení (`DashboardItem.grid`, ADR-0006).
-- Knižnica: `gridstack.js` (rozhodnutie potvrdí ADR pri implementácii).
+- Knižnica: `gridstack.js` (ADR-0007).
 
 ### F4: Náhľady stránok
 - Extension urobí screenshot, keď používateľ otvorí stránku z bookmarku (ADR-0004).

@@ -1,7 +1,69 @@
 <script lang="ts">
+  import { GridStack, type GridStackNode } from 'gridstack';
+  import 'gridstack/dist/gridstack.min.css';
+  import { onMount } from 'svelte';
+  import { removeItem } from '$lib/actions';
+  import { GRID_COLUMNS, type DashboardItem } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
   import BookmarkGroup from './groups/BookmarkGroup.svelte';
   import { WIDGET_COMPONENTS } from './widgets/registry';
+
+  let gridEl: HTMLDivElement | undefined = $state();
+  let grid = $state<GridStack | undefined>();
+
+  onMount(() => {
+    if (!gridEl) return;
+    const g = GridStack.init(
+      {
+        column: GRID_COLUMNS,
+        cellHeight: 80,
+        margin: 6,
+        mode: 'top',
+        animate: true,
+        staticGrid: true,
+        resizable: { handles: 'e,se,s,sw,w' },
+        columnOpts: { breakpoints: [{ w: 760, c: 1 }], layout: 'list' },
+      },
+      gridEl,
+    );
+    if (!g) return;
+    g.on('change', (_event, nodes) => saveLayout(g, nodes));
+    grid = g;
+    return () => g.destroy(false);
+  });
+
+  $effect(() => {
+    grid?.setStatic(!ui.editMode);
+  });
+
+  function saveLayout(g: GridStack, nodes: GridStackNode[]) {
+    // In the one-column mobile layout gridstack rewrites positions. Do not store them.
+    if (g.getColumn() !== GRID_COLUMNS) return;
+    settings.update((s) => {
+      for (const n of nodes) {
+        const item = s.items.find((i) => i.id === n.id);
+        if (item && n.x !== undefined && n.y !== undefined && n.w !== undefined && n.h !== undefined) {
+          item.grid = { x: n.x, y: n.y, w: n.w, h: n.h };
+        }
+      }
+    });
+  }
+
+  /** gridstack reads the initial position from gs-* attributes. */
+  function gsAttrs(item: DashboardItem): Record<string, string | number> {
+    const { x, y, w, h } = item.grid;
+    return { 'gs-id': item.id, 'gs-x': x, 'gs-y': y, 'gs-w': w, 'gs-h': h, 'gs-min-w': 2, 'gs-min-h': 2 };
+  }
+
+  /** Registers a Svelte-rendered element as a gridstack widget. */
+  function gridItem(node: HTMLElement) {
+    grid?.makeWidget(node);
+    return {
+      destroy() {
+        grid?.removeWidget(node, false, false);
+      },
+    };
+  }
 </script>
 
 {#if settings.value.items.length === 0}
@@ -11,46 +73,91 @@
   </div>
 {/if}
 
-<div class="grid">
-  {#each settings.value.items as item (item.id)}
-    <div
-      class="cell"
-      style:grid-column="{item.grid.x + 1} / span {item.grid.w}"
-      style:grid-row="{item.grid.y + 1} / span {item.grid.h}"
-    >
-      {#if item.kind === 'group'}
-        <BookmarkGroup {item} />
-      {:else}
-        {@const Widget = WIDGET_COMPONENTS[item.widget]}
-        {#if Widget}<Widget />{/if}
-      {/if}
-    </div>
-  {/each}
+{#if ui.editMode}
+  <div class="glass edit-bar">
+    <span>Upravujete rozloženie. Presúvajte panely a meňte ich veľkosť za okraj.</span>
+    <button class="btn primary" onclick={() => (ui.editMode = false)}>Hotovo</button>
+  </div>
+{/if}
+
+<div bind:this={gridEl} class="grid-stack" class:editing={ui.editMode}>
+  {#if grid}
+    {#each settings.value.items as item (item.id)}
+      <div
+        class="grid-stack-item"
+        {...gsAttrs(item)}
+        use:gridItem
+      >
+        <div class="grid-stack-item-content">
+          {#if item.kind === 'group'}
+            <BookmarkGroup {item} />
+          {:else}
+            {@const Widget = WIDGET_COMPONENTS[item.widget]}
+            {#if Widget}<Widget />{/if}
+          {/if}
+          {#if ui.editMode}
+            <div class="edit-overlay">
+              <button
+                class="remove"
+                title={item.kind === 'group' ? 'Odopnúť skupinu' : 'Odstrániť widget'}
+                aria-label={item.kind === 'group' ? 'Odopnúť skupinu' : 'Odstrániť widget'}
+                onmousedown={(e) => e.stopPropagation()}
+                onclick={() => removeItem(item.id)}>✕</button
+              >
+            </div>
+          {/if}
+        </div>
+      </div>
+    {/each}
+  {/if}
 </div>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-auto-rows: 80px;
-    gap: 12px;
+  .grid-stack {
+    margin: 0 -6px;
   }
-  .cell {
-    min-width: 0;
-    min-height: 0;
+  .grid-stack :global(.grid-stack-item-content) {
+    overflow: visible;
+  }
+  .edit-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    outline: 2px dashed rgb(138 180 248 / 0.7);
+    background: rgb(138 180 248 / 0.06);
+    cursor: move;
+  }
+  .remove {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--danger);
+    color: #1b1b1b;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .editing :global(.ui-resizable-handle) {
+    z-index: 5;
   }
   .empty {
     padding: 24px;
     text-align: center;
     margin-bottom: 12px;
   }
-  @media (max-width: 760px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-    .cell {
-      grid-column: 1 !important;
-      grid-row: auto / span 4 !important;
-    }
+  .edit-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 18px;
+    margin-bottom: 8px;
+    background: var(--panel-solid);
   }
 </style>

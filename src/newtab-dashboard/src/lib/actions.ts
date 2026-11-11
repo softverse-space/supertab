@@ -1,13 +1,23 @@
 /** User actions that change settings or bookmarks. */
-import { getChildren, getFolderPath, isFolder } from './bookmarks';
+import {
+  collectIds,
+  createBookmark,
+  getChildren,
+  getFolderPath,
+  isFolder,
+  moveBookmark,
+  removeBookmark,
+  removeFolderTree,
+  type BookmarkNode,
+} from './bookmarks';
 import { bottomRow, newId, WIDGET_DEFAULTS, type WidgetType } from './settings';
-import { settings, toasts } from './state.svelte';
+import { settings, toasts, ui } from './state.svelte';
 
 export async function pinFolder(folderId: string): Promise<void> {
   if (isPinned(folderId)) return;
   const folderPath = await getFolderPath(folderId);
   settings.update((s) => {
-    s.items.push({ id: newId(), kind: 'group', folderId, folderPath, grid: { x: 0, y: bottomRow(s.items), w: 6, h: 3 } });
+    s.items.push({ id: newId(), kind: 'group', folderId, folderPath, grid: { x: 0, y: bottomRow(s.items), w: 6, h: 4 } });
   });
   toasts.push(`Priečinok „${folderPath.at(-1) ?? ''}“ je pripnutý.`);
 }
@@ -32,4 +42,83 @@ export function addWidget(widget: WidgetType): void {
 export async function openAllInFolder(folderId: string): Promise<void> {
   const links = (await getChildren(folderId)).filter((n) => !isFolder(n) && n.url);
   for (const link of links) await chrome.tabs.create({ url: link.url, active: false });
+}
+
+// ---- Bookmark management (F2) -------------------------------------------------
+
+
+export const BOOKMARK_MIME = 'application/x-newtab-bookmark-id';
+
+export async function deleteBookmark(node: BookmarkNode): Promise<void> {
+  const { parentId, index, title, url } = node;
+  await removeBookmark(node.id);
+  toasts.push(`Odkaz „${title}“ je vymazaný.`, {
+    label: 'Vrátiť späť',
+    run: () => void createBookmark({ parentId, index, title, url }),
+  });
+}
+
+export async function deleteFolder(node: BookmarkNode, itemCount: number): Promise<void> {
+  const ok = await ui.ask(
+    `Vymazať priečinok „${node.title}“ a celý jeho obsah (${itemCount} položiek)? Túto akciu nemožno vrátiť späť.`,
+    'Vymazať',
+  );
+  if (!ok) return;
+  await removeFolderTree(node.id);
+  toasts.push(`Priečinok „${node.title}“ je vymazaný.`);
+}
+
+/** Moves a bookmark before the target node, or to the end of a folder when index is undefined. */
+export async function moveBookmarkTo(id: string, parentId: string, index?: number): Promise<void> {
+  try {
+    await moveBookmark(id, index === undefined ? { parentId } : { parentId, index });
+  } catch {
+    toasts.push('Položku nemožno presunúť sem. Priečinok nemožno presunúť do seba.');
+  }
+}
+
+/** Handles a drop of a dashboard tile or of a link dragged from another page. */
+export async function handleDrop(event: DragEvent, parentId: string, index?: number): Promise<void> {
+  const dt = event.dataTransfer;
+  if (!dt) return;
+  const id = dt.getData(BOOKMARK_MIME);
+  if (id) {
+    if (id !== parentId) await moveBookmarkTo(id, parentId, index);
+    return;
+  }
+  const url = dt.getData('text/uri-list').split('\n').find((l) => l && !l.startsWith('#')) ?? dt.getData('text/plain');
+  if (/^https?:\/\//i.test(url.trim())) {
+    const title = dt.getData('text/html').match(/>([^<]+)</)?.[1]?.trim() || url.trim();
+    await createBookmark({ parentId, index, title, url: url.trim() });
+  }
+}
+
+export function canDrop(event: DragEvent): boolean {
+  const types = event.dataTransfer?.types ?? [];
+  return types.includes(BOOKMARK_MIME) || types.includes('text/uri-list');
+}
+
+/** Removes groups whose folder was deleted. Called from chrome.bookmarks.onRemoved. */
+export function handleNodeRemoved(node: BookmarkNode): void {
+  const ids = collectIds(node);
+  const removed = settings.value.items.filter((i) => i.kind === 'group' && ids.has(i.folderId));
+  if (!removed.length) return;
+  settings.update((s) => {
+    s.items = s.items.filter((i) => !removed.includes(i));
+  });
+  toasts.push(`Skupina „${node.title}“ zmizla, lebo jej priečinok bol vymazaný.`);
+}
+
+/** Keeps folderPath of pinned groups current after a rename or move. */
+export async function refreshGroupPaths(): Promise<void> {
+  const groups = settings.value.items.filter((i) => i.kind === 'group');
+  const paths = await Promise.all(groups.map((g) => getFolderPath(g.folderId)));
+  const changed = groups.filter((g, i) => paths[i]!.length > 0 && paths[i]!.join('\u0000') !== g.folderPath.join('\u0000'));
+  if (!changed.length) return;
+  settings.update((s) => {
+    for (const item of s.items) {
+      const idx = groups.findIndex((g) => g.id === item.id);
+      if (item.kind === 'group' && idx >= 0 && paths[idx]!.length) item.folderPath = paths[idx]!;
+    }
+  });
 }

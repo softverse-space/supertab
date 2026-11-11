@@ -15,3 +15,5 @@ Pre jednu vec používajte vždy ten istý pojem.
 | **Grid** | Mriežka, na ktorej používateľ mení polohu a veľkosť skupín. |
 | **Widget** | Samostatný blok dashboardu, napr. hodiny, počasie, Top Sites. |
 | **Služba** | Samostatný projekt v `src/<názov>/`, napr. extension alebo backend. |
+| **Režim úprav** | Stav dashboardu, v ktorom používateľ presúva panely a mení ich veľkosť. Zapína ho tlačidlo „✎“. |
+| **Panel** | Jedna položka na gride: skupina alebo widget. |

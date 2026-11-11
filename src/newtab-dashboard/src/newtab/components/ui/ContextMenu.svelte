@@ -1,55 +1,75 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { ui } from '$lib/state.svelte';
 
+  // Rendered as a popover so it stays above modal dialogs (top layer).
   let el: HTMLDivElement | undefined = $state();
   let pos = $state({ x: 0, y: 0 });
 
   $effect(() => {
     const menu = ui.menu;
-    if (!menu || !el) return;
-    const rect = el.getBoundingClientRect();
-    pos = {
-      x: Math.min(menu.x, window.innerWidth - rect.width - 8),
-      y: Math.min(menu.y, window.innerHeight - rect.height - 8),
-    };
+    if (!el) return;
+    if (!menu) {
+      if (el.matches(':popover-open')) el.hidePopover();
+      return;
+    }
+    pos = { x: menu.x, y: menu.y };
+    if (!el.matches(':popover-open')) el.showPopover();
+    void tick().then(() => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      pos = {
+        x: Math.max(8, Math.min(menu.x, window.innerWidth - rect.width - 8)),
+        y: Math.max(8, Math.min(menu.y, window.innerHeight - rect.height - 8)),
+      };
+      el.querySelector('button')?.focus();
+    });
   });
 
-  function close() {
-    ui.menu = null;
+  // Manual popover: "auto" would close on the pointerup of the same right click.
+  function onPointerDown(e: PointerEvent) {
+    if (ui.menu && el && !el.contains(e.target as Node)) ui.menu = null;
   }
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && close()} onresize={close} />
+<svelte:window
+  onpointerdowncapture={onPointerDown}
+  onkeydown={(e) => e.key === 'Escape' && ui.menu && (e.preventDefault(), (ui.menu = null))}
+  onresize={() => (ui.menu = null)}
+/>
 
-{#if ui.menu}
-  <div class="backdrop" onclick={close} oncontextmenu={(e) => (e.preventDefault(), close())} role="presentation"></div>
-  <div bind:this={el} class="glass menu" style:left="{pos.x}px" style:top="{pos.y}px" role="menu">
-    {#each ui.menu.items as item (item.label)}
-      <button
-        role="menuitem"
-        class:danger={item.danger}
-        onclick={() => {
-          close();
-          item.run();
-        }}>{item.label}</button
-      >
-    {/each}
-  </div>
-{/if}
+<div
+  bind:this={el}
+  popover="manual"
+  class="glass menu"
+  style:left="{pos.x}px"
+  style:top="{pos.y}px"
+  role="menu"
+>
+  {#each ui.menu?.items ?? [] as item (item.label)}
+    <button
+      role="menuitem"
+      class:danger={item.danger}
+      onclick={() => {
+        ui.menu = null;
+        item.run();
+      }}>{item.label}</button
+    >
+  {/each}
+</div>
 
 <style>
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 900;
-  }
   .menu {
     position: fixed;
-    z-index: 901;
-    min-width: 200px;
+    inset: auto;
+    margin: 0;
+    min-width: 210px;
     padding: 6px;
-    display: grid;
     background: var(--panel-solid);
+    color: var(--text);
+  }
+  .menu:popover-open {
+    display: grid;
   }
   button {
     text-align: left;

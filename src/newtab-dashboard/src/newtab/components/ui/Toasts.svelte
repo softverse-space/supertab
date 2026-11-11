@@ -1,8 +1,18 @@
 <script lang="ts">
   import { toasts } from '$lib/state.svelte';
+
+  // Popover keeps toasts above modal dialogs (top layer).
+  let el: HTMLDivElement | undefined = $state();
+
+  $effect(() => {
+    const count = toasts.items.length;
+    if (!el) return;
+    if (el.matches(':popover-open')) el.hidePopover();
+    if (count > 0) el.showPopover();
+  });
 </script>
 
-<div class="toasts" aria-live="polite">
+<div bind:this={el} popover="manual" class="toasts" aria-live="polite">
   {#each toasts.items as toast (toast.id)}
     <div class="glass toast">
       <span>{toast.message}</span>
@@ -23,12 +33,18 @@
 <style>
   .toasts {
     position: fixed;
-    left: 50%;
-    bottom: 24px;
+    inset: auto auto 24px 50%;
     transform: translateX(-50%);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    overflow: visible;
+  }
+  .toasts:popover-open {
     display: grid;
     gap: 8px;
-    z-index: 1000;
   }
   .toast {
     display: flex;
@@ -36,5 +52,6 @@
     gap: 12px;
     padding: 8px 8px 8px 16px;
     background: var(--panel-solid);
+    max-width: min(560px, calc(100vw - 32px));
   }
 </style>

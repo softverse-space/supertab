@@ -40,8 +40,14 @@
     <button class="btn" disabled={pinned} onclick={() => ui.folderModal && void pinFolder(ui.folderModal)}>
       {pinned ? 'Pripnuté ✓' : 'Pripnúť ako skupinu'}
     </button>
+    <button class="btn" onclick={() => ui.folderModal && (ui.bookmarkDialog = { mode: 'add', parentId: ui.folderModal })}>
+      + Pridať odkaz
+    </button>
+    <button class="btn" onclick={() => ui.folderModal && (ui.bookmarkDialog = { mode: 'addFolder', parentId: ui.folderModal })}>
+      + Nový priečinok
+    </button>
   </div>
-  <TileGrid nodes={children} />
+  {#if ui.folderModal}<TileGrid nodes={children} parentId={ui.folderModal} />{/if}
 </Dialog>
 
 <style>
