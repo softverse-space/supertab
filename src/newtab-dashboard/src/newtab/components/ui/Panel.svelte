@@ -58,12 +58,16 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: calc(12px * var(--s)) 10px calc(2px * var(--s)) calc(16px * var(--s));
-    min-height: calc(40px * var(--s));
+    padding: calc(6px * var(--s)) 6px 0 calc(14px * var(--s));
+    min-height: calc(32px * var(--s));
+  }
+  .actions :global(.icon-btn) {
+    width: var(--icon-btn);
+    height: var(--icon-btn);
   }
   .dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     flex: none;
     background: var(--accent);
@@ -78,7 +82,7 @@
   }
   h3 {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.01em;
     white-space: nowrap;
@@ -94,6 +98,7 @@
     margin-left: auto;
     display: flex;
     gap: 2px;
+    --icon-btn: calc(28px * var(--s));
     opacity: 0.75;
     transition: opacity 0.15s;
   }
@@ -105,8 +110,8 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
-    padding: calc(6px * var(--s)) calc(16px * var(--s)) calc(16px * var(--s));
-    --fade: 24px;
+    padding: calc(4px * var(--s)) calc(14px * var(--s)) calc(10px * var(--s));
+    --fade: 20px;
   }
   .content.bare {
     padding: 0 4px;

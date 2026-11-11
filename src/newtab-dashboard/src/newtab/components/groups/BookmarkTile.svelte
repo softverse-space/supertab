@@ -119,8 +119,8 @@
   .view-icons .tile {
     display: grid;
     justify-items: center;
-    gap: 8px;
-    padding: calc(6px * var(--s)) 4px calc(4px * var(--s));
+    gap: calc(4px * var(--s));
+    padding: calc(4px * var(--s)) 4px calc(4px * var(--s));
     border-radius: 12px;
     font-size: 0.78rem;
     font-weight: 500;

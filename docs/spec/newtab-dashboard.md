@@ -66,6 +66,7 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Rozloženie sa uloží do nastavení (`DashboardItem.grid`, ADR-0006).
 - Knižnica: `gridstack.js` (ADR-0007).
 - Grid má 14 stĺpcov, šírka obsahu je 1400 px × veľkosť rozhrania (ADR-0017).
+- Hlavička panela je úsporná (cca 32 px), aby sa skupina v zobrazení Ikony s výškou 2 riadky zmestila aj s názvami stránok.
 
 ### F4: Náhľady stránok
 - Používateľ zapne náhľady v nastaveniach. Až vtedy si extension vypýta oprávnenie `<all_urls>`. Pri vypnutí extension oprávnenie vráti.
