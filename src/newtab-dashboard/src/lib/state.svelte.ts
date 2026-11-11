@@ -55,6 +55,21 @@ class BookmarkSignal {
 
 export const bookmarks = new BookmarkSignal();
 
+/** Increments when previews change. Components reload previews when it changes. */
+class PreviewSignal {
+  version = $state(0);
+  #started = false;
+  start(message: string): void {
+    if (this.#started) return;
+    this.#started = true;
+    chrome.runtime.onMessage.addListener((msg: { type?: string }) => {
+      if (msg?.type === message) this.version++;
+    });
+  }
+}
+
+export const previews = new PreviewSignal();
+
 export type BookmarkDialogState =
   | { mode: 'add'; parentId: string }
   | { mode: 'addFolder'; parentId: string }

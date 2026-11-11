@@ -5,6 +5,7 @@
   import { AVAILABLE_WIDGETS } from '../widgets/registry';
   import BackgroundSettings from './BackgroundSettings.svelte';
   import FolderPicker from './FolderPicker.svelte';
+  import PreviewSettings from './PreviewSettings.svelte';
 
   const used = $derived(new Set(settings.value.items.flatMap((i) => (i.kind === 'widget' ? [i.widget] : []))));
 </script>
@@ -34,6 +35,11 @@
           </button>
         {/each}
       </div>
+    </section>
+
+    <section>
+      <h3>Náhľady stránok</h3>
+      <PreviewSettings />
     </section>
 
     <section>

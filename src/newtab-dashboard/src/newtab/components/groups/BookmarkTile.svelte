@@ -1,8 +1,9 @@
 <script lang="ts">
   import { deleteBookmark } from '$lib/actions';
+  import { deletePreview } from '$lib/previews';
   import type { BookmarkNode } from '$lib/bookmarks';
   import { faviconUrl } from '$lib/favicon';
-  import { ui } from '$lib/state.svelte';
+  import { previews, settings, ui } from '$lib/state.svelte';
   import { hostname } from '$lib/url';
   import { onTileDragStart, tileDropHandlers } from './dnd';
   import Thumb from './Thumb.svelte';
@@ -22,6 +23,9 @@
       { label: 'Otvoriť na novej karte', run: () => void chrome.tabs.create({ url, active: true }) },
       { label: 'Upraviť', run: () => (ui.bookmarkDialog = { mode: 'edit', node }) },
       { label: 'Kopírovať URL', run: () => void navigator.clipboard.writeText(url) },
+      ...(settings.value.previews.enabled
+        ? [{ label: 'Obnoviť náhľad pri ďalšej návšteve', run: () => void deletePreview(url).then(() => previews.version++) }]
+        : []),
       { label: 'Vymazať', danger: true, run: () => void deleteBookmark(node) },
     ]);
   }

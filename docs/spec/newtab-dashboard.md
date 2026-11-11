@@ -1,6 +1,6 @@
 # Špecifikácia: Newtab Dashboard
 
-- **Stav:** vo vývoji (fázy 1 a 2 hotové)
+- **Stav:** vo vývoji (fázy 1 až 3 hotové)
 - **Služba:** `src/newtab-dashboard`
 - **Posledná zmena:** 2026-11-11
 
@@ -58,10 +58,14 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - Knižnica: `gridstack.js` (ADR-0007).
 
 ### F4: Náhľady stránok
-- Extension urobí screenshot, keď používateľ otvorí stránku z bookmarku (ADR-0004).
-- Náhľad má cca 320×200 px a uloží sa do IndexedDB podľa URL.
+- Používateľ zapne náhľady v nastaveniach. Až vtedy si extension vypýta oprávnenie `<all_urls>`. Pri vypnutí extension oprávnenie vráti.
+- Service worker urobí screenshot, keď sa načíta alebo aktivuje karta so stránkou z bookmarkov alebo z Top Sites (ADR-0004).
+- Screenshot sa urobí 1,5 s po načítaní. Karta musí byť stále aktívna a okno nesmie byť minimalizované.
+- Náhľad má 480×300 px (WebP), zachytí hornú časť stránky a uloží sa do IndexedDB podľa normalizovanej URL.
+- Náhľad starší ako 24 hodín sa pri ďalšej návšteve nahradí novým.
 - Bez náhľadu sa ukáže fallback dlaždica (favicon na farebnom pozadí).
-- Funkcia je voliteľná. Oprávnenie `<all_urls>` si extension vypýta až pri jej zapnutí.
+- Kontextové menu odkazu má akciu „Obnoviť náhľad pri ďalšej návšteve“. Nastavenia majú „Vymazať všetky“.
+- Otvorená nová karta dostane správu `preview-updated` a náhľad ukáže hneď.
 
 ### F5: Top Sites
 - Zdroj: `chrome.topSites`. Ikony: `_favicon` API.

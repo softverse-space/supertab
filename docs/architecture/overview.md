@@ -5,7 +5,7 @@
 | Časť | Cesta | Úloha |
 |---|---|---|
 | Nová karta | `src/newtab/` | UI dashboardu (Svelte 5). |
-| Service worker | `src/background/` | Udalosti na pozadí: screenshoty (náhľady), udalosti bookmarkov. |
+| Service worker | `src/background/` | Screenshoty pre náhľady (`previews.ts`). Listenery sa registrujú synchrónne pri štarte. |
 | Knižnica | `src/lib/` | Prístup k Chrome API a k úložiskám. UI nevolá Chrome API priamo. |
 
 ## Moduly v `src/lib/`
@@ -18,6 +18,7 @@
 | `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku. |
 | `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
 | `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
+| `previews.ts` | Náhľady stránok: čítanie, zápis, oprávnenie (ADR-0004). Používa ho aj service worker. |
 | `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
 | `favicon.ts`, `url.ts`, `search.ts` | Favicony, práca s URL, vyhľadávanie. |
 

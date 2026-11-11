@@ -2,7 +2,8 @@
   import { onMount } from 'svelte';
   import { handleNodeRemoved, refreshGroupPaths } from '$lib/actions';
   import { resolveBackground } from '$lib/background';
-  import { bookmarks, settings, ui } from '$lib/state.svelte';
+  import { PREVIEW_MESSAGE } from '$lib/previews';
+  import { bookmarks, previews, settings, ui } from '$lib/state.svelte';
   import BookmarkDialog from './components/groups/BookmarkDialog.svelte';
   import Clock from './components/Clock.svelte';
   import Dashboard from './components/Dashboard.svelte';
@@ -15,6 +16,7 @@
 
   onMount(() => {
     bookmarks.start();
+    previews.start(PREVIEW_MESSAGE);
     void settings.init();
     const onRemoved = (_id: string, info: { node: chrome.bookmarks.BookmarkTreeNode }) => handleNodeRemoved(info.node);
     chrome.bookmarks.onRemoved.addListener(onRemoved);
