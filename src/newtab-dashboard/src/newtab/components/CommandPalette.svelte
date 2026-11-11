@@ -39,11 +39,17 @@
 
   // Answer the popup: open the palette here when this dashboard is the visible tab.
   $effect(() => {
-    const listener = (msg: { type?: string }, _sender: unknown, respond: (handled: boolean) => void) => {
+    const listener = (
+      msg: { type?: string; windowId?: number; tabId?: number },
+      _sender: unknown,
+      respond: (handled: boolean) => void,
+    ) => {
       if (msg?.type !== OPEN_PALETTE_MESSAGE) return;
-      void isVisibleTab().then((visible) => {
-        if (visible) ui.paletteOpen = true;
-        respond(visible);
+      void isTargetTab(msg).then((target) => {
+        // Only the target dashboard answers. Others stay silent, so they do not answer "false" first.
+        if (!target) return;
+        ui.paletteOpen = true;
+        respond(true);
       });
       return true; // Async response.
     };
@@ -51,11 +57,16 @@
     return () => chrome.runtime.onMessage.removeListener(listener);
   });
 
-  async function isVisibleTab(): Promise<boolean> {
+  /**
+   * True when this dashboard is the active tab of the window where the user pressed ⌘K.
+   * Compared by tab and window id, not by window focus: the popup takes the focus while it opens.
+   */
+  async function isTargetTab(msg: { windowId?: number; tabId?: number }): Promise<boolean> {
     const tab = await chrome.tabs.getCurrent();
     if (!tab?.active) return false;
-    const win = await chrome.windows.get(tab.windowId);
-    return !!win.focused;
+    if (msg.tabId !== undefined) return tab.id === msg.tabId;
+    if (msg.windowId !== undefined) return tab.windowId === msg.windowId;
+    return (await chrome.windows.get(tab.windowId)).focused;
   }
 </script>
 

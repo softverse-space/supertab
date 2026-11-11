@@ -19,21 +19,26 @@
   onMount(async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const url = tab?.url ?? '';
-    const dashboard = url.startsWith('chrome://newtab') || url.startsWith(chrome.runtime.getURL(''));
-    if (dashboard) {
-      const handled = await withTimeout(
-        chrome.runtime.sendMessage({ type: OPEN_PALETTE_MESSAGE }).then((r: unknown) => r === true, () => false),
-        250,
-        false,
-      );
-      if (handled) return window.close();
-    } else if (tab?.id !== undefined) {
+    // A normal web page: search in the middle of the page.
+    if (tab?.id !== undefined && /^(https?|file):/i.test(url)) {
       try {
         await openOverlay(tab.id);
         return window.close();
       } catch {
-        // Restricted page: show the search in the popup.
+        // Scripts not allowed (e.g. Chrome Web Store): show the search in the popup.
       }
+    }
+    // Any other page (also when Chrome does not tell the URL of chrome://newtab):
+    // ask the dashboard in this window to open its own palette.
+    if (tab) {
+      const handled = await withTimeout(
+        chrome.runtime
+          .sendMessage({ type: OPEN_PALETTE_MESSAGE, windowId: tab.windowId, tabId: tab.id })
+          .then((r: unknown) => r === true, () => false),
+        500,
+        false,
+      );
+      if (handled) return window.close();
     }
     ready = true;
   });

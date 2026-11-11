@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | ADR-0016 | Oprava: ⌘K na dashboarde občas otvorilo popup. Dashboard sa určuje podľa ID karty, nie podľa URL a fokusu.
 - 2026-11-11 | spec F1 | Riadok Web v palete: otvoriť adresu alebo hľadať na webe na novej karte.
 - 2026-11-11 | spec F5, CLAUDE.md | Favicon so záložným písmenom domény; `_favicon/*` vo web_accessible_resources.
 - 2026-11-11 | ADR-0015, spec F1, store/, architecture, README, CLAUDE.md | Hľadanie ⌘K v strede stránky (overlay), prázdna paleta ukáže nedávne položky.
