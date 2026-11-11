@@ -38,7 +38,7 @@
   {/snippet}
   <div class="toolbar">
     <button class="btn" disabled={pinned} onclick={() => ui.folderModal && void pinFolder(ui.folderModal)}>
-      {pinned ? 'Pripnuté ✓' : 'Pripnúť ako skupinu'}
+      {pinned ? 'Pripnuté' : 'Pripnúť ako skupinu'}
     </button>
     <button class="btn" onclick={() => ui.folderModal && (ui.bookmarkDialog = { mode: 'add', parentId: ui.folderModal })}>
       + Pridať odkaz

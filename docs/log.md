@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | ADR-0011, spec F5 F6 F7, CLAUDE.md | Dizajn v2: farba z pozadia, ikony Lucide, vyhľadávanie a Top Sites v štýle Chrome.
 - 2026-11-11 | spec, ADR-0007 | Pokojné otvorenie karty: bez animácie gridu, prelínanie gridu, pozadia a náhľadov.
 - 2026-11-11 | ADR-0010, spec F7, privacy policy, CLAUDE.md | Svetlý, tmavý a systémový režim; 22 fotiek z Unsplash na pozadie.
 - 2026-11-11 | spec F7, CLAUDE.md | Nastavenia vzhľadu, nový tvar kariet, skryté scrollbary. Oprava rozmazania (minifikátor zahodil `backdrop-filter`).

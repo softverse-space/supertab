@@ -1,8 +1,10 @@
 <script lang="ts">
+  import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import type { WeatherLocation } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
   import { describeWeather, getWeather, searchCity, type CityResult, type Weather } from '$lib/weather';
   import Panel from '../ui/Panel.svelte';
+  import WeatherIcon from './WeatherIcon.svelte';
 
   let weather = $state<Weather | undefined>();
   let error = $state('');
@@ -56,7 +58,7 @@
 
 <Panel title="Počasie">
   {#snippet actions()}
-    <button class="icon-btn" aria-label="Menu počasia" onclick={menu}>⋯</button>
+    <button class="icon-btn" aria-label="Menu počasia" onclick={menu}><Ellipsis size={18} /></button>
   {/snippet}
 
   {#if !location || editing}
@@ -79,7 +81,7 @@
     <div class="current">
       <div>
         <div class="city">{location.name}</div>
-        <div class="temp"><span class="icon">{now.icon}</span>{Math.round(weather.current.temperature)} °C</div>
+        <div class="temp"><WeatherIcon icon={now.icon} size={36} />{Math.round(weather.current.temperature)}°</div>
         <div class="muted">{now.label}</div>
       </div>
       <dl>
@@ -95,7 +97,7 @@
       {#each weather.daily.slice(1) as day (day.date)}
         <div class="day">
           <span class="muted">{dayName.format(new Date(day.date))}</span>
-          <span>{describeWeather(day.code).icon}</span>
+          <WeatherIcon icon={describeWeather(day.code).icon} size={20} />
           <span>{Math.round(day.max)}° / {Math.round(day.min)}°</span>
         </div>
       {/each}
@@ -150,14 +152,12 @@
     font-weight: 600;
   }
   .temp {
-    font-size: 2.2rem;
-    font-weight: 600;
+    font-size: 2.6rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-  .icon {
-    font-size: 1.8rem;
   }
   dl {
     display: grid;
@@ -183,9 +183,9 @@
     flex: 1;
     display: grid;
     justify-items: center;
-    gap: 2px;
-    padding: 6px;
-    border-radius: 10px;
+    gap: 4px;
+    padding: 8px 6px;
+    border-radius: 12px;
     background: var(--surface);
     font-size: 0.82rem;
   }

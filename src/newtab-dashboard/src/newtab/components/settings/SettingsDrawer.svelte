@@ -1,4 +1,7 @@
 <script lang="ts">
+  import X from '@lucide/svelte/icons/x';
+  import Check from '@lucide/svelte/icons/check';
+  import Plus from '@lucide/svelte/icons/plus';
   import { addWidget } from '$lib/actions';
   import { WIDGET_DEFAULTS, type WidgetType } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
@@ -19,7 +22,7 @@
   <aside class="glass drawer" aria-label="Nastavenia">
     <header>
       <h2>Nastavenia</h2>
-      <button class="icon-btn" aria-label="Zavrieť" onclick={() => (ui.settingsOpen = false)}>✕</button>
+      <button class="icon-btn" aria-label="Zavrieť" onclick={() => (ui.settingsOpen = false)}><X size={18} /></button>
     </header>
 
     <section>
@@ -32,7 +35,7 @@
       <div class="widgets">
         {#each AVAILABLE_WIDGETS as widget (widget)}
           <button class="btn small" disabled={used.has(widget)} onclick={() => addWidget(widget as WidgetType)}>
-            {used.has(widget) ? '✓' : '+'}
+            {#if used.has(widget)}<Check size={14} />{:else}<Plus size={14} />{/if}
             {WIDGET_DEFAULTS[widget].title}
           </button>
         {/each}

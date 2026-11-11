@@ -1,4 +1,5 @@
 <script lang="ts">
+  import X from '@lucide/svelte/icons/x';
   import { onValueChanged, readValue, writeValue } from '$lib/storage';
   import Panel from '../ui/Panel.svelte';
 
@@ -61,7 +62,7 @@
           <input type="checkbox" checked={item.done} onchange={() => toggle(item)} />
           <span>{item.text}</span>
         </label>
-        <button class="icon-btn" aria-label="Vymazať úlohu {item.text}" onclick={() => remove(item.id)}>✕</button>
+        <button class="icon-btn" aria-label="Vymazať úlohu {item.text}" onclick={() => remove(item.id)}><X size={15} /></button>
       </li>
     {/each}
   </ul>

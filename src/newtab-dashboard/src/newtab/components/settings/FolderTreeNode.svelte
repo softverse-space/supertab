@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ChevronRight from '@lucide/svelte/icons/chevron-right';
+  import Folder from '@lucide/svelte/icons/folder';
   import { isPinned, pinFolder } from '$lib/actions';
   import { isFolder, type BookmarkNode } from '$lib/bookmarks';
   import { settings } from '$lib/state.svelte';
@@ -18,11 +20,12 @@
       aria-label={expanded ? 'Zbaliť' : 'Rozbaliť'}
       aria-expanded={expanded}
       disabled={folders.length === 0}
-      onclick={() => (expanded = !expanded)}>{folders.length ? (expanded ? '▾' : '▸') : ''}</button
+      onclick={() => (expanded = !expanded)}
+      >{#if folders.length}<ChevronRight size={16} class={expanded ? 'open' : ''} />{/if}</button
     >
-    <span class="name">📁 {node.title}</span>
+    <span class="name"><Folder size={16} /> {node.title}</span>
     <button class="btn small" disabled={pinned} onclick={() => void pinFolder(node.id)}>
-      {pinned ? 'Pripnuté ✓' : 'Pripnúť'}
+      {pinned ? 'Pripnuté' : 'Pripnúť'}
     </button>
   </div>
   {#if expanded}
@@ -57,7 +60,16 @@
     color: var(--text-muted);
     cursor: pointer;
   }
+  .toggle :global(svg) {
+    transition: transform 0.15s;
+  }
+  .toggle :global(svg.open) {
+    transform: rotate(90deg);
+  }
   .name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     flex: 1;
     min-width: 0;
     white-space: nowrap;

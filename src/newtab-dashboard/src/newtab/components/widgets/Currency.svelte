@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
   import { convert, getRates, type Rates } from '$lib/currency';
   import { settings } from '$lib/state.svelte';
   import Panel from '../ui/Panel.svelte';
@@ -32,7 +33,7 @@
       <select class="input" bind:value={from} aria-label="Z meny">
         {#each codes as code (code)}<option>{code}</option>{/each}
       </select>
-      <button class="icon-btn swap" onclick={swap} aria-label="Vymeniť meny">⇄</button>
+      <button class="icon-btn swap" onclick={swap} aria-label="Vymeniť meny"><ArrowLeftRight size={16} /></button>
       <select class="input" bind:value={to} aria-label="Do meny">
         {#each codes as code (code)}<option>{code}</option>{/each}
       </select>

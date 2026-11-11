@@ -1,32 +1,32 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { scrollFade } from './scrollFade';
 
   let {
     title,
     subtitle,
     actions,
     children,
-    ondragover,
-    ondrop,
-    highlight = false,
+    bare = false,
   }: {
     title: string;
     subtitle?: string;
     actions?: Snippet;
     children: Snippet;
-    ondragover?: (e: DragEvent) => void;
-    ondrop?: (e: DragEvent) => void;
-    highlight?: boolean;
+    /** Without the header: content only (e.g. Top Sites). */
+    bare?: boolean;
   } = $props();
 </script>
 
-<section class="glass panel" class:highlight {ondragover} {ondrop} aria-label={title}>
-  <header>
-    <h3 title={title}>{title}</h3>
-    {#if subtitle}<span class="muted">{subtitle}</span>{/if}
-    <div class="actions">{@render actions?.()}</div>
-  </header>
-  <div class="content">{@render children()}</div>
+<section class="panel" class:glass={!bare} class:bare aria-label={title}>
+  {#if !bare}
+    <header>
+      <h3 title={title}>{title}</h3>
+      {#if subtitle}<span class="sub">{subtitle}</span>{/if}
+      <div class="actions">{@render actions?.()}</div>
+    </header>
+  {/if}
+  <div class="content" class:bare use:scrollFade>{@render children()}</div>
 </section>
 
 <style>
@@ -35,38 +35,58 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: box-shadow 0.15s;
-  }
-  .panel.highlight {
-    box-shadow: 0 0 0 2px var(--accent);
   }
   header {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 14px 6px 18px;
-    min-height: 44px;
+    padding: 14px 12px 4px 20px;
+    min-height: 46px;
   }
   h3 {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .muted {
+  .sub {
     color: var(--text-muted);
     font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
   }
   .actions {
     margin-left: auto;
     display: flex;
     gap: 2px;
+    opacity: 0.75;
+    transition: opacity 0.15s;
+  }
+  .panel:hover .actions,
+  .actions:focus-within {
+    opacity: 1;
   }
   .content {
     flex: 1;
+    min-height: 0;
     overflow: auto;
-    padding: 6px 18px 18px;
+    padding: 8px 20px 20px;
+    --fade: 28px;
+  }
+  .content.bare {
+    padding: 8px 4px;
+    display: grid;
+    align-content: center;
+  }
+  .content:global(.fade-bottom) {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  }
+  .content:global(.fade-top) {
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
+  }
+  .content:global(.fade-top.fade-bottom) {
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   }
 </style>

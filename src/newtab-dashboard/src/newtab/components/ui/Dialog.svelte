@@ -1,4 +1,5 @@
 <script lang="ts">
+  import X from '@lucide/svelte/icons/x';
   import type { Snippet } from 'svelte';
 
   let {
@@ -36,7 +37,7 @@
   {#if open}
     <header>
       {#if header}{@render header()}{:else}<h2>{title}</h2>{/if}
-      <button class="icon-btn" onclick={onclose} aria-label="Zavrieť">✕</button>
+      <button class="icon-btn" onclick={onclose} aria-label="Zavrieť"><X size={18} /></button>
     </header>
     <div class="body">{@render children()}</div>
   {/if}

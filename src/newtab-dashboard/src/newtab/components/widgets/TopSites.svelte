@@ -13,7 +13,8 @@
   const visible = $derived(sites.slice(0, settings.value.topSites.limit));
 </script>
 
-<Panel title="Top Sites">
+<!-- Chrome-like shortcuts: a centered row without a header. -->
+<Panel title="Top Sites" bare>
   <div class="sites">
     {#each visible as site (site.url)}
       <a href={site.url} title="{site.title}&#10;{site.url}">
@@ -28,46 +29,57 @@
 
 <style>
   .sites {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
   }
   a {
+    width: 104px;
     display: grid;
     justify-items: center;
-    gap: 6px;
-    color: inherit;
+    gap: 8px;
+    /* Frameless on the background, like Chrome shortcuts. */
+    color: var(--text-on-bg);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.55);
     text-decoration: none;
-    padding: 6px 4px;
-    border-radius: 12px;
-    min-width: 0;
+    padding: 12px 6px 10px;
+    border-radius: 16px;
+    transition: background 0.15s;
   }
   a:hover,
   a:focus-visible {
-    background: var(--hover);
+    background: rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(12px);
     outline: none;
   }
   .icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--surface-strong);
+    background: var(--noise), var(--search-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      var(--glass-highlight),
+      var(--card-shadow);
   }
   .icon img {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
   .name {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
     max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .muted {
-    color: var(--text-muted);
-    grid-column: 1 / -1;
+    color: var(--text-on-bg);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.55);
+    margin: 0;
   }
 </style>

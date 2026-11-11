@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Folder from '@lucide/svelte/icons/folder';
+  import FolderOpen from '@lucide/svelte/icons/folder-open';
   import { deleteFolder, isPinned, openAllInFolder, pinFolder } from '$lib/actions';
   import { getChildren, isFolder, type BookmarkNode } from '$lib/bookmarks';
   import { faviconUrl } from '$lib/favicon';
@@ -46,11 +48,11 @@
       {#each icons as child (child.id)}
         <img src={faviconUrl(child.url ?? '', 32)} alt="" />
       {:else}
-        <span class="empty">📁</span>
+        <span class="empty"><FolderOpen size={30} strokeWidth={1.5} /></span>
       {/each}
     </div>
     <span class="label">
-      <span class="folder-icon" aria-hidden="true">📁</span>
+      <span class="folder-icon" aria-hidden="true"><Folder size={16} /></span>
       <span class="title">{node.title}</span>
       <span class="count">{children.length}</span>
     </span>
@@ -124,12 +126,13 @@
   }
   .empty {
     grid-column: span 2;
-    font-size: 1.8rem;
-    text-align: center;
-    opacity: 0.7;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
   }
   .folder-icon {
-    font-size: 0.85rem;
+    display: grid;
+    color: var(--accent);
   }
   .count {
     margin-left: auto;

@@ -38,7 +38,7 @@
   {#if src}
     <img class="shot" class:loaded {src} alt="" onload={() => (loaded = true)} />
   {:else}
-    <img class="fallback-icon" src={faviconUrl(url, 64)} alt="" loading="lazy" />
+    <span class="app-icon"><img src={faviconUrl(url, 64)} alt="" loading="lazy" /></span>
   {/if}
 </div>
 
@@ -50,7 +50,7 @@
     display: grid;
     place-items: center;
     background:
-      radial-gradient(circle at 50% 45%, hsl(var(--hue) 35% 45% / 0.35), transparent 70%),
+      radial-gradient(circle at 50% 50%, hsl(var(--hue) 40% 50% / 0.18), transparent 65%),
       var(--surface);
   }
   .shot {
@@ -66,9 +66,20 @@
   .shot.loaded {
     opacity: 1;
   }
-  .fallback-icon {
-    width: 40px;
-    height: 40px;
-    filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35));
+  .app-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--card-label-bg);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--card-shadow);
+  }
+  .app-icon img {
+    /* Chrome often has only a small favicon. 32 px keeps it sharp enough. */
+    width: 32px;
+    height: 32px;
   }
 </style>

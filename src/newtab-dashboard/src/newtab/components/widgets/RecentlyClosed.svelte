@@ -1,7 +1,8 @@
 <script lang="ts">
   import { faviconUrl } from '$lib/favicon';
-  import { isHttpUrl } from '$lib/url';
+  import { hostname, isHttpUrl } from '$lib/url';
   import Panel from '../ui/Panel.svelte';
+  import AppWindow from '@lucide/svelte/icons/app-window';
 
   let sessions = $state<chrome.sessions.Session[]>([]);
   let granted = $state(true);
@@ -22,7 +23,13 @@
   }
 
   function load() {
-    chrome.sessions.getRecentlyClosed({ maxResults: 10 }).then((s) => (sessions = s));
+    // Hide internal pages (new tab, chrome://) and tabs without a title: they say nothing to the user.
+    chrome.sessions.getRecentlyClosed({ maxResults: 25 }).then(
+      (all) =>
+        (sessions = all
+          .filter((s) => (s.tab ? isHttpUrl(s.tab.url) && !!s.tab.title : (s.window?.tabs?.length ?? 0) > 0))
+          .slice(0, 10)),
+    );
   }
 
   $effect(() => {
@@ -47,10 +54,11 @@
       <li>
         <button onclick={() => restore(s)} title={s.tab?.url}>
           {#if s.tab}
-            {#if isHttpUrl(s.tab.url)}<img src={faviconUrl(s.tab.url, 16)} alt="" width="16" height="16" />{:else}<span>🗎</span>{/if}
-            <span class="title">{s.tab.title || s.tab.url || 'Karta bez názvu'}</span>
+            <img src={faviconUrl(s.tab.url ?? '', 32)} alt="" width="16" height="16" />
+            <span class="title">{s.tab.title}</span>
+            <span class="host">{hostname(s.tab.url ?? '')}</span>
           {:else if s.window}
-            <span>🗗</span>
+            <AppWindow size={16} />
             <span class="title">Okno ({s.window.tabs?.length ?? 0} kariet)</span>
           {/if}
         </button>
@@ -85,6 +93,13 @@
   }
   ul button:hover {
     background: var(--hover);
+  }
+  .host {
+    margin-left: auto;
+    padding-left: 8px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
   .title {
     white-space: nowrap;

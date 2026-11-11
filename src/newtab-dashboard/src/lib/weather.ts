@@ -84,16 +84,18 @@ export function getWeather(loc: WeatherLocation): Promise<Weather> {
   });
 }
 
-/** WMO weather code to a Slovak label and an icon. */
-export function describeWeather(code: number, isDay = true): { label: string; icon: string } {
-  if (code === 0) return { label: 'Jasno', icon: isDay ? '☀️' : '🌙' };
-  if (code <= 2) return { label: 'Polojasno', icon: isDay ? '⛅' : '☁️' };
-  if (code === 3) return { label: 'Zamračené', icon: '☁️' };
-  if (code <= 48) return { label: 'Hmla', icon: '🌫️' };
-  if (code <= 57) return { label: 'Mrholenie', icon: '🌦️' };
-  if (code <= 67) return { label: 'Dážď', icon: '🌧️' };
-  if (code <= 77) return { label: 'Sneženie', icon: '🌨️' };
-  if (code <= 82) return { label: 'Prehánky', icon: '🌦️' };
-  if (code <= 86) return { label: 'Snehové prehánky', icon: '🌨️' };
-  return { label: 'Búrka', icon: '⛈️' };
+export type WeatherIcon = 'sun' | 'moon' | 'cloud-sun' | 'cloud-moon' | 'cloud' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm';
+
+/** WMO weather code to a Slovak label and an icon name. */
+export function describeWeather(code: number, isDay = true): { label: string; icon: WeatherIcon } {
+  if (code === 0) return { label: 'Jasno', icon: isDay ? 'sun' : 'moon' };
+  if (code <= 2) return { label: 'Polojasno', icon: isDay ? 'cloud-sun' : 'cloud-moon' };
+  if (code === 3) return { label: 'Zamračené', icon: 'cloud' };
+  if (code <= 48) return { label: 'Hmla', icon: 'fog' };
+  if (code <= 57) return { label: 'Mrholenie', icon: 'drizzle' };
+  if (code <= 67) return { label: 'Dážď', icon: 'rain' };
+  if (code <= 77) return { label: 'Sneženie', icon: 'snow' };
+  if (code <= 82) return { label: 'Prehánky', icon: 'rain' };
+  if (code <= 86) return { label: 'Snehové prehánky', icon: 'snow' };
+  return { label: 'Búrka', icon: 'storm' };
 }

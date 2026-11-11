@@ -69,13 +69,17 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 
 ### F5: Top Sites
 - Zdroj: `chrome.topSites`. Ikony: `_favicon` API.
+- Zobrazenie bez rámu, priamo na pozadí, vycentrované, ako skratky v Chrome.
 
 ### F6: Vyhľadávanie
 - Google: `chrome.search.query` (predvolený vyhľadávač používateľa).
 - YouTube: presmerovanie na `youtube.com/results?search_query=…`.
+- Text bez medzier, ktorý vyzerá ako adresa (`github.com`, `localhost:5173`), sa otvorí ako URL.
+- Vyhľadávač sa prepína ikonami (favicon Google a YouTube) vpravo v poli.
 
 ### F7: Pozadie a vzhľad
 - Režim: podľa systému, svetlý, tmavý (Nastavenia › Vzhľad, ADR-0010). Platí pre panely, karty, nastavenia aj dialógy.
+- Farba: podľa pozadia (predvolene), neutrálna alebo 8 predvolieb ako v „Customize Chrome“ (ADR-0011). Farba tónuje panely a určuje zvýraznenie (accent).
 - Pozadie: 22 fotiek z Unsplash (Príroda, Mesto, Abstraktné), 7 farebných prechodov, vlastný obrázok (IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
 - Prekrytie pozadia (0 až 80 %): v tmavom režime stmaví, vo svetlom zosvetlí pozadie.
 - Nastavenia › Vzhľad (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.

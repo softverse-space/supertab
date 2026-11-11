@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { deleteBookmark } from '$lib/actions';
   import { deletePreview } from '$lib/previews';
   import type { BookmarkNode } from '$lib/bookmarks';
@@ -46,7 +47,7 @@
       <span class="title">{node.title || hostname(url)}</span>
     </span>
   </a>
-  <button class="more" aria-label="Možnosti pre {node.title}" onclick={menu}>⋯</button>
+  <button class="more" aria-label="Možnosti pre {node.title}" onclick={menu}><Ellipsis size={16} /></button>
 </div>
 
 <style>
@@ -99,6 +100,8 @@
     text-overflow: ellipsis;
   }
   .more {
+    display: grid;
+    place-items: center;
     position: absolute;
     top: 8px;
     right: 8px;

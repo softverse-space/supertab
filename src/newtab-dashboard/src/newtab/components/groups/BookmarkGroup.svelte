@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Ellipsis from '@lucide/svelte/icons/ellipsis';
   import { openAllInFolder, removeItem } from '$lib/actions';
   import { getChildren, getNode, type BookmarkNode } from '$lib/bookmarks';
   import type { GroupItem } from '$lib/settings';
@@ -39,7 +40,7 @@
 
 <Panel title={folder?.title ?? item.folderPath.at(-1) ?? 'Priečinok'} subtitle={missing ? undefined : String(children.length)}>
   {#snippet actions()}
-    <button class="icon-btn" aria-label="Menu skupiny" onclick={menu}>⋯</button>
+    <button class="icon-btn" aria-label="Menu skupiny" onclick={menu}><Ellipsis size={18} /></button>
   {/snippet}
   {#if missing}
     <p class="muted">

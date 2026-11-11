@@ -1,4 +1,5 @@
 <script lang="ts">
+  import X from '@lucide/svelte/icons/x';
   import { toasts } from '$lib/state.svelte';
 
   // Popover keeps toasts above modal dialogs (top layer).
@@ -25,7 +26,7 @@
           }}>{toast.action.label}</button
         >
       {/if}
-      <button class="icon-btn" aria-label="Zavrieť" onclick={() => toasts.dismiss(toast.id)}>✕</button>
+      <button class="icon-btn" aria-label="Zavrieť" onclick={() => toasts.dismiss(toast.id)}><X size={16} /></button>
     </div>
   {/each}
 </div>

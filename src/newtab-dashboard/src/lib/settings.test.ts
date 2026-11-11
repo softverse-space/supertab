@@ -23,6 +23,6 @@ describe('migrateSettings', () => {
 describe('bottomRow', () => {
   it('returns the first free row', () => {
     expect(bottomRow([])).toBe(0);
-    expect(bottomRow(defaultSettings().items)).toBe(4);
+    expect(bottomRow(defaultSettings().items)).toBe(6);
   });
 });

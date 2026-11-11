@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Plus from '@lucide/svelte/icons/plus';
   import { canDrop, handleDrop } from '$lib/actions';
   import { isFolder, type BookmarkNode } from '$lib/bookmarks';
   import { ui } from '$lib/state.svelte';
@@ -30,7 +31,7 @@
     {/if}
   {/each}
   <button class="add" title="Pridať odkaz" onclick={() => (ui.bookmarkDialog = { mode: 'add', parentId })}>
-    <span aria-hidden="true">+</span>
+    <Plus size={22} />
     <span class="sr">Pridať odkaz</span>
   </button>
 </div>

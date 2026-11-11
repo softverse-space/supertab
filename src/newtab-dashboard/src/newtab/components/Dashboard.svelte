@@ -1,4 +1,5 @@
 <script lang="ts">
+  import X from '@lucide/svelte/icons/x';
   import { GridStack, type GridStackNode } from 'gridstack';
   import 'gridstack/dist/gridstack.min.css';
   import { onMount, tick } from 'svelte';
@@ -108,7 +109,7 @@
                 title={item.kind === 'group' ? 'Odopnúť skupinu' : 'Odstrániť widget'}
                 aria-label={item.kind === 'group' ? 'Odopnúť skupinu' : 'Odstrániť widget'}
                 onmousedown={(e) => e.stopPropagation()}
-                onclick={() => removeItem(item.id)}>✕</button
+                onclick={() => removeItem(item.id)}><X size={16} strokeWidth={2.5} /></button
               >
             </div>
           {/if}
@@ -139,6 +140,8 @@
     cursor: move;
   }
   .remove {
+    display: grid;
+    place-items: center;
     position: absolute;
     top: -10px;
     right: -10px;
@@ -148,7 +151,7 @@
     border: 0;
     background: var(--danger);
     color: #fff;
-    font-weight: 700;
+    box-shadow: var(--card-shadow);
     cursor: pointer;
   }
   .editing :global(.ui-resizable-handle) {

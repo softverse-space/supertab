@@ -50,6 +50,8 @@ export interface Appearance {
   panelRadius: number;
   /** Corner radius of bookmark cards in px. */
   tileRadius: number;
+  /** Theme color: from the background, neutral, or an accent preset id (src/lib/colors.ts). */
+  accent: string;
 }
 
 export interface Settings {
@@ -71,7 +73,7 @@ export interface Settings {
 export const GRID_COLUMNS = 12;
 
 export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number }> = {
-  topSites: { title: 'Top Sites', w: 6, h: 3 },
+  topSites: { title: 'Top Sites', w: 12, h: 2 },
   weather: { title: 'Počasie', w: 6, h: 4 },
   currency: { title: 'Kurzy mien', w: 6, h: 4 },
   recentlyClosed: { title: 'Nedávno zatvorené', w: 4, h: 4 },
@@ -97,13 +99,13 @@ export function defaultSettings(): Settings {
     version: 1,
     theme: 'system',
     items: [
-      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 6, h: 3 } },
-      { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 6, y: 0, w: 6, h: 4 } },
+      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 12, h: 2 } },
+      { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 0, y: 2, w: 6, h: 4 } },
     ],
     background: { kind: 'photo', id: 'misty-ridges' },
-    backgroundDim: 0.25,
+    backgroundDim: 0.15,
     glassBlur: 24,
-    appearance: { panelOpacity: 0.4, shadow: 0.45, panelRadius: 20, tileRadius: 14 },
+    appearance: { panelOpacity: 0.5, shadow: 0.45, panelRadius: 20, tileRadius: 14, accent: 'auto' },
     previews: { enabled: false },
     weather: null,
     currency: { symbols: ['USD', 'CZK', 'HUF', 'PLN', 'GBP'] },

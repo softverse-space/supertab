@@ -1,70 +1,88 @@
+/*
+ * Design tokens. Components use only these variables (ADR-0010, ADR-0011).
+ * --glass-rgb, --accent, --accent-rgb and --accent-contrast are set at runtime from the
+ * background color or the chosen accent (src/lib/colors.ts).
+ */
 :root {
-  /* Dark theme (default). The light theme overrides the same tokens below. */
   color-scheme: dark;
-  --text: #f5f5f5;
-  --text-muted: rgb(245 245 245 / 0.68);
-  --glass-rgb: 22 24 27;
-  --glass-alpha: 0.4;
+  --text: #f1f3f4;
+  --text-muted: rgb(241 243 244 / 0.66);
+  --text-on-bg: #ffffff;
+  --glass-rgb: 28 30 33;
+  --glass-alpha: 0.5;
   --glass-bg: rgb(var(--glass-rgb) / var(--glass-alpha));
   --glass-blur: 24px;
-  --glass-border: rgb(255 255 255 / 0.12);
-  --panel-solid: rgb(32 34 38 / 0.94);
-  --hover: rgb(255 255 255 / 0.1);
+  --glass-border: rgb(255 255 255 / 0.1);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --panel-solid: rgb(var(--glass-rgb) / 0.96);
+  --hover: rgb(255 255 255 / 0.08);
   --surface: rgb(255 255 255 / 0.05);
   --surface-strong: rgb(255 255 255 / 0.09);
-  --btn-bg: rgb(255 255 255 / 0.1);
-  --btn-bg-hover: rgb(255 255 255 / 0.18);
-  --input-bg: rgb(255 255 255 / 0.08);
-  --card-bg: rgb(28 30 34 / 0.4);
-  --card-label-bg: rgb(255 255 255 / 0.09);
-  --card-border: rgb(255 255 255 / 0.1);
-  --card-border-hover: rgb(255 255 255 / 0.16);
+  --btn-bg: rgb(255 255 255 / 0.08);
+  --btn-bg-hover: rgb(255 255 255 / 0.14);
+  --input-bg: rgb(255 255 255 / 0.07);
+  --search-bg: rgb(var(--glass-rgb) / 0.78);
+  --card-bg: rgb(var(--glass-rgb) / 0.55);
+  --card-label-bg: rgb(255 255 255 / 0.06);
+  --card-border: rgb(255 255 255 / 0.08);
+  --card-border-hover: rgb(255 255 255 / 0.18);
   --scrollbar: rgb(255 255 255 / 0.22);
   --overlay-rgb: 0 0 0;
-  --clock-shadow: 0 2px 14px rgb(0 0 0 / 0.45);
+  --vignette-rgb: 0 0 0;
+  --vignette-alpha: 0.38;
+  --clock-shadow: 0 2px 24px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.25);
   --accent: #8ab4f8;
-  --accent-contrast: #10131a;
+  --accent-rgb: 138 180 248;
+  --accent-contrast: #0b1220;
   --danger: #f28b82;
-  --danger-bg: rgb(242 139 130 / 0.2);
+  --danger-bg: rgb(242 139 130 / 0.16);
   --shadow-k: 1;
   --radius: 20px;
   --tile-radius: 14px;
   --shadow: 0.45;
-  --panel-shadow: 0 14px 36px rgb(0 0 0 / calc(var(--shadow) * 0.5 * var(--shadow-k))),
-    0 2px 8px rgb(0 0 0 / calc(var(--shadow) * 0.3 * var(--shadow-k)));
-  --card-shadow: 0 8px 22px rgb(0 0 0 / calc(var(--shadow) * 0.55 * var(--shadow-k))),
-    0 1px 4px rgb(0 0 0 / calc(var(--shadow) * 0.35 * var(--shadow-k)));
+  --panel-shadow: 0 16px 40px rgb(0 0 0 / calc(var(--shadow) * 0.42 * var(--shadow-k))),
+    0 2px 8px rgb(0 0 0 / calc(var(--shadow) * 0.25 * var(--shadow-k)));
+  --card-shadow: 0 6px 18px rgb(0 0 0 / calc(var(--shadow) * 0.45 * var(--shadow-k))),
+    0 1px 3px rgb(0 0 0 / calc(var(--shadow) * 0.3 * var(--shadow-k)));
+  /* Fine noise removes color banding in large blurred areas. */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --bg: linear-gradient(160deg, #2b2d33 0%, #1b1d22 60%, #121317 100%);
-  --bg-dim: 0.25;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg-dim: 0.2;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-family: var(--font);
   font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--accent);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --text: #1d1d1f;
-  --text-muted: rgb(29 29 31 / 0.62);
-  --glass-rgb: 250 250 252;
-  --glass-border: rgb(255 255 255 / 0.55);
-  --panel-solid: rgb(248 248 250 / 0.96);
-  --hover: rgb(0 0 0 / 0.06);
-  --surface: rgb(0 0 0 / 0.04);
-  --surface-strong: rgb(0 0 0 / 0.07);
+  --text: #1f1f1f;
+  --text-muted: rgb(31 31 31 / 0.62);
+  --glass-rgb: 248 249 250;
+  --glass-alpha: 0.62;
+  --glass-border: rgb(255 255 255 / 0.6);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --hover: rgb(0 0 0 / 0.05);
+  --surface: rgb(0 0 0 / 0.035);
+  --surface-strong: rgb(0 0 0 / 0.06);
   --btn-bg: rgb(0 0 0 / 0.05);
-  --btn-bg-hover: rgb(0 0 0 / 0.1);
-  --input-bg: rgb(255 255 255 / 0.7);
-  --card-bg: rgb(255 255 255 / 0.5);
-  --card-label-bg: rgb(255 255 255 / 0.65);
-  --card-border: rgb(0 0 0 / 0.07);
+  --btn-bg-hover: rgb(0 0 0 / 0.09);
+  --input-bg: rgb(255 255 255 / 0.75);
+  --search-bg: rgb(255 255 255 / 0.9);
+  --card-bg: rgb(255 255 255 / 0.6);
+  --card-label-bg: rgb(255 255 255 / 0.55);
+  --card-border: rgb(0 0 0 / 0.06);
   --card-border-hover: rgb(0 0 0 / 0.14);
   --scrollbar: rgb(0 0 0 / 0.25);
   --overlay-rgb: 255 255 255;
-  --clock-shadow: 0 1px 12px rgb(255 255 255 / 0.6);
+  --vignette-alpha: 0.3;
   --accent: #1a73e8;
+  --accent-rgb: 26 115 232;
   --accent-contrast: #ffffff;
   --danger: #d93025;
-  --danger-bg: rgb(217 48 37 / 0.12);
-  --shadow-k: 0.6;
+  --danger-bg: rgb(217 48 37 / 0.1);
+  --shadow-k: 0.55;
 }
 
 * {
@@ -99,7 +117,11 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgb(var(--overlay-rgb) / var(--bg-dim)), rgb(var(--overlay-rgb) / var(--bg-dim))), var(--bg);
+  background:
+    /* Vignette at the top keeps the clock readable on bright photos. Always dark: the clock is white. */
+    radial-gradient(ellipse 70% 45% at 50% 12%, rgb(var(--vignette-rgb) / var(--vignette-alpha)), transparent 70%),
+    linear-gradient(rgb(var(--overlay-rgb) / var(--bg-dim)), rgb(var(--overlay-rgb) / var(--bg-dim))),
+    var(--bg);
   background-size: cover;
   background-position: center;
   opacity: 0;
@@ -112,23 +134,29 @@ body::before {
 }
 
 .glass {
-  background: var(--glass-bg);
+  background: var(--noise), var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   /* Chrome only: do not add -webkit-backdrop-filter. The CSS minifier then drops the standard property. */
-  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(130%);
+  box-shadow: var(--glass-highlight), var(--panel-shadow);
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--btn-bg);
   border: 1px solid var(--card-border);
   color: inherit;
   font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
   padding: 7px 14px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.15s;
 }
 .btn:hover:not(:disabled) {
   background: var(--btn-bg-hover);
@@ -138,13 +166,17 @@ body::before {
   cursor: default;
 }
 .btn.small {
-  padding: 4px 10px;
-  font-size: 0.82rem;
+  padding: 4px 11px;
+  font-size: 0.8rem;
 }
 .btn.primary {
   background: var(--accent);
   color: var(--accent-contrast);
   border-color: transparent;
+}
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
 }
 .btn.danger {
   background: var(--danger-bg);
@@ -156,15 +188,20 @@ body::before {
   border: 0;
   color: inherit;
   font: inherit;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
   cursor: pointer;
   display: inline-grid;
   place-items: center;
+  color: var(--text-muted);
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 .icon-btn:hover {
   background: var(--hover);
+  color: var(--text);
 }
 
 .input {
@@ -184,7 +221,7 @@ body::before {
 .field {
   display: grid;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   font-size: 0.85rem;
 }
 .field > span {
@@ -201,6 +238,33 @@ body::before {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--panel-solid);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

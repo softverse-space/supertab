@@ -26,30 +26,43 @@
 <style>
   .clock {
     text-align: center;
+    color: var(--text-on-bg);
     text-shadow: var(--clock-shadow);
   }
   .time {
-    font-size: clamp(3rem, 8vw, 5rem);
-    font-weight: 600;
+    font-size: clamp(3.5rem, 9vw, 6rem);
+    font-weight: 250;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
   }
   .date {
-    margin-top: 6px;
+    margin-top: 10px;
     font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
   }
   .date::first-letter {
     text-transform: uppercase;
   }
   .extra {
-    margin-top: 4px;
+    margin-top: 6px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 4px 16px;
-    color: var(--text-muted);
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .extra strong {
+    font-weight: 600;
+    color: #fff;
   }
   .holiday {
-    color: var(--accent);
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.16);
+    backdrop-filter: blur(8px);
+    color: #fff;
   }
 </style>

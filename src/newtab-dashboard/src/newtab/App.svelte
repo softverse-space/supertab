@@ -2,6 +2,9 @@
   import { onMount } from 'svelte';
   import { handleNodeRemoved, refreshGroupPaths, resolveGroupFolders } from '$lib/actions';
   import { resolveBackground } from '$lib/background';
+  import { ACCENT_PRESETS, hsFromGradient, hsFromImage, NEUTRAL, snapHs, themeColorVars, type Hs } from '$lib/colors';
+  import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+  import Settings from '@lucide/svelte/icons/settings';
   import { PREVIEW_MESSAGE } from '$lib/previews';
   import { bookmarks, groupFolders, previews, settings, ui } from '$lib/state.svelte';
   import BookmarkDialog from './components/groups/BookmarkDialog.svelte';
@@ -45,9 +48,37 @@
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   });
-  $effect(() => {
+  const theme = $derived.by(() => {
     const mode = settings.value.theme;
-    const theme = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
+    return mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
+  });
+
+  /** Color of the current background. Used when the accent is "auto". */
+  let backgroundHs = $state<Hs | undefined>();
+
+  $effect(() => {
+    if (!settings.loaded) return;
+    const accent = settings.value.appearance.accent;
+    if (accent === 'auto' && !backgroundHs) return; // Wait for the background, keep the cached colors meanwhile.
+    const hs =
+      accent === 'auto'
+        ? snapHs(backgroundHs!)
+        : accent === 'neutral'
+          ? NEUTRAL
+          : (ACCENT_PRESETS.find((p) => p.id === accent)?.hs ?? NEUTRAL);
+    // In auto mode the panels take the real background hue; the accent takes the snapped hue.
+    const vars = themeColorVars(hs, theme, accent === 'auto' ? backgroundHs : hs);
+    const root = document.documentElement;
+    for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+    try {
+      // theme-init.js applies these before the app loads, so colors do not flash.
+      localStorage.setItem('themeVars', JSON.stringify(vars));
+    } catch {
+      // Storage can be blocked.
+    }
+  });
+
+  $effect(() => {
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem('theme', theme);
@@ -83,9 +114,14 @@
       const src = r.css.match(/^url\("(.+)"\)$/)?.[1];
       if (src) {
         const img = new Image();
+        // Unsplash sends CORS headers, so the color of the photo can be read. Other URLs may not.
+        if (src.startsWith('https://images.unsplash.com/')) img.crossOrigin = 'anonymous';
         img.src = src;
         await img.decode().catch(() => undefined);
         if (cancelled) return;
+        backgroundHs = hsFromImage(img);
+      } else {
+        backgroundHs = hsFromGradient(r.css);
       }
       const root = document.documentElement;
       root.style.setProperty('--bg', r.css);
@@ -105,9 +141,11 @@
     title="Upraviť rozloženie"
     aria-label="Upraviť rozloženie"
     aria-pressed={ui.editMode}
-    onclick={() => (ui.editMode = !ui.editMode)}>✎</button
+    onclick={() => (ui.editMode = !ui.editMode)}><LayoutGrid size={18} /></button
   >
-  <button class="icon-btn" title="Nastavenia" aria-label="Nastavenia" onclick={() => (ui.settingsOpen = true)}>⚙</button>
+  <button class="icon-btn" title="Nastavenia" aria-label="Nastavenia" onclick={() => (ui.settingsOpen = true)}
+    ><Settings size={18} /></button
+  >
 </div>
 
 <main>
@@ -131,32 +169,37 @@
   main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 16px 64px;
+    padding: 56px 16px 64px;
     display: grid;
-    gap: 28px;
+    gap: 36px;
   }
   .top {
     display: grid;
-    gap: 20px;
+    gap: 28px;
     justify-items: center;
   }
   .top :global(form) {
-    width: min(720px, 100%);
+    width: min(680px, 100%);
   }
   .toolbar {
     position: fixed;
-    top: 12px;
-    right: 12px;
+    top: 16px;
+    right: 16px;
     display: flex;
-    gap: 4px;
+    gap: 8px;
     z-index: 100;
   }
   .toolbar :global(.icon-btn) {
-    width: 38px;
-    height: 38px;
-    font-size: 1.2rem;
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
+    width: 40px;
+    height: 40px;
+    color: var(--text);
+    background: var(--noise), var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(130%);
+    box-shadow: var(--glass-highlight), var(--card-shadow);
+  }
+  .toolbar :global(.icon-btn:hover) {
+    background: var(--noise), rgb(var(--glass-rgb) / 0.8);
   }
   .toolbar :global(.icon-btn.active) {
     background: var(--accent);
