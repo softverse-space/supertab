@@ -10,6 +10,7 @@
   import BackgroundSettings from './BackgroundSettings.svelte';
   import FolderPicker from './FolderPicker.svelte';
   import PreviewSettings from './PreviewSettings.svelte';
+  import SearchSettings from './SearchSettings.svelte';
   import SyncSettings from './SyncSettings.svelte';
 
   const used = $derived(new Set(settings.value.items.flatMap((i) => (i.kind === 'widget' ? [i.widget] : []))));
@@ -40,6 +41,11 @@
           </button>
         {/each}
       </div>
+    </section>
+
+    <section>
+      <h3>Hľadanie</h3>
+      <SearchSettings />
     </section>
 
     <section>

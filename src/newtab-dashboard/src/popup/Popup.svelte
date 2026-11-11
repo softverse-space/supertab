@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { SearchHit } from '$lib/bookmarkSearch';
-  import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
+    import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
   import PaletteView from '../newtab/components/PaletteView.svelte';
 
   /**
@@ -22,10 +21,10 @@
     });
   });
 
-  async function pick(hit: SearchHit, newTab: boolean) {
+  async function pick(hit: { id?: string; url?: string }, newTab: boolean) {
     if (!hit.url) {
       // A folder opens in the dashboard, in its folder modal.
-      await chrome.tabs.create({ url: chrome.runtime.getURL(`src/newtab/index.html#folder=${encodeURIComponent(hit.id)}`) });
+      await chrome.tabs.create({ url: chrome.runtime.getURL(`src/newtab/index.html#folder=${encodeURIComponent(hit.id ?? '')}`) });
     } else if (newTab) {
       await chrome.tabs.create({ url: hit.url, active: false });
     } else {

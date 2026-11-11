@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flattenTree, fold, highlight, searchEntries } from './bookmarkSearch';
+import { flattenTree, fold, highlight, searchEntries, searchHistory } from './bookmarkSearch';
 import type { BookmarkNode } from './bookmarks';
 
 const tree = [
@@ -47,6 +47,28 @@ describe('bookmark search', () => {
     expect(highlight('Portál KING', 'king')).toEqual([
       { text: 'Portál ', match: false },
       { text: 'KING', match: true },
+    ]);
+  });
+});
+
+describe('history search', () => {
+  const now = Date.UTC(2026, 10, 11);
+  const day = 86_400_000;
+  const history = [
+    { url: 'https://king.softec.sk', title: 'Portál KING', visitCount: 50, lastVisitTime: now - day },
+    { url: 'https://servicenow.test/RITM0048646', title: 'RITM0048646 | Service Operations Workspace', visitCount: 3, lastVisitTime: now - 2 * day },
+    { url: 'https://old.test/ritm', title: 'Starý tiket RITM', visitCount: 1, lastVisitTime: now - 300 * day },
+    { url: 'https://servicenow.test/RITM0001', title: 'RITM0001 | Service Operations Workspace', visitCount: 40, lastVisitTime: now - day },
+  ];
+  it('skips bookmarked pages and ignores diacritics', () => {
+    expect(searchHistory(history, 'portal', new Set(), now).map((h) => h.url)).toEqual(['https://king.softec.sk']);
+    expect(searchHistory(history, 'portal', new Set(['https://king.softec.sk']), now)).toEqual([]);
+  });
+  it('ranks frequent and recent pages higher', () => {
+    expect(searchHistory(history, 'ritm', new Set(), now).map((h) => h.url)).toEqual([
+      'https://servicenow.test/RITM0001',
+      'https://servicenow.test/RITM0048646',
+      'https://old.test/ritm',
     ]);
   });
 });

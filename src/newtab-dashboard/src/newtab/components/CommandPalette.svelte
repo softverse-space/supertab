@@ -1,6 +1,5 @@
 <script lang="ts">
-  import type { SearchHit } from '$lib/bookmarkSearch';
-  import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
+    import { OPEN_PALETTE_MESSAGE } from '$lib/messages';
   import { ui } from '$lib/state.svelte';
   import PaletteView from './PaletteView.svelte';
 
@@ -12,10 +11,10 @@
     if (!ui.paletteOpen && dialog.open) dialog.close();
   });
 
-  function pick(hit: SearchHit, newTab: boolean) {
+  function pick(hit: { id?: string; url?: string }, newTab: boolean) {
     ui.paletteOpen = false;
     if (!hit.url) {
-      ui.folderModal = hit.id;
+      if (hit.id) ui.folderModal = hit.id;
       return;
     }
     if (newTab) void chrome.tabs.create({ url: hit.url, active: false });
