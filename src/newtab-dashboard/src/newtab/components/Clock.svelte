@@ -26,7 +26,7 @@
 <style>
   .clock {
     text-align: center;
-    text-shadow: 0 2px 12px rgb(0 0 0 / 0.4);
+    text-shadow: var(--clock-shadow);
   }
   .time {
     font-size: clamp(3rem, 8vw, 5rem);

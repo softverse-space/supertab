@@ -186,7 +186,7 @@
     gap: 2px;
     padding: 6px;
     border-radius: 10px;
-    background: rgb(255 255 255 / 0.05);
+    background: var(--surface);
     font-size: 0.82rem;
   }
   .source {

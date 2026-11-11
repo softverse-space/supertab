@@ -75,8 +75,9 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 - YouTube: presmerovanie na `youtube.com/results?search_query=…`.
 
 ### F7: Pozadie a vzhľad
-- Päť farebných gradientov, vlastný obrázok (uložený v IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
-- Stmavenie pozadia (0 až 80 %).
+- Režim: podľa systému, svetlý, tmavý (Nastavenia › Vzhľad, ADR-0010). Platí pre panely, karty, nastavenia aj dialógy.
+- Pozadie: 22 fotiek z Unsplash (Príroda, Mesto, Abstraktné), 7 farebných prechodov, vlastný obrázok (IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
+- Prekrytie pozadia (0 až 80 %): v tmavom režime stmaví, vo svetlom zosvetlí pozadie.
 - Nastavenia › Vzhľad (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.
 - Karta odkazu: náhľad hore a pod ním lišta s ikonou a názvom, celé ako jedna zaoblená karta s tieňom. Karta podpriečinka má rovnaký tvar.
 - Scrollbary sú skryté. Ukážu sa, až keď je myš nad oblasťou, ktorá sa posúva.

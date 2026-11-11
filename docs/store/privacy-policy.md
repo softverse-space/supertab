@@ -15,6 +15,7 @@ Platné od: 2026-11-11
 | Nastavenia, rozloženie, úlohy | `chrome.storage` v prehliadači. Pri zapnutej synchronizácii aj v účte Chrome. | Google (synchronizácia Chrome), len ak ju používateľ zapne. |
 | Vlastný obrázok pozadia | IndexedDB v prehliadači. | Nikomu. |
 | Mesto pre počasie | `chrome.storage`. | Open-Meteo (súradnice mesta a vyhľadávaný názov mesta). |
+| Fotky na pozadie | Vybraná fotka v IndexedDB. | Unsplash (`images.unsplash.com`): stiahnutie náhľadov galérie a vybranej fotky, bez dát používateľa. |
 | Kurzy mien | Cache v `chrome.storage`. | Frankfurter API (len požiadavka na kurzy, bez dát používateľa). |
 | Vyhľadávaný výraz | Neukladá sa. | Predvolený vyhľadávač používateľa alebo YouTube, až keď používateľ odošle vyhľadávanie. |
 

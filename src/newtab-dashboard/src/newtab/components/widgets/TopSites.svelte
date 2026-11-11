@@ -53,7 +53,7 @@
     border-radius: 14px;
     display: grid;
     place-items: center;
-    background: rgb(255 255 255 / 0.08);
+    background: var(--surface-strong);
   }
   .icon img {
     width: 32px;

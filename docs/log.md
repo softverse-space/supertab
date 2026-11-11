@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | ADR-0010, spec F7, privacy policy, CLAUDE.md | Svetlý, tmavý a systémový režim; 22 fotiek z Unsplash na pozadie.
 - 2026-11-11 | spec F7, CLAUDE.md | Nastavenia vzhľadu, nový tvar kariet, skryté scrollbary. Oprava rozmazania (minifikátor zahodil `backdrop-filter`).
 - 2026-11-11 | ADR-0009, spec F10, store/, architecture, glossary, index | Fáza 5 hotová: sync, ID priečinkov na zariadení, ikony, balíček, podklady pre Web Store.
 - 2026-11-11 | spec F7 a F9, ADR-0005, ADR-0008, architecture | Fáza 4 hotová: widgety počasie, kurzy, nedávno zatvorené, úlohy; voliteľné oprávnenie `tabs`.

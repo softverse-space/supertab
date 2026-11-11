@@ -51,7 +51,7 @@
   .add {
     min-height: 96px;
     border-radius: var(--tile-radius);
-    border: 1px dashed rgb(255 255 255 / 0.16);
+    border: 1px dashed var(--card-border-hover);
     background: none;
     color: var(--text-muted);
     font-size: 1.6rem;

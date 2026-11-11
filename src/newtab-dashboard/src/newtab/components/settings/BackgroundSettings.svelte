@@ -1,5 +1,6 @@
 <script lang="ts">
   import { deleteBackgroundImage, saveBackgroundImage } from '$lib/background';
+  import { PHOTO_CATEGORIES, PHOTO_PRESETS, photoThumbUrl, type PhotoCategory } from '$lib/photos';
   import { GRADIENT_PRESETS } from '$lib/settings';
   import { settings, toasts } from '$lib/state.svelte';
 
@@ -24,6 +25,12 @@
     void deleteBackgroundImage();
   }
 
+  function setPhoto(id: string) {
+    settings.update((s) => (s.background = { kind: 'photo', id }));
+  }
+
+  const categories = Object.entries(PHOTO_CATEGORIES) as [PhotoCategory, string][];
+
   function applyUrl(event: SubmitEvent) {
     event.preventDefault();
     const url = urlInput.trim();
@@ -35,6 +42,27 @@
   }
 </script>
 
+{#each categories as [category, label] (category)}
+  <div class="field">
+    <span>{label}</span>
+    <div class="photos">
+      {#each PHOTO_PRESETS.filter((p) => p.category === category) as photo (photo.id)}
+        <button
+          class="photo"
+          class:active={bg.kind === 'photo' && bg.id === photo.id}
+          title={photo.title}
+          aria-label={photo.title}
+          onclick={() => setPhoto(photo.id)}
+        >
+          <img src={photoThumbUrl(photo)} alt="" loading="lazy" />
+        </button>
+      {/each}
+    </div>
+  </div>
+{/each}
+<p class="credit">Fotky: <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a> (Unsplash License).</p>
+
+<div class="field"><span>Farebné prechody</span></div>
 <div class="presets">
   {#each Object.entries(GRADIENT_PRESETS) as [name, css] (name)}
     <button
@@ -61,7 +89,7 @@
 </form>
 
 <label class="field">
-  <span>Stmavenie pozadia: {Math.round(settings.value.backgroundDim * 100)} %</span>
+  <span>Prekrytie pozadia: {Math.round(settings.value.backgroundDim * 100)} %</span>
   <input
     type="range"
     min="0"
@@ -73,6 +101,37 @@
 </label>
 
 <style>
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .photo {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo.active {
+    border-color: var(--accent);
+  }
+  .credit {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+  .credit a {
+    color: inherit;
+  }
   .presets {
     display: flex;
     flex-wrap: wrap;

@@ -37,6 +37,25 @@
     void resolveGroupFolders().then(refreshGroupPaths);
   });
 
+  // Theme: "system" follows the operating system and reacts to its changes.
+  let systemDark = $state(window.matchMedia('(prefers-color-scheme: dark)').matches);
+  $effect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => (systemDark = mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  });
+  $effect(() => {
+    const mode = settings.value.theme;
+    const theme = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Storage can be blocked. The theme then applies after settings load.
+    }
+  });
+
   // Apply background and glass settings to the document.
   $effect(() => {
     const root = document.documentElement.style;
@@ -50,6 +69,7 @@
   });
 
   $effect(() => {
+    if (!settings.loaded) return;
     const bg = settings.value.background;
     let objectUrl: string | undefined;
     let cancelled = false;
@@ -130,6 +150,6 @@
   }
   .toolbar :global(.icon-btn.active) {
     background: var(--accent);
-    color: #10131a;
+    color: var(--accent-contrast);
   }
 </style>

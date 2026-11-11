@@ -49,7 +49,7 @@
     place-items: center;
     background:
       radial-gradient(circle at 50% 45%, hsl(var(--hue) 35% 45% / 0.35), transparent 70%),
-      rgb(255 255 255 / 0.05);
+      var(--surface);
   }
   .shot {
     position: absolute;

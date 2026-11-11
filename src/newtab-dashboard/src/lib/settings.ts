@@ -27,8 +27,11 @@ export interface WidgetItem {
 
 export type DashboardItem = GroupItem | WidgetItem;
 
+export type ThemeMode = 'system' | 'light' | 'dark';
+
 export type Background =
   | { kind: 'gradient'; preset: string }
+  | { kind: 'photo'; id: string }
   | { kind: 'image' }
   | { kind: 'url'; url: string };
 
@@ -51,6 +54,7 @@ export interface Appearance {
 
 export interface Settings {
   version: 1;
+  theme: ThemeMode;
   items: DashboardItem[];
   background: Background;
   /** Dark overlay over the background, 0 to 0.8. */
@@ -80,6 +84,8 @@ export const GRADIENT_PRESETS: Record<string, string> = {
   dusk: 'linear-gradient(165deg, #4b3f5c 0%, #2a2438 50%, #15121c 100%)',
   ocean: 'linear-gradient(160deg, #23405a 0%, #152636 55%, #0b141d 100%)',
   ember: 'linear-gradient(160deg, #5a3a2b 0%, #2e1f19 55%, #15100d 100%)',
+  mist: 'linear-gradient(160deg, #f4f6f9 0%, #dfe4ea 55%, #cbd2db 100%)',
+  sand: 'linear-gradient(160deg, #f6efe6 0%, #e8dccb 55%, #d6c5ae 100%)',
 };
 
 export function newId(): string {
@@ -89,11 +95,12 @@ export function newId(): string {
 export function defaultSettings(): Settings {
   return {
     version: 1,
+    theme: 'system',
     items: [
       { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 6, h: 3 } },
       { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 6, y: 0, w: 6, h: 4 } },
     ],
-    background: { kind: 'gradient', preset: 'forest' },
+    background: { kind: 'photo', id: 'misty-ridges' },
     backgroundDim: 0.25,
     glassBlur: 24,
     appearance: { panelOpacity: 0.4, shadow: 0.45, panelRadius: 20, tileRadius: 14 },
@@ -132,6 +139,7 @@ export function migrateSettings(raw: unknown): Settings {
     ...base,
     ...(raw as Partial<Settings>),
     version: 1,
+    theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'system',
     items: Array.isArray(raw.items) ? raw.items.filter(isItem) : base.items,
     previews: { ...base.previews, ...(isObject(raw.previews) ? raw.previews : {}) },
     appearance: { ...base.appearance, ...(isObject(raw.appearance) ? raw.appearance : {}) },

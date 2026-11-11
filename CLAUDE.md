@@ -55,6 +55,7 @@ Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava k
 - Bookmarky Chrome sú jediný zdroj dát pre skupiny (ADR-0003). Extension neukladá kópiu bookmarkov.
 - Nastavenia čítajte a zapisujte len cez `src/newtab-dashboard/src/lib/storage.ts` a `settings.update()`.
 - ID priečinka skupiny získajte cez `folderIdOf(item)`, nikdy nie priamo `item.folderId` (ADR-0009).
+- Farby píšte len cez tokeny z `src/newtab/app.css` (svetlý a tmavý režim, ADR-0010). Nepíšte farby natvrdo.
 - Nepíšte `-webkit-backdrop-filter`. Minifikátor CSS potom zahodí štandardný `backdrop-filter` a rozmazanie v Chrome nefunguje.
 - Popover a `<dialog>` sú v top layer. Prvok, ktorý musí byť nad modalom (menu, oznamy), musí byť popover.
 - Obrázky (pozadie, náhľady) patria do IndexedDB, nie do `chrome.storage`.

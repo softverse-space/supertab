@@ -78,9 +78,9 @@
     cursor: pointer;
     border-radius: var(--tile-radius);
     overflow: hidden;
-    background: rgb(28 30 34 / 0.4);
+    background: var(--card-bg);
     backdrop-filter: blur(10px);
-    border: 1px solid rgb(255 255 255 / 0.1);
+    border: 1px solid var(--card-border);
     box-shadow: var(--card-shadow);
     transition:
       transform 0.15s ease,
@@ -91,7 +91,7 @@
     transform: translateY(-2px);
     box-shadow:
       var(--card-shadow),
-      0 0 0 1px rgb(255 255 255 / 0.14);
+      0 0 0 1px var(--card-border-hover);
     outline: none;
   }
   .label {
@@ -102,8 +102,8 @@
     font-size: 0.84rem;
     font-weight: 500;
     min-width: 0;
-    background: rgb(255 255 255 / 0.09);
-    border-top: 1px solid rgb(255 255 255 / 0.07);
+    background: var(--card-label-bg);
+    border-top: 1px solid var(--card-border);
   }
   .title {
     white-space: nowrap;
@@ -112,7 +112,7 @@
   }
   .stack {
     aspect-ratio: 16 / 10;
-    background: rgb(255 255 255 / 0.05);
+    background: var(--surface);
     display: grid;
     grid-template-columns: repeat(2, 30px);
     place-content: center;

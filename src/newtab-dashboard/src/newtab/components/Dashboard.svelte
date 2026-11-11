@@ -136,7 +136,7 @@
     border-radius: 50%;
     border: 0;
     background: var(--danger);
-    color: #1b1b1b;
+    color: #fff;
     font-weight: 700;
     cursor: pointer;
   }

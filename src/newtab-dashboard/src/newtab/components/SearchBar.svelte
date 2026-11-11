@@ -36,7 +36,7 @@
   .targets {
     display: flex;
     gap: 2px;
-    background: rgb(0 0 0 / 0.2);
+    background: var(--surface-strong);
     border-radius: 999px;
     padding: 3px;
   }
@@ -51,7 +51,7 @@
     cursor: pointer;
   }
   .targets button.active {
-    background: rgb(255 255 255 / 0.16);
+    background: var(--btn-bg-hover);
     color: var(--text);
   }
   input {
