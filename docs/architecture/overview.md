@@ -8,6 +8,28 @@
 | Service worker | `src/background/` | Udalosti na pozadí: screenshoty (náhľady), udalosti bookmarkov. |
 | Knižnica | `src/lib/` | Prístup k Chrome API a k úložiskám. UI nevolá Chrome API priamo. |
 
+## Moduly v `src/lib/`
+
+| Modul | Úloha |
+|---|---|
+| `settings.ts` | Model nastavení, predvolené hodnoty, migrácia (ADR-0006). Bez Chrome API. |
+| `storage.ts` | Čítanie a zápis do `chrome.storage` (local alebo sync). |
+| `state.svelte.ts` | Reaktívny stav: nastavenia, signál zmien bookmarkov, stav UI, oznamy (toasts). |
+| `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku. |
+| `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
+| `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
+| `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
+| `favicon.ts`, `url.ts`, `search.ts` | Favicony, práca s URL, vyhľadávanie. |
+
+## Komponenty v `src/newtab/components/`
+
+| Priečinok | Obsah |
+|---|---|
+| `groups/` | Skupina, dlaždice, modal priečinka. |
+| `widgets/` | Widgety a `registry.ts` (zoznam dostupných widgetov). |
+| `settings/` | Panel nastavení, výber priečinka, pozadie. |
+| `ui/` | Spoločné prvky: Dialog, Panel, ContextMenu, Toasts, ConfirmDialog. |
+
 ## Úložiská
 
 | Dáta | Úložisko | Dôvod |

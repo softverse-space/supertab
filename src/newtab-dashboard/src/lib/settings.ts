@@ -1,0 +1,126 @@
+/** Settings model and migration. Pure module: no Chrome API calls. */
+export interface GridPos {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export type WidgetType = 'topSites' | 'weather' | 'currency' | 'recentlyClosed' | 'todo';
+
+export interface GroupItem {
+  id: string;
+  kind: 'group';
+  /** Bookmark folder id on this device. */
+  folderId: string;
+  /** Folder titles from the top-level folder down. Fallback key across devices (ADR-0003). */
+  folderPath: string[];
+  grid: GridPos;
+}
+
+export interface WidgetItem {
+  id: string;
+  kind: 'widget';
+  widget: WidgetType;
+  grid: GridPos;
+}
+
+export type DashboardItem = GroupItem | WidgetItem;
+
+export type Background =
+  | { kind: 'gradient'; preset: string }
+  | { kind: 'image' }
+  | { kind: 'url'; url: string };
+
+export interface WeatherLocation {
+  name: string;
+  latitude: number;
+  longitude: number;
+}
+
+export interface Settings {
+  version: 1;
+  items: DashboardItem[];
+  background: Background;
+  /** Dark overlay over the background, 0 to 0.8. */
+  backgroundDim: number;
+  /** Blur of glass panels in px. */
+  glassBlur: number;
+  previews: { enabled: boolean };
+  weather: WeatherLocation | null;
+  currency: { symbols: string[] };
+  topSites: { limit: number };
+}
+
+export const GRID_COLUMNS = 12;
+
+export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number }> = {
+  topSites: { title: 'Top Sites', w: 6, h: 3 },
+  weather: { title: 'Počasie', w: 6, h: 3 },
+  currency: { title: 'Kurzy mien', w: 6, h: 4 },
+  recentlyClosed: { title: 'Nedávno zatvorené', w: 4, h: 4 },
+  todo: { title: 'Úlohy', w: 4, h: 4 },
+};
+
+export const GRADIENT_PRESETS: Record<string, string> = {
+  night: 'linear-gradient(160deg, #2b2d33 0%, #1b1d22 60%, #121317 100%)',
+  forest: 'linear-gradient(170deg, #3a4a44 0%, #1f2a27 55%, #0f1513 100%)',
+  dusk: 'linear-gradient(165deg, #4b3f5c 0%, #2a2438 50%, #15121c 100%)',
+  ocean: 'linear-gradient(160deg, #23405a 0%, #152636 55%, #0b141d 100%)',
+  ember: 'linear-gradient(160deg, #5a3a2b 0%, #2e1f19 55%, #15100d 100%)',
+};
+
+export function newId(): string {
+  return crypto.randomUUID();
+}
+
+export function defaultSettings(): Settings {
+  return {
+    version: 1,
+    items: [
+      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 6, h: 3 } },
+    ],
+    background: { kind: 'gradient', preset: 'forest' },
+    backgroundDim: 0.25,
+    glassBlur: 24,
+    previews: { enabled: false },
+    weather: null,
+    currency: { symbols: ['USD', 'CZK', 'HUF', 'PLN', 'GBP'] },
+    topSites: { limit: 8 },
+  };
+}
+
+/** Returns the first free row below all items. */
+export function bottomRow(items: DashboardItem[]): number {
+  return items.reduce((max, i) => Math.max(max, i.grid.y + i.grid.h), 0);
+}
+
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null;
+}
+
+function isGrid(v: unknown): v is GridPos {
+  return isObject(v) && ['x', 'y', 'w', 'h'].every((k) => typeof v[k] === 'number');
+}
+
+function isItem(v: unknown): v is DashboardItem {
+  if (!isObject(v) || typeof v.id !== 'string' || !isGrid(v.grid)) return false;
+  if (v.kind === 'group') return typeof v.folderId === 'string' && Array.isArray(v.folderPath);
+  if (v.kind === 'widget') return typeof v.widget === 'string' && v.widget in WIDGET_DEFAULTS;
+  return false;
+}
+
+/** Merges stored data with defaults and drops invalid items. */
+export function migrateSettings(raw: unknown): Settings {
+  const base = defaultSettings();
+  if (!isObject(raw)) return base;
+  return {
+    ...base,
+    ...(raw as Partial<Settings>),
+    version: 1,
+    items: Array.isArray(raw.items) ? raw.items.filter(isItem) : base.items,
+    previews: { ...base.previews, ...(isObject(raw.previews) ? raw.previews : {}) },
+    currency: { ...base.currency, ...(isObject(raw.currency) ? raw.currency : {}) },
+    topSites: { ...base.topSites, ...(isObject(raw.topSites) ? raw.topSites : {}) },
+  };
+}

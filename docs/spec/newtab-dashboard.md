@@ -1,6 +1,6 @@
 # Špecifikácia: Newtab Dashboard
 
-- **Stav:** návrh
+- **Stav:** vo vývoji (fáza 1 hotová)
 - **Služba:** `src/newtab-dashboard`
 - **Posledná zmena:** 2026-11-11
 
@@ -39,7 +39,7 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 
 ### F3: Grid
 - Používateľ mení polohu a veľkosť skupín (drag a resize).
-- Rozloženie sa uloží do nastavení (`PinnedGroup.grid`).
+- Rozloženie sa uloží do nastavení (`DashboardItem.grid`, ADR-0006).
 - Knižnica: `gridstack.js` (rozhodnutie potvrdí ADR pri implementácii).
 
 ### F4: Náhľady stránok
@@ -61,8 +61,8 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 
 ### F8: Dátum, čas a meniny
 - Čas, dátum v slovenčine, meniny podľa slovenského kalendára.
-- Kalendár menín je statická tabuľka v extension (366 dní). Zdroj údajov treba overiť.
-- Neskôr: štátne sviatky SR (vrátane výpočtu Veľkej noci).
+- Kalendár menín je statická tabuľka v extension (366 dní, `src/lib/namedays.ts`). **Údaje treba overiť** podľa oficiálneho kalendára.
+- Štátne sviatky a pamätné dni SR (`src/lib/holidays.ts`). Veľký piatok a Veľkonočný pondelok sa počítajú z dátumu Veľkej noci. Zoznam neurčuje, či je deň voľný.
 
 ### Neskoršie widgety
 Počasie (Open-Meteo alebo MET.no), nedávno zatvorené karty (`chrome.sessions`), kurzy mien s EUR, poznámky/TODO, udalosti z Google Calendar.
@@ -71,7 +71,7 @@ Počasie (Open-Meteo alebo MET.no), nedávno zatvorené karty (`chrome.sessions`
 - Dashboard sa vykreslí okamžite. Sieťové dáta sa načítajú až po prvom vykreslení.
 - Oprávnenia sú minimálne (ADR-0005).
 - Inštalácia: zatiaľ „unpacked“. Kód je pripravený na Chrome Web Store.
-- Synchronizácia medzi zariadeniami: nie v MVP. `PinnedGroup.folderPath` je pripravený ako náhradný kľúč, lebo ID bookmarkov sú na každom zariadení iné.
+- Synchronizácia medzi zariadeniami: nie v MVP. `GroupItem.folderPath` (pole názvov priečinkov) je pripravený ako náhradný kľúč, lebo ID bookmarkov sú na každom zariadení iné.
 
 ## Fázy
 1. **MVP:** nová karta, pozadie, hodiny, dátum, meniny, vyhľadávanie, pripnuté skupiny s faviconmi, modal priečinka, Top Sites.
@@ -81,7 +81,7 @@ Počasie (Open-Meteo alebo MET.no), nedávno zatvorené karty (`chrome.sessions`
 5. **Sync a Web Store:** `storage.sync`, ikony, privacy policy, zverejnenie.
 
 ## Otvorené otázky
-- Zdroj kalendára menín.
+- Overenie kalendára menín podľa oficiálneho zdroja.
 - Správanie vnorených podpriečinkov pri drag & drop do modalu.
 
 ## Známe obmedzenia Chrome

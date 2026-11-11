@@ -9,3 +9,4 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0003](0003-bookmarks-source-of-truth.md) | Bookmarky Chrome ako jediný zdroj dát | Prijaté |
 | [0004](0004-page-previews-screenshot.md) | Náhľady stránok cez screenshot pri návšteve | Prijaté |
 | [0005](0005-chrome-web-store-readiness.md) | Pripravenosť na Chrome Web Store | Prijaté |
+| [0006](0006-settings-model.md) | Model nastavení a jednotný grid | Prijaté |
