@@ -11,6 +11,7 @@
     drop,
     highlight = false,
     vars,
+    glow,
   }: {
     title: string;
     subtitle?: string;
@@ -23,12 +24,20 @@
     highlight?: boolean;
     /** CSS variables for this panel only, e.g. the color of a group. */
     vars?: Record<string, string>;
+    /** A soft colored light in the top right corner, e.g. the weather. A CSS color or a color token. */
+    glow?: string;
   } = $props();
 
-  const style = $derived(vars ? Object.entries(vars).map(([k, v]) => `${k}: ${v}`).join('; ') : undefined);
+  const style = $derived(
+    vars || glow
+      ? Object.entries({ ...vars, ...(glow ? { '--panel-glow': glow } : {}) })
+          .map(([k, v]) => `${k}: ${v}`)
+          .join('; ')
+      : undefined,
+  );
 </script>
 
-<section class="panel" class:glass={!bare} class:bare class:highlight class:colored={!!vars} aria-label={title} {style} {...drop}>
+<section class="panel" class:glass={!bare} class:bare class:highlight class:colored={!!vars} class:glow={!!glow} aria-label={title} {style} {...drop}>
   {#if !bare}
     <header>
       {#if vars}<span class="dot" aria-hidden="true"></span>{/if}
@@ -77,6 +86,12 @@
   .panel.colored {
     background:
       radial-gradient(140% 90% at 0% 0%, rgb(var(--accent-rgb) / 0.3), transparent 65%),
+      var(--noise),
+      var(--glass-bg);
+  }
+  .panel.glow {
+    background:
+      radial-gradient(110% 85% at 100% 0%, color-mix(in srgb, var(--panel-glow) 30%, transparent), transparent 65%),
       var(--noise),
       var(--glass-bg);
   }
