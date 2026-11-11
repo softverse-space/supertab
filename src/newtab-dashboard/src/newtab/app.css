@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --text: #f5f5f5;
+  --text-muted: rgb(245 245 245 / 0.7);
+  --glass-bg: rgb(30 30 34 / 0.45);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-blur: 24px;
+  --radius: 18px;
+  --bg-image: linear-gradient(160deg, #2b2d33 0%, #1b1d22 60%, #121317 100%);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--text);
+  background: #121317 var(--bg-image) center / cover fixed no-repeat;
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}

@@ -1,0 +1,90 @@
+# Špecifikácia: Newtab Dashboard
+
+- **Stav:** návrh
+- **Služba:** `src/newtab-dashboard`
+- **Posledná zmena:** 2026-11-11
+
+## Cieľ
+
+Extension nahradí stránku novej karty Chrome osobným dashboardom. Dashboard ukazuje hlavne pripnuté skupiny bookmarkov s náhľadmi stránok. Vizuálny štýl: tmavé pozadie s fotografiou a panely s efektom „glass“ (rozmazané pozadie).
+
+## Rozsah
+
+### F1: Pripnuté skupiny bookmarkov
+1. Používateľ si v nastaveniach vyberie priečinok zo stromu bookmarkov a pripne ho.
+2. Pripnúť sa dá ľubovoľný priečinok v ľubovoľnej hĺbke, aj samostatný podpriečinok.
+3. Extension nepripne nič automaticky.
+4. Každý pripnutý priečinok je jedna skupina na gride.
+5. Skupina ukazuje priame odkazy priečinka ako dlaždice s náhľadom.
+6. Podpriečinok sa v skupine zobrazí ako dlaždica podpriečinka (ikona priečinka a počet položiek).
+7. Klik na dlaždicu podpriečinka otvorí modal priečinka.
+8. Modal priečinka ukazuje obsah podpriečinka. Ďalší podpriečinok sa otvorí v tom istom modale.
+9. Modal má navigáciu (breadcrumb), napr. `Práca › Klienti › Softec`.
+10. Modal má tlačidlo „Pripnúť ako skupinu“.
+11. Odopnutie skupiny ju odstráni z dashboardu. Bookmarky zostanú.
+
+### F2: Správa bookmarkov
+Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003).
+
+| Akcia | Ovládanie | API |
+|---|---|---|
+| Pridať odkaz | tlačidlo „+“ v skupine; pridať aktuálnu kartu | `bookmarks.create` |
+| Upraviť názov alebo URL | kontextové menu dlaždice | `bookmarks.update` |
+| Zmeniť poradie | drag & drop v skupine | `bookmarks.move` (index) |
+| Presunúť do inej skupiny | drag & drop medzi skupinami alebo do modalu | `bookmarks.move` (parentId) |
+| Vymazať odkaz | kontextové menu; potom „Vrátiť späť“ 5 s | `bookmarks.remove` |
+| Vymazať podpriečinok | len po potvrdení | `bookmarks.removeTree` |
+
+Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalosti `onCreated`, `onChanged`, `onMoved` a `onRemoved`. Ak používateľ vymaže pripnutý priečinok, skupina zmizne a dashboard ukáže oznam.
+
+### F3: Grid
+- Používateľ mení polohu a veľkosť skupín (drag a resize).
+- Rozloženie sa uloží do nastavení (`PinnedGroup.grid`).
+- Knižnica: `gridstack.js` (rozhodnutie potvrdí ADR pri implementácii).
+
+### F4: Náhľady stránok
+- Extension urobí screenshot, keď používateľ otvorí stránku z bookmarku (ADR-0004).
+- Náhľad má cca 320×200 px a uloží sa do IndexedDB podľa URL.
+- Bez náhľadu sa ukáže fallback dlaždica (favicon na farebnom pozadí).
+- Funkcia je voliteľná. Oprávnenie `<all_urls>` si extension vypýta až pri jej zapnutí.
+
+### F5: Top Sites
+- Zdroj: `chrome.topSites`. Ikony: `_favicon` API.
+
+### F6: Vyhľadávanie
+- Google: `chrome.search.query` (predvolený vyhľadávač používateľa).
+- YouTube: presmerovanie na `youtube.com/results?search_query=…`.
+
+### F7: Pozadie
+- Vlastný obrázok (uložený v IndexedDB), farebný gradient.
+- Neskôr: Unsplash, Bing obrázok dňa.
+
+### F8: Dátum, čas a meniny
+- Čas, dátum v slovenčine, meniny podľa slovenského kalendára.
+- Kalendár menín je statická tabuľka v extension (366 dní). Zdroj údajov treba overiť.
+- Neskôr: štátne sviatky SR (vrátane výpočtu Veľkej noci).
+
+### Neskoršie widgety
+Počasie (Open-Meteo alebo MET.no), nedávno zatvorené karty (`chrome.sessions`), kurzy mien s EUR, poznámky/TODO, udalosti z Google Calendar.
+
+## Nefunkčné požiadavky
+- Dashboard sa vykreslí okamžite. Sieťové dáta sa načítajú až po prvom vykreslení.
+- Oprávnenia sú minimálne (ADR-0005).
+- Inštalácia: zatiaľ „unpacked“. Kód je pripravený na Chrome Web Store.
+- Synchronizácia medzi zariadeniami: nie v MVP. `PinnedGroup.folderPath` je pripravený ako náhradný kľúč, lebo ID bookmarkov sú na každom zariadení iné.
+
+## Fázy
+1. **MVP:** nová karta, pozadie, hodiny, dátum, meniny, vyhľadávanie, pripnuté skupiny s faviconmi, modal priečinka, Top Sites.
+2. **Grid a správa:** drag a resize skupín, správa bookmarkov (F2), nastavenia.
+3. **Náhľady:** screenshoty, IndexedDB, fallback.
+4. **Widgety:** počasie, nedávno zatvorené karty, kurzy, poznámky.
+5. **Sync a Web Store:** `storage.sync`, ikony, privacy policy, zverejnenie.
+
+## Otvorené otázky
+- Zdroj kalendára menín.
+- Správanie vnorených podpriečinkov pri drag & drop do modalu.
+
+## Známe obmedzenia Chrome
+- Po otvorení novej karty má fokus adresný riadok, nie vyhľadávacie pole dashboardu.
+- Pri inštalácii sa Chrome raz opýta, či ponechať zmenu novej karty.
+- Novú kartu môže prepísať len jedna extension.

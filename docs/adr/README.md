@@ -1,0 +1,11 @@
+# Rozhodnutia o architektúre (ADR)
+
+Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. Zmenu rozhodnutia zapíšte do nového ADR.
+
+| ADR | Názov | Stav |
+|---|---|---|
+| [0001](0001-monorepo-workspaces.md) | Monorepo s npm workspaces v `src/` | Prijaté |
+| [0002](0002-vite-svelte-typescript-crxjs.md) | Vite + Svelte 5 + TypeScript + CRXJS | Prijaté |
+| [0003](0003-bookmarks-source-of-truth.md) | Bookmarky Chrome ako jediný zdroj dát | Prijaté |
+| [0004](0004-page-previews-screenshot.md) | Náhľady stránok cez screenshot pri návšteve | Prijaté |
+| [0005](0005-chrome-web-store-readiness.md) | Pripravenosť na Chrome Web Store | Prijaté |

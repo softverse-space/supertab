@@ -1,0 +1,17 @@
+{
+  "name": "chrome-dashboard",
+  "private": true,
+  "description": "Monorepo for the Chrome new tab dashboard and related services.",
+  "workspaces": [
+    "src/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w newtab-dashboard",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  }
+}
