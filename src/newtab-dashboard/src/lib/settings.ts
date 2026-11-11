@@ -8,7 +8,7 @@ export interface GridPos {
   h: number;
 }
 
-export type WidgetType = 'topSites' | 'weather' | 'currency' | 'recentlyClosed' | 'todo';
+export type WidgetType = 'topSites' | 'weather' | 'currency' | 'recentlyClosed' | 'todo' | 'screenTime';
 
 /** How a group shows its bookmarks (B1). */
 export type GroupView = 'cards' | 'icons' | 'list';
@@ -92,6 +92,7 @@ export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: 
   currency: { title: t.widgets.currency, w: 6, h: 4 },
   recentlyClosed: { title: t.widgets.recentlyClosed, w: 4, h: 4 },
   todo: { title: t.widgets.todo, w: 4, h: 4 },
+  screenTime: { title: t.widgets.screenTime, w: 5, h: 5 },
 };
 
 export const GRADIENT_PRESETS: Record<string, string> = {

@@ -51,6 +51,23 @@
   --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   /* Interface scale (Settings › Vzhľad › Veľkosť rozhrania, ADR-0017). Sizes use rem or calc(… * var(--s)). */
   --s: 0.9;
+  /* Weather colors (Weather widget): conditions and a temperature scale. */
+  --wx-sun: #ffc94a;
+  --wx-moon: #cdd5ff;
+  --wx-cloud: #c3cede;
+  --wx-storm: #8b93a3;
+  --wx-rain: #6cb4ff;
+  --wx-snow: #e6f3ff;
+  --wx-bolt: #ffffff;
+  --wx-bolt-glow: #ffe27a;
+  --wx-fog: #a9b3bf;
+  --wx-t-frost: #b69cff;
+  --wx-t-cold: #6aaeff;
+  --wx-t-cool: #5ee3cf;
+  --wx-t-mild: #a6e04a;
+  --wx-t-warm: #fbd03d;
+  --wx-t-hot: #ff9a4a;
+  --wx-t-scorch: #ff6b6b;
   font-family: var(--font);
   font-size: calc(15px * var(--s));
   -webkit-font-smoothing: antialiased;
@@ -85,6 +102,22 @@
   --danger: #d93025;
   --danger-bg: rgb(217 48 37 / 0.1);
   --shadow-k: 0.55;
+  --wx-sun: #f2a900;
+  --wx-moon: #6a73bd;
+  --wx-cloud: #7f8ea5;
+  --wx-storm: #5b6372;
+  --wx-rain: #2a7de6;
+  --wx-snow: #7fb0dc;
+  --wx-bolt: #f5b400;
+  --wx-bolt-glow: #ffd84d;
+  --wx-fog: #8a94a1;
+  --wx-t-frost: #7b5ce0;
+  --wx-t-cold: #2f7fe0;
+  --wx-t-cool: #12a08b;
+  --wx-t-mild: #62a012;
+  --wx-t-warm: #d9a200;
+  --wx-t-hot: #e8690f;
+  --wx-t-scorch: #d93a3a;
 }
 
 * {

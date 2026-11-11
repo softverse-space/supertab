@@ -111,10 +111,11 @@ Widgety pridáva používateľ v nastaveniach. Každý widget môže byť na das
 | Widget | Zdroj | Poznámka |
 |---|---|---|
 | Top Sites | `chrome.topSites` | Počet: `settings.topSites.limit` (predvolene 8). |
-| Počasie | Open-Meteo (ADR-0008) | Mesto používateľ vyhľadá vo widgete. Aktuálne počasie a 3 dni dopredu. Cache 30 min. |
+| Počasie | Open-Meteo (ADR-0008) | Mesto používateľ vyhľadá vo widgete. Väčší panel ukáže viac: hlavička s krátkou predpoveďou zrážok, hodinová predpoveď, hodnoty (pocitová teplota, vietor, vlhkosť, tlak), dni (dlaždice alebo zoznam 7 dní), dráha slnka a UV index (ADR-0019). Farby podľa počasia. Cache 30 min. |
 | Kurzy mien | Frankfurter / ECB (ADR-0008) | Prevodník medzi všetkými menami ECB a zoznam kurzov voči EUR (`settings.currency.symbols`). Cache 6 h. |
 | Nedávno zatvorené | `chrome.sessions` | Potrebuje voliteľné oprávnenie `tabs`. Widget ho vypýta tlačidlom „Povoliť“. Klik kartu obnoví. |
 | Úlohy | `chrome.storage` (kľúč `todos`) | Pridať, označiť ako hotové, vymazať, vymazať hotové. |
+| Čas na webe | Meranie v service workeri, IndexedDB (ADR-0020) | Aktívny čas po stránkach: Dnes, 7 dní, 30 dní. Celkový čas a zmena oproti predošlému obdobiu, graf po hodinách alebo dňoch (vo vyššom paneli), 8 najdlhších stránok a „Ostatné“. Potrebuje voliteľné oprávnenie `tabs`. Tlačidlo vymaže všetky údaje. Údaje sa uchovávajú 90 dní. |
 
 Predvolený dashboard po inštalácii: Top Sites a Počasie.
 
