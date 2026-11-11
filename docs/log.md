@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-11 | ADR-0015, spec F1, store/, architecture, README, CLAUDE.md | Hľadanie ⌘K v strede stránky (overlay), prázdna paleta ukáže nedávne položky.
 - 2026-11-11 | ADR-0014, spec F1, store/, README | História prehliadania v palete hľadania (voliteľné oprávnenie `history`).
 - 2026-11-11 | spec F1, glossary | Farba skupiny: vlastný odtieň panela so záložkami.
 - 2026-11-11 | ADR-0013, spec F1, architecture, store/, README | Globálna skratka ⌘K: hľadanie v bookmarkoch na každej stránke cez popup.

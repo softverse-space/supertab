@@ -11,6 +11,12 @@ export default defineConfig({
       $lib: fileURLToPath(new URL('./src/lib', import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      // Pages that the manifest does not reference directly must be listed here, or CRXJS copies them unbuilt.
+      input: { overlay: 'src/overlay/index.html' },
+    },
+  },
   server: {
     port: 5173,
     strictPort: true,

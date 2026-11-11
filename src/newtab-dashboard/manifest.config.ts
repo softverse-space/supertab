@@ -33,7 +33,26 @@ export default defineManifest({
     service_worker: 'src/background/index.ts',
     type: 'module',
   },
-  permissions: ['bookmarks', 'topSites', 'favicon', 'storage', 'unlimitedStorage', 'sessions', 'search', 'tabGroups'],
+  // activeTab + scripting: the ⌘K search opens in the middle of the current page (ADR-0015).
+  // Both give access only to the tab where the user pressed the shortcut, and show no install warning.
+  permissions: [
+    'bookmarks',
+    'topSites',
+    'favicon',
+    'storage',
+    'unlimitedStorage',
+    'sessions',
+    'search',
+    'tabGroups',
+    'activeTab',
+    'scripting',
+  ],
+  web_accessible_resources: [
+    {
+      resources: ['src/overlay/index.html'],
+      matches: ['<all_urls>'],
+    },
+  ],
   // Requested at runtime: "tabs" by the recently closed widget, "history" by the search palette,
   // <all_urls> by page previews (ADR-0004, ADR-0005, ADR-0014).
   optional_permissions: ['tabs', 'history'],

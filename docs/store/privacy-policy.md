@@ -20,6 +20,9 @@ Platné od: 2026-11-11
 | Kurzy mien | Cache v `chrome.storage`. | Frankfurter API (len požiadavka na kurzy, bez dát používateľa). |
 | Vyhľadávaný výraz | Neukladá sa. | Predvolený vyhľadávač používateľa alebo YouTube, až keď používateľ odošle vyhľadávanie. |
 
+## Hľadanie na stránkach
+Po stlačení ⌘K extension vloží do aktuálnej stránky okno hľadania. Obsah stránky nečíta a neukladá.
+
 ## Čo extension nerobí
 
 - Nepredáva ani nezdieľa dáta s tretími stranami okrem služieb v tabuľke.

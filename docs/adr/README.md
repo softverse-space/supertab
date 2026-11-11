@@ -18,3 +18,4 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0012](0012-previews-v2-and-bookmark-ux.md) | Náhľady v2 a práca s bookmarkami | Prijaté |
 | [0013](0013-global-search-shortcut.md) | Globálna skratka ⌘K pre hľadanie v bookmarkoch | Prijaté |
 | [0014](0014-history-in-search.md) | História prehliadania v palete hľadania | Prijaté |
+| [0015](0015-search-overlay-in-page.md) | Hľadanie ⌘K v strede stránky (overlay) | Prijaté |

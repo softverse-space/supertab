@@ -20,6 +20,8 @@ Texty a odpovede pre formulár v Chrome Web Store Developer Dashboard.
 | `unlimitedStorage` | povinné | Náhľady stránok a vlastný obrázok pozadia v IndexedDB. |
 | `sessions` | povinné | Widget Nedávno zatvorené karty (obnovenie karty). |
 | `tabGroups` | povinné | „Otvoriť ako skupinu kariet“: pomenuje a zafarbí skupinu kariet podľa priečinka. Bez varovania pri inštalácii. |
+| `activeTab` | povinné | Po stlačení ⌘K alebo kliknutí na ikonu extension zobrazí hľadanie v strede aktuálnej karty. Prístup len k tejto karte, len na chvíľu. |
+| `scripting` | povinné | Vloží okno hľadania do aktuálnej karty (spolu s `activeTab`). Nečíta obsah stránky. |
 | `search` | povinné | Vyhľadávanie cez predvolený vyhľadávač používateľa. |
 | `tabs` | voliteľné | Názvy a URL nedávno zatvorených kariet. Extension ho vypýta až po kliknutí na „Povoliť“ vo widgete. |
 | `history` | voliteľné | Paleta hľadania ukáže aj stránky z histórie (názov a adresa). Extension ho vypýta až po kliknutí na „Povoliť“. Históriu len číta. |

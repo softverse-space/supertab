@@ -57,6 +57,7 @@ Pri prvom otvorení sa Chrome opýta, či chcete ponechať zmenu novej karty. Kl
 | `favicon` | Ikony stránok. |
 | `storage`, `unlimitedStorage` | Nastavenia, náhľady, obrázok pozadia. |
 | `search` | Vyhľadávanie cez predvolený vyhľadávač. |
+| `activeTab`, `scripting` | Hľadanie ⌘K v strede aktuálnej stránky. |
 | `tabGroups` | Otvorenie priečinka ako skupiny kariet. |
 | `history` (voliteľné) | Hľadanie v histórii v palete ⌘K. |
 | `tabs` (voliteľné) | Názvy zatvorených kariet. Extension ho vypýta vo widgete. |

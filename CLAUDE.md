@@ -57,6 +57,7 @@ Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava k
 - ID priečinka skupiny získajte cez `folderIdOf(item)`, nikdy nie priamo `item.folderId` (ADR-0009).
 - Ikony len z `@lucide/svelte` (`import X from '@lucide/svelte/icons/x'`). Unicode a emoji ikony nepoužívajte (ADR-0011).
 - Farby píšte len cez tokeny z `src/newtab/app.css` (svetlý a tmavý režim, ADR-0010). Nepíšte farby natvrdo.
+- Novú HTML stránku, na ktorú manifest priamo neodkazuje (napr. `web_accessible_resources`), pridajte do `build.rollupOptions.input` vo `vite.config.ts`. Inak ju CRXJS skopíruje nezostavenú.
 - Nepíšte `-webkit-backdrop-filter`. Minifikátor CSS potom zahodí štandardný `backdrop-filter` a rozmazanie v Chrome nefunguje.
 - Popover a `<dialog>` sú v top layer. Prvok, ktorý musí byť nad modalom (menu, oznamy), musí byť popover.
 - Obrázky (pozadie, náhľady) patria do IndexedDB, nie do `chrome.storage`.

@@ -31,9 +31,13 @@
   let historyAllowed = $state<boolean | null>(null);
   let active = $state(0);
   let shortcut = $state('');
+  let recentBookmarks = $state<SearchEntry[]>([]);
 
   function loadAll() {
     void getTree().then((t) => (entries = flattenTree(t)));
+    void chrome.bookmarks.getRecent(5).then((r) =>
+      (recentBookmarks = r.flatMap((n) => (n.url ? [{ id: n.id, title: n.title, url: n.url, path: '' }] : [])))
+    );
     void hasHistoryPermission().then((ok) => {
       historyAllowed = ok;
       if (ok) void loadHistory().then((h) => (history = h));
@@ -57,9 +61,23 @@
     };
   });
 
-  const bookmarkHits = $derived(searchEntries(entries, query, 30));
   const bookmarkUrls = $derived(new Set(entries.flatMap((e) => (e.url ? [e.url] : []))));
-  const historyHits = $derived(historyAllowed ? searchHistory(history, query, bookmarkUrls) : []);
+  // Empty query: recently added bookmarks and recently visited pages, so the palette is useful at once.
+  const bookmarkHits = $derived(
+    query.trim() ? searchEntries(entries, query, 30) : recentBookmarks.map((e) => ({ ...e, score: 0 })),
+  );
+  const historyHits = $derived(
+    !historyAllowed
+      ? []
+      : query.trim()
+        ? searchHistory(history, query, bookmarkUrls)
+        : [...history]
+            .filter((h) => !bookmarkUrls.has(h.url))
+            .sort((a, b) => b.lastVisitTime - a.lastVisitTime)
+            .slice(0, 5)
+            .map((h) => ({ ...h, score: 0 })),
+  );
+  const browsing = $derived(!query.trim());
   /** One list for keyboard navigation: bookmarks first, then history. */
   const all = $derived<{ id?: string; url?: string }[]>([...bookmarkHits, ...historyHits]);
 
@@ -112,10 +130,9 @@
   <kbd>Esc</kbd>
 </div>
 
-{#if query}
-  <div id="palette-results" class="results" bind:this={list} role="listbox">
+<div id="palette-results" class="results" bind:this={list} role="listbox">
     {#if bookmarkHits.length}
-      <div class="section" role="presentation">Bookmarky</div>
+      <div class="section" role="presentation">{browsing ? 'Naposledy pridané' : 'Bookmarky'}</div>
       {#each bookmarkHits as hit, i (hit.id)}
         <div
           role="option"
@@ -128,7 +145,7 @@
           onkeydown={() => undefined}
         >
           {#if hit.url}
-            <img src={faviconUrl(hit.url, 32)} alt="" width="18" height="18" />
+            <span class="icon"><img src={faviconUrl(hit.url, 32)} alt="" width="18" height="18" /></span>
           {:else}
             <span class="icon folder"><Folder size={18} /></span>
           {/if}
@@ -144,7 +161,7 @@
     {/if}
 
     {#if historyHits.length}
-      <div class="section" role="presentation">História</div>
+      <div class="section" role="presentation">{browsing ? 'Nedávno navštívené' : 'História'}</div>
       {#each historyHits as hit, j (hit.url)}
         {@const i = bookmarkHits.length + j}
         <div
@@ -157,7 +174,7 @@
           onclick={(e) => open(hit, e.metaKey || e.ctrlKey)}
           onkeydown={() => undefined}
         >
-          <img src={faviconUrl(hit.url, 32)} alt="" width="18" height="18" />
+          <span class="icon"><img src={faviconUrl(hit.url, 32)} alt="" width="18" height="18" /></span>
           <span class="text">
             <span class="title">
               {#each highlight(hit.title, query) as part, k (k)}{#if part.match}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
@@ -173,11 +190,11 @@
       {/each}
     {/if}
 
-    {#if !all.length}
+    {#if !all.length && !browsing}
       <div class="empty">Nič sa nenašlo.</div>
     {/if}
 
-    {#if historyAllowed === false}
+    {#if historyAllowed === false && !browsing}
       <button class="allow" onclick={allowHistory}>
         <History size={16} />
         <span>Hľadať aj v histórii prehliadania</span>
@@ -185,7 +202,6 @@
       </button>
     {/if}
   </div>
-{/if}
 
 <footer>
   <span><kbd>↑</kbd><kbd>↓</kbd> výber</span>
@@ -200,11 +216,14 @@
   .field {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 0 18px;
-    height: 60px;
-    color: var(--text-muted);
+    gap: 14px;
+    padding: 0 20px;
+    height: 64px;
+    color: var(--accent);
     border-bottom: 1px solid var(--card-border);
+  }
+  .field kbd {
+    color: var(--text-muted);
   }
   input {
     flex: 1;
@@ -213,11 +232,15 @@
     background: none;
     color: var(--text);
     font: inherit;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    font-weight: 400;
     outline: none;
   }
+  input::placeholder {
+    color: var(--text-muted);
+  }
   .results {
-    padding: 4px 6px 6px;
+    padding: 2px 8px 8px;
     max-height: min(56vh, 480px);
     overflow: auto;
   }
@@ -230,22 +253,42 @@
     color: var(--text-muted);
   }
   .row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 8px 12px;
+    padding: 7px 12px 7px 10px;
     border-radius: 12px;
     cursor: pointer;
     outline: none;
+    transition: background 0.1s;
   }
   .row.active {
-    background: rgb(var(--accent-rgb) / 0.16);
+    background: rgb(var(--accent-rgb) / 0.14);
+  }
+  .row.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
   }
   .icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
     display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--surface-strong);
+    box-shadow: inset 0 0 0 1px var(--card-border);
   }
   .folder {
     color: var(--accent);
+    background: rgb(var(--accent-rgb) / 0.14);
   }
   .text {
     display: grid;
