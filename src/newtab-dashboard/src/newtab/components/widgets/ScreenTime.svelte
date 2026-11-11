@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import Trash2 from '@lucide/svelte/icons/trash-2';
+  import { untrack } from 'svelte';
   import {
     changePercent,
     clearScreenTime,
@@ -46,15 +47,17 @@
     return { top, rest, max: Math.max(1, top[0]?.seconds ?? 0) };
   });
 
+  // Does not read `now`: load() runs inside an $effect, and reading state it writes loops the effect.
   async function load() {
-    now = new Date();
-    records = await loadDays(daysBefore(now, 59), dayOf(now));
+    const date = new Date();
+    now = date;
+    records = await loadDays(daysBefore(date, 59), dayOf(date));
     loaded = true;
   }
 
   $effect(() => {
     chrome.permissions.contains(TABS).then((ok) => (granted = ok));
-    void load();
+    untrack(() => void load());
     const onMessage = (msg: { type?: string }) => {
       if (msg?.type === UPDATED_MESSAGE) void load();
     };
