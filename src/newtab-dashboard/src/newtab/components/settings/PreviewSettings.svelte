@@ -8,6 +8,7 @@
     requestPreviewPermission,
   } from '$lib/previews';
   import { previews, settings, toasts } from '$lib/state.svelte';
+  import Toggle from './Toggle.svelte';
 
   let count = $state(0);
   let granted = $state(false);
@@ -44,23 +45,13 @@
   }
 </script>
 
-<label class="switch">
-  <input type="checkbox" checked={enabled} onchange={toggle} />
-  <span>{t.previewSettings.enable}</span>
-</label>
-<p class="hint">{t.previewSettings.hint}</p>
+<Toggle label={t.previewSettings.enable} hint={t.previewSettings.hint} checked={enabled} onchange={toggle} />
 <div class="row">
   <span class="hint">{t.previewSettings.count}: {count}</span>
   <button class="btn small" disabled={count === 0} onclick={clearAll}>{t.previewSettings.clearAll}</button>
 </div>
 
 <style>
-  .switch {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
   .hint {
     color: var(--text-muted);
     font-size: 0.82rem;

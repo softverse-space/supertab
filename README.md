@@ -78,8 +78,11 @@ chrome-dashboard/
 │   ├── store/           # podklady pre Chrome Web Store, privacy policy
 │   └── triage/
 └── src/
-    └── newtab-dashboard/  # Chrome extension (Vite + Svelte + TypeScript)
+    ├── newtab-dashboard/  # Chrome extension (Vite + Svelte + TypeScript)
+    └── website/           # statická stránka supertab.softverse.space
 ```
+
+CI beží v GitHub Actions (`.github/workflows/`). Stránku hostí Azure Static Web Apps (ADR-0027).
 
 Ďalšia extension alebo služba bude nový priečinok v `src/`.
 

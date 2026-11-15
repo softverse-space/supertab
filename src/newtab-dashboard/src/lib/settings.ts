@@ -8,7 +8,31 @@ export interface GridPos {
   h: number;
 }
 
-export type WidgetType = 'topSites' | 'weather' | 'currency' | 'recentlyClosed' | 'todo' | 'screenTime';
+export type WidgetType =
+  | 'clock'
+  | 'search'
+  | 'topSites'
+  | 'weather'
+  | 'currency'
+  | 'recentlyClosed'
+  | 'todo'
+  | 'screenTime'
+  | 'downloads'
+  | 'calendar';
+
+/**
+ * Where the clock and the search are (ADR-0025). 'corner' = clock top left, search top center.
+ * 'inline' = clock and date side by side in the center, search below. 'bar' = all in one line.
+ * 'widgets' = no fixed header: the clock and the search are widgets in the grid.
+ */
+export type HeaderLayout = 'corner' | 'inline' | 'bar' | 'widgets';
+export const HEADER_LAYOUTS: HeaderLayout[] = ['corner', 'inline', 'bar', 'widgets'];
+
+/** Widgets that exist only in the 'widgets' header layout. */
+export const HEADER_WIDGETS: WidgetType[] = ['clock', 'search'];
+
+/** View of the calendar widget (ADR-0023). */
+export type CalendarView = 'month' | 'year';
 
 /** How a group shows its bookmarks (B1). */
 export type GroupView = 'cards' | 'icons' | 'list';
@@ -80,19 +104,26 @@ export interface Settings {
   weather: WeatherLocation | null;
   currency: { symbols: string[] };
   topSites: { limit: number };
+  header: { layout: HeaderLayout };
+  calendar: { view: CalendarView };
 }
 
 export const GRID_COLUMNS = 14;
 /** Row height of the grid in px at scale 1. */
 export const GRID_ROW = 70;
 
-export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number }> = {
-  topSites: { title: t.widgets.topSites, w: 14, h: 2 },
+/** `minH` = minimum height in rows. Missing = 2. */
+export const WIDGET_DEFAULTS: Record<WidgetType, { title: string; w: number; h: number; minH?: number }> = {
+  clock: { title: t.widgets.clock, w: 4, h: 2, minH: 1 },
+  search: { title: t.widgets.search, w: 6, h: 1, minH: 1 },
+  topSites: { title: t.widgets.topSites, w: 14, h: 1, minH: 1 },
   weather: { title: t.widgets.weather, w: 7, h: 4 },
   currency: { title: t.widgets.currency, w: 6, h: 4 },
   recentlyClosed: { title: t.widgets.recentlyClosed, w: 4, h: 4 },
   todo: { title: t.widgets.todo, w: 4, h: 4 },
   screenTime: { title: t.widgets.screenTime, w: 5, h: 5 },
+  downloads: { title: t.widgets.downloads, w: 4, h: 4 },
+  calendar: { title: t.widgets.calendar, w: 4, h: 5 },
 };
 
 export const GRADIENT_PRESETS: Record<string, string> = {
@@ -114,7 +145,7 @@ export function defaultSettings(): Settings {
     version: 2,
     theme: 'system',
     items: [
-      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 14, h: 2 } },
+      { id: newId(), kind: 'widget', widget: 'topSites', grid: { x: 0, y: 0, w: 14, h: 1 } },
       { id: newId(), kind: 'widget', widget: 'weather', grid: { x: 0, y: 2, w: 7, h: 4 } },
     ],
     background: { kind: 'photo', id: 'misty-ridges' },
@@ -125,7 +156,26 @@ export function defaultSettings(): Settings {
     weather: null,
     currency: { symbols: ['USD', 'CZK', 'HUF', 'PLN', 'GBP'] },
     topSites: { limit: 8 },
+    header: { layout: 'corner' },
+    calendar: { view: 'month' },
   };
+}
+
+function isHeaderWidget(i: DashboardItem): boolean {
+  return i.kind === 'widget' && HEADER_WIDGETS.includes(i.widget);
+}
+
+/** Items for a header layout: the clock and search widgets exist only in the 'widgets' layout. */
+export function itemsForHeader(items: DashboardItem[], layout: HeaderLayout): DashboardItem[] {
+  if (layout !== 'widgets') return items.filter((i) => !isHeaderWidget(i));
+  const has = (w: WidgetType) => items.some((i) => i.kind === 'widget' && i.widget === w);
+  const added: DashboardItem[] = [];
+  if (!has('clock')) added.push({ id: newId(), kind: 'widget', widget: 'clock', grid: { x: 0, y: 0, w: 4, h: 2 } });
+  if (!has('search')) added.push({ id: newId(), kind: 'widget', widget: 'search', grid: { x: 4, y: 0, w: 6, h: 1 } });
+  if (!added.length) return items;
+  // The new widgets take the top rows. Everything else moves down.
+  const rows = Math.max(...added.map((i) => i.grid.h));
+  return [...added, ...items.map((i) => ({ ...i, grid: { ...i.grid, y: i.grid.y + rows } }))];
 }
 
 /** Returns the first free row below all items. */
@@ -159,20 +209,69 @@ export function migrateGrid12to14(items: DashboardItem[]): DashboardItem[] {
   }));
 }
 
+/** A finite number in [min, max], or the fallback. Settings can come from another device (sync). */
+function num(v: unknown, min: number, max: number, fallback: number): number {
+  return typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+}
+
+function validBackground(v: unknown, fallback: Background): Background {
+  if (!isObject(v)) return fallback;
+  if (v.kind === 'gradient' && typeof v.preset === 'string') return { kind: 'gradient', preset: v.preset };
+  if (v.kind === 'photo' && typeof v.id === 'string') return { kind: 'photo', id: v.id };
+  if (v.kind === 'image') return { kind: 'image' };
+  if (v.kind === 'url' && typeof v.url === 'string' && /^https:\/\//i.test(v.url)) return { kind: 'url', url: v.url };
+  return fallback;
+}
+
+function validWeather(v: unknown): WeatherLocation | null {
+  if (!isObject(v) || typeof v.name !== 'string') return null;
+  const latitude = num(v.latitude, -90, 90, NaN);
+  const longitude = num(v.longitude, -180, 180, NaN);
+  return Number.isNaN(latitude) || Number.isNaN(longitude) ? null : { name: v.name, latitude, longitude };
+}
+
+function validAppearance(v: unknown, base: Appearance): Appearance {
+  const a = isObject(v) ? v : {};
+  return {
+    panelOpacity: num(a.panelOpacity, 0, 0.9, base.panelOpacity),
+    shadow: num(a.shadow, 0, 1, base.shadow),
+    panelRadius: num(a.panelRadius, 0, 32, base.panelRadius),
+    tileRadius: num(a.tileRadius, 0, 28, base.tileRadius),
+    accent: typeof a.accent === 'string' ? a.accent : base.accent,
+    scale: num(a.scale, 0.8, 1.15, base.scale),
+  };
+}
+
 /** Merges stored data with defaults, drops invalid items and migrates old versions. */
 export function migrateSettings(raw: unknown): Settings {
   const base = defaultSettings();
   if (!isObject(raw)) return base;
   const items = Array.isArray(raw.items) ? raw.items.filter(isItem) : base.items;
+  const previews = isObject(raw.previews) ? raw.previews : {};
+  const currency = isObject(raw.currency) ? raw.currency : {};
+  const topSites = isObject(raw.topSites) ? raw.topSites : {};
+  const calendar = isObject(raw.calendar) ? raw.calendar : {};
+  const header = isObject(raw.header) ? raw.header : {};
+  const layout = HEADER_LAYOUTS.find((l) => l === header.layout) ?? base.header.layout;
+  const migrated = raw.version === 2 || !Array.isArray(raw.items) ? items : migrateGrid12to14(items);
   return {
-    ...base,
-    ...(raw as Partial<Settings>),
     version: 2,
     theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'system',
-    items: raw.version === 2 || !Array.isArray(raw.items) ? items : migrateGrid12to14(items),
-    previews: { ...base.previews, ...(isObject(raw.previews) ? raw.previews : {}) },
-    appearance: { ...base.appearance, ...(isObject(raw.appearance) ? raw.appearance : {}) },
-    currency: { ...base.currency, ...(isObject(raw.currency) ? raw.currency : {}) },
-    topSites: { ...base.topSites, ...(isObject(raw.topSites) ? raw.topSites : {}) },
+    // Settings from sync can have header widgets for another layout. Do not add them here.
+    items: layout === 'widgets' ? migrated : itemsForHeader(migrated, layout),
+    background: validBackground(raw.background, base.background),
+    backgroundDim: num(raw.backgroundDim, 0, 0.8, base.backgroundDim),
+    glassBlur: num(raw.glassBlur, 0, 48, base.glassBlur),
+    appearance: validAppearance(raw.appearance, base.appearance),
+    previews: { enabled: typeof previews.enabled === 'boolean' ? previews.enabled : base.previews.enabled },
+    weather: validWeather(raw.weather),
+    currency: {
+      symbols: Array.isArray(currency.symbols)
+        ? currency.symbols.filter((c): c is string => typeof c === 'string')
+        : base.currency.symbols,
+    },
+    topSites: { limit: Math.round(num(topSites.limit, 1, 50, base.topSites.limit)) },
+    header: { layout },
+    calendar: { view: calendar.view === 'year' ? 'year' : 'month' },
   };
 }

@@ -1,36 +1,16 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
-  import { defaultSettings, type Appearance, type ThemeMode } from '$lib/settings';
+  import type { ThemeMode } from '$lib/settings';
   import { settings } from '$lib/state.svelte';
   import { ACCENT_PRESETS } from '$lib/colors';
   import Wand from '@lucide/svelte/icons/wand-sparkles';
-
-  type Key = Exclude<keyof Appearance, 'accent'>;
-  const sliders: { key: Key; label: string; min: number; max: number; step: number; format: (v: number) => string }[] = [
-    { key: 'scale', label: t.appearance.scale, min: 0.8, max: 1.15, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
-    { key: 'panelOpacity', label: t.appearance.panelOpacity, min: 0, max: 0.9, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
-    { key: 'shadow', label: t.appearance.shadow, min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)} %` },
-    { key: 'panelRadius', label: t.appearance.panelRadius, min: 0, max: 32, step: 1, format: (v) => `${v} px` },
-    { key: 'tileRadius', label: t.appearance.tileRadius, min: 0, max: 28, step: 1, format: (v) => `${v} px` },
-  ];
+  import Slider from './Slider.svelte';
 
   const THEMES: { value: ThemeMode; label: string }[] = [
     { value: 'system', label: t.appearance.themeSystem },
     { value: 'light', label: t.appearance.themeLight },
     { value: 'dark', label: t.appearance.themeDark },
   ];
-
-  function set(key: Key, value: number) {
-    settings.update((s) => (s.appearance[key] = value));
-  }
-
-  function reset() {
-    const d = defaultSettings();
-    settings.update((s) => {
-      s.appearance = d.appearance;
-      s.glassBlur = d.glassBlur;
-    });
-  }
 </script>
 
 <div class="field">
@@ -84,43 +64,25 @@
   </div>
 </div>
 
-<label class="field">
-  <span>{t.appearance.blur}: {settings.value.glassBlur} px</span>
-  <input
-    type="range"
-    min="0"
-    max="48"
-    step="2"
-    value={settings.value.glassBlur}
-    oninput={(e) => settings.update((s) => (s.glassBlur = Number(e.currentTarget.value)))}
-  />
-</label>
-
-{#each sliders as s (s.key)}
-  <label class="field">
-    <span>{s.label}: {s.format(settings.value.appearance[s.key])}</span>
-    <input
-      type="range"
-      min={s.min}
-      max={s.max}
-      step={s.step}
-      value={settings.value.appearance[s.key]}
-      oninput={(e) => set(s.key, Number(e.currentTarget.value))}
-    />
-  </label>
-{/each}
-
-<button class="btn small" onclick={reset}>{t.appearance.reset}</button>
+<Slider
+  label={t.appearance.scale}
+  value={settings.value.appearance.scale}
+  min={0.8}
+  max={1.15}
+  step={0.05}
+  format={(v) => `${Math.round(v * 100)} %`}
+  oninput={(v) => settings.update((s) => (s.appearance.scale = v))}
+/>
 
 <style>
   .swatches {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 0.45rem;
   }
   .swatch {
-    width: 28px;
-    height: 28px;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 50%;
     border: 0;
     padding: 0;
@@ -156,7 +118,7 @@
     color: var(--text-muted);
     font: inherit;
     font-size: 0.82rem;
-    padding: 6px 10px;
+    padding: 0.4rem 0.65rem;
     border-radius: 999px;
     cursor: pointer;
   }

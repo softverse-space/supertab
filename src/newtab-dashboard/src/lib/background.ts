@@ -15,17 +15,30 @@ export async function saveBackgroundImage(file: Blob): Promise<void> {
   await idbPut('backgrounds', IMAGE_KEY, file);
 }
 
+/** The own background image, when the user uploaded one. */
+export async function loadBackgroundImage(): Promise<Blob | undefined> {
+  return idbGet<Blob>('backgrounds', IMAGE_KEY);
+}
+
 export async function deleteBackgroundImage(): Promise<void> {
   await idbDelete('backgrounds', IMAGE_KEY);
 }
 
-/** Returns a CSS background value. The caller must revoke returned object URLs. */
-export async function resolveBackground(bg: Background): Promise<{ css: string; objectUrl?: string }> {
+/** CSS `url("…")` for any URL. Quotes, backslashes and line breaks cannot end the string. */
+export function cssUrl(url: string): string {
+  return `url("${url.replace(/[\\"]/g, '\\$&').replace(/[\n\r\f]/g, '')}")`;
+}
+
+/**
+ * Returns a CSS background value. `src` is the image URL, when the background is an image.
+ * The caller must revoke returned object URLs.
+ */
+export async function resolveBackground(bg: Background): Promise<{ css: string; src?: string; objectUrl?: string }> {
   if (bg.kind === 'image') {
     const blob = await idbGet<Blob>('backgrounds', IMAGE_KEY);
     if (blob) {
       const objectUrl = URL.createObjectURL(blob);
-      return { css: `url("${objectUrl}")`, objectUrl };
+      return { css: cssUrl(objectUrl), src: objectUrl, objectUrl };
     }
   }
   if (bg.kind === 'photo') {
@@ -35,14 +48,14 @@ export async function resolveBackground(bg: Background): Promise<{ css: string; 
       const cached = await idbGet<{ id: string; blob: Blob }>('backgrounds', PHOTO_KEY);
       if (cached?.id === photo.id) {
         const objectUrl = URL.createObjectURL(cached.blob);
-        return { css: `url("${objectUrl}")`, objectUrl };
+        return { css: cssUrl(objectUrl), src: objectUrl, objectUrl };
       }
       const url = photoUrl(photo);
       void cachePhoto(photo.id, url);
-      return { css: `url("${url}")` };
+      return { css: cssUrl(url), src: url };
     }
   }
-  if (bg.kind === 'url' && bg.url) return { css: `url("${CSS.escape(bg.url).replace(/\\/g, '')}")` };
+  if (bg.kind === 'url' && bg.url) return { css: cssUrl(bg.url), src: bg.url };
   const preset = bg.kind === 'gradient' ? bg.preset : 'night';
   return { css: GRADIENT_PRESETS[preset] ?? GRADIENT_PRESETS.night! };
 }

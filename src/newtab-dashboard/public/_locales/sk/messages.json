@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "Newtab Dashboard" },
-  "extDescription": { "message": "Osobný dashboard na novej karte: pripnuté skupiny bookmarkov, top stránky, hľadanie a meniny." },
+  "extName": { "message": "SuperTab Dashboard" },
+  "extDescription": { "message": "Krásna nová karta: priečinky bookmarkov, top stránky, hľadanie ⌘K, počasie, kalendár a úlohy. Widgety rozložíte po svojom." },
   "searchBookmarks": { "message": "Hľadať v bookmarkoch" }
 }

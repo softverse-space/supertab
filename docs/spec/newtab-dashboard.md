@@ -1,6 +1,6 @@
-# Špecifikácia: Newtab Dashboard
+# Špecifikácia: SuperTab Dashboard
 
-- **Stav:** fázy 1 až 5 hotové lokálne (verzia 0.9.0), čaká na test používateľom a nahratie na remote
+- **Stav:** fázy 1 až 5 hotové, verzia 1.0.0 pripravená na zverejnenie v Chrome Web Store (ADR-0022). Vyžaduje Chrome 130 alebo novší.
 - **Služba:** `src/newtab-dashboard`
 - **Posledná zmena:** 2026-11-11
 
@@ -84,23 +84,30 @@ Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalost
 ### F5: Top Sites
 - Zdroj: `chrome.topSites`. Ikony: `_favicon` API.
 - Ak Chrome favicon nevráti (chyba požiadavky), všade sa ukáže farebný štvorček s prvým písmenom domény (`Favicon.svelte`), nie nefunkčný obrázok.
-- Zobrazenie bez rámu, priamo na pozadí, vycentrované, ako skratky v Chrome.
+- Zobrazenie bez rámu, priamo na pozadí, vycentrované. Len ikony bez názvu, v rovnakej dlaždici ako bookmark v zobrazení Ikony. Názov a URL sú v tooltipe.
+- Predvolená výška widgetu je 1 riadok gridu. Widget môže mať 1 riadok, ostatné panely min. 2 (ADR-0025).
 
 ### F6: Vyhľadávanie
-- Pole pod hodinami je vstup do palety (ADR-0018). Klik nastaví kurzor, prvý napísaný znak plynulo zmení pole na paletu s týmto textom. Esc ju vráti späť do poľa.
+- Poloha poľa závisí od rozloženia hlavičky (F8, ADR-0025). Pole je vstup do palety (ADR-0018). Klik nastaví kurzor, prvý napísaný znak plynulo zmení pole na paletu s týmto textom. Esc ju vráti späť do poľa.
 - Sekcia Web v palete: „Hľadať na webe“ (`chrome.search.query`, predvolený vyhľadávač), „Hľadať na YouTube“, pre adresu „Otvoriť adresu“ (`github.com`, `localhost:5173`). Všetko na novej karte.
 
 ### F7: Pozadie a vzhľad
-- Režim: podľa systému, svetlý, tmavý (Nastavenia › Vzhľad, ADR-0010). Platí pre panely, karty, nastavenia aj dialógy.
+- Režim: podľa systému, svetlý, tmavý (Nastavenia › Vzhľad › Režim a farba, ADR-0010). Platí pre panely, karty, nastavenia aj dialógy.
 - Farba: podľa pozadia (predvolene), neutrálna alebo 8 predvolieb ako v „Customize Chrome“ (ADR-0011). Farba tónuje panely a určuje zvýraznenie (accent).
 - Pozadie: 22 fotiek z Unsplash (Príroda, Mesto, Abstraktné), 7 farebných prechodov, vlastný obrázok (IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
 - Prekrytie pozadia (0 až 80 %): v tmavom režime stmaví, vo svetlom zosvetlí pozadie.
-- Nastavenia › Vzhľad › Veľkosť rozhrania (80–115 %, predvolene 90 %) zmenší alebo zväčší celý dashboard aj výšku riadkov gridu (ADR-0017).
-- Nastavenia › Vzhľad (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.
+- Nastavenia › Vzhľad › Režim a farba › Veľkosť rozhrania (80–115 %, predvolene 90 %) zmenší alebo zväčší celý dashboard aj výšku riadkov gridu (ADR-0017).
+- Nastavenia › Vzhľad › Panely a karty (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.
 - Karta odkazu: náhľad hore a pod ním lišta s ikonou a názvom, celé ako jedna zaoblená karta s tieňom. Karta podpriečinka má rovnaký tvar.
 - Scrollbary sú skryté. Ukážu sa, až keď je myš nad oblasťou, ktorá sa posúva.
 
 ### F8: Dátum, čas a meniny
+- Rozloženie hlavičky (Nastavenia › Vzhľad › Hlavička, ADR-0025):
+  - **Vľavo hore** (predvolené): čas, dátum a meniny vľavo hore, vyhľadávanie hore v strede.
+  - **V strede**: čas a dátum s meninami vedľa seba v strede, vyhľadávanie pod nimi.
+  - **Jeden riadok**: malé hodiny vľavo a vyhľadávanie v jednom riadku s tlačidlami.
+  - **Vlastné**: hodiny a vyhľadávanie sú widgety. Používateľ ich umiestni v režime úprav.
+- V okne užšom ako 1100 px sú hodiny pri „Vľavo hore“ a „Jeden riadok“ vycentrované nad vyhľadávaním.
 - Čas a dátum v jazyku rozhrania (F11). Meniny podľa slovenského kalendára, aj v angličtine.
 - Kalendár menín je statická tabuľka v extension (366 dní, `src/lib/namedays.ts`). **Údaje treba overiť** podľa oficiálneho kalendára.
 - Štátne sviatky a pamätné dni SR (`src/lib/holidays.ts`). Názvy sviatkov sú v jazyku rozhrania. Veľký piatok a Veľkonočný pondelok sa počítajú z dátumu Veľkej noci. Zoznam neurčuje, či je deň voľný.
@@ -110,12 +117,16 @@ Widgety pridáva používateľ v nastaveniach. Každý widget môže byť na das
 
 | Widget | Zdroj | Poznámka |
 |---|---|---|
+| Hodiny a dátum | Bez zdroja dát (ADR-0025) | Len v rozložení hlavičky Vlastné. Čas, dátum, meniny, sviatok. Veľkosť podľa panela. Pri výške 1 riadok čas a dátum vedľa seba. |
+| Vyhľadávanie | Paleta (ADR-0018) | Len v rozložení hlavičky Vlastné. Rovnaké pole ako v hlavičke. |
 | Top Sites | `chrome.topSites` | Počet: `settings.topSites.limit` (predvolene 8). |
 | Počasie | Open-Meteo (ADR-0008) | Mesto používateľ vyhľadá vo widgete. Väčší panel ukáže viac: hlavička s krátkou predpoveďou zrážok, hodinová predpoveď, hodnoty (pocitová teplota, vietor, vlhkosť, tlak), dni (dlaždice alebo zoznam 7 dní), dráha slnka a UV index (ADR-0019). Farby podľa počasia. Cache 30 min. |
 | Kurzy mien | Frankfurter / ECB (ADR-0008) | Prevodník medzi všetkými menami ECB a zoznam kurzov voči EUR (`settings.currency.symbols`). Cache 6 h. |
 | Nedávno zatvorené | `chrome.sessions` | Potrebuje voliteľné oprávnenie `tabs`. Widget ho vypýta tlačidlom „Povoliť“. Klik kartu obnoví. |
 | Úlohy | `chrome.storage` (kľúč `todos`) | Pridať, označiť ako hotové, vymazať, vymazať hotové. |
 | Čas na webe | Meranie v service workeri, IndexedDB (ADR-0020) | Aktívny čas po stránkach: Dnes, 7 dní, 30 dní. Celkový čas a zmena oproti predošlému obdobiu, graf po hodinách alebo dňoch (vo vyššom paneli), 8 najdlhších stránok a „Ostatné“. Potrebuje voliteľné oprávnenie `tabs`. Tlačidlo vymaže všetky údaje. Údaje sa uchovávajú 90 dní. |
+| Stiahnuté súbory | `chrome.downloads` (ADR-0023) | 15 posledných sťahovaní bez anonymného okna. Klik súbor otvorí. Akcie: ukázať v priečinku, odstrániť zo zoznamu, pozastaviť, pokračovať, zrušiť. Priebeh sťahovania. Potrebuje voliteľné oprávnenia `downloads` a `downloads.open`. |
+| Kalendár | Bez zdroja dát (ADR-0023) | Mesačný a ročný pohľad, prepínač v hlavičke (`settings.calendar.view`). Šípky, „Dnes“. Väčší panel ukáže čísla týždňov, sviatky mesiaca a viac mesiacov v riadku. Sviatky SR sú vyznačené. Udalosti zatiaľ nie. |
 
 Predvolený dashboard po inštalácii: Top Sites a Počasie.
 
@@ -127,7 +138,7 @@ Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Un
 - Pri otvorení karty sa panely nesmú posúvať ani rozbaľovať. Grid sa ukáže naraz krátkym prelínaním (180 ms). Pozadie sa prelinie, až keď je obrázok dekódovaný. Animácie gridu sú zapnuté len v režime úprav.
 - Oprávnenia sú minimálne (ADR-0005).
 - Inštalácia: zatiaľ „unpacked“. Kód je pripravený na Chrome Web Store.
-- Synchronizácia medzi zariadeniami je voliteľná (Nastavenia › Synchronizácia, ADR-0009).
+- Synchronizácia medzi zariadeniami je voliteľná (Nastavenia › Dáta › Synchronizácia, ADR-0009).
 
 ## Fázy
 1. **MVP:** nová karta, pozadie, hodiny, dátum, meniny, vyhľadávanie, pripnuté skupiny s faviconmi, modal priečinka, Top Sites.
@@ -147,6 +158,25 @@ Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Un
 3. Používateľ jazyk nenastavuje.
 4. Dátum, čas a čísla majú formát podľa jazyka rozhrania.
 5. Popis extension v manifeste a v obchode je v oboch jazykoch (`public/_locales`).
+
+### F12: Panel nastavení
+1. Panel nastavení má 4 záložky (ADR-0024):
+   - **Obsah:** Skupiny z bookmarkov, Widgety.
+   - **Vzhľad:** Režim a farba (režim, farba, veľkosť rozhrania), Pozadie, Panely a karty. Tlačidlo na konci obnoví predvolený vzhľad.
+   - **Funkcie:** Hľadanie, Náhľady stránok.
+   - **Dáta:** Záloha a obnova, Synchronizácia.
+2. Každá časť záložky je karta s ikonou, názvom a krátkym popisom.
+3. Prepínač s povolením má názov a popis vľavo a prepínač vpravo.
+
+### F13: Záloha a obnova
+1. Nastavenia › Dáta › Exportovať do súboru uloží zálohu do priečinka Stiahnuté súbory (ADR-0024).
+2. Záloha je súbor JSON `supertab-dashboard-RRRR-MM-DD.json`.
+3. Záloha obsahuje celé `Settings` (skupiny, rozloženie a veľkosti panelov, widgety a ich nastavenia, vzhľad, pozadie) a úlohy.
+4. Ak je pozadie vlastný obrázok, záloha ho obsahuje ako data URL.
+5. Záloha neobsahuje bookmarky, náhľady, aktívny čas, cache, príznak synchronizácie ani povolenia.
+6. Import zo súboru najprv overí formát. Potom si vypýta potvrdenie a nahradí nastavenia, rozloženie a úlohy.
+7. Skupina nájde svoj priečinok podľa cesty. Ak priečinok neexistuje, skupina zostane a ukáže, že priečinok chýba. Oznam ukáže počet takých skupín.
+8. Povolenia (história, náhľady, karty, stiahnuté súbory) import nezapne. Používateľ ich zapne znova.
 
 ## Otvorené otázky
 - Overenie kalendára menín podľa oficiálneho zdroja.

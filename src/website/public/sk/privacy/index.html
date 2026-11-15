@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zásady ochrany súkromia · SuperTab Dashboard</title>
+    <meta name="description" content="Zásady ochrany súkromia extension SuperTab Dashboard pre Chrome." />
+    <link rel="icon" href="/icon.png" />
+    <link rel="alternate" hreflang="en" href="/privacy/" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="/sk/"><img src="/icon.png" alt="" />SuperTab Dashboard</a>
+        <div class="links">
+          <a href="/privacy/" hreflang="en" lang="en">English</a>
+        </div>
+      </nav>
+
+      <article>
+        <h1>Zásady ochrany súkromia</h1>
+        <p>Platné od 2026-11-11. SuperTab Dashboard nezbiera žiadne dáta pre autora. Nemá účet, analytiku, reklamu ani sledovanie.</p>
+
+        <h2>Aké dáta extension používa</h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr><th>Dáta</th><th>Kde sú uložené</th><th>Komu sa posielajú</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bookmarky</td><td>Bookmarky Chrome. Extension ich číta a mení len na pokyn používateľa.</td><td>Nikomu. Synchronizuje ich Chrome podľa nastavení účtu.</td></tr>
+              <tr><td>Najnavštevovanejšie stránky (Top Sites)</td><td>Len sa zobrazia. Extension ich neukladá.</td><td>Nikomu.</td></tr>
+              <tr><td>História prehliadania (názov, adresa, čas, počet návštev)</td><td>Len sa prečíta pri hľadaní v palete, ak to používateľ povolí. Extension ju neukladá.</td><td>Nikomu.</td></tr>
+              <tr><td>Aktívny čas na stránkach (názov hostiteľa, sekundy po dňoch a hodinách)</td><td>IndexedDB v prehliadači, 90 dní. Len ak je widget Čas na webe na dashboarde a používateľ povolí <code>tabs</code>. Extension neukladá celé URL ani názvy stránok.</td><td>Nikomu.</td></tr>
+              <tr><td>Nedávno zatvorené karty</td><td>Len sa zobrazia. Extension ich neukladá.</td><td>Nikomu.</td></tr>
+              <tr><td>Stiahnuté súbory (názov súboru, veľkosť, zdroj, čas)</td><td>Len sa zobrazia, ak to používateľ povolí. Extension ich neukladá.</td><td>Nikomu.</td></tr>
+              <tr><td>Náhľady stránok (screenshoty, og:image)</td><td>IndexedDB v prehliadači.</td><td>Nikomu. Pri zapnutých náhľadoch extension stiahne HTML stránok z bookmarkov a ich obrázok <code>og:image</code>, bez cookies.</td></tr>
+              <tr><td>Nastavenia, rozloženie, úlohy</td><td><code>chrome.storage</code> v prehliadači. Pri zapnutej synchronizácii aj v účte Chrome.</td><td>Google (synchronizácia Chrome), len ak ju používateľ zapne.</td></tr>
+              <tr><td>Vlastný obrázok pozadia</td><td>IndexedDB v prehliadači.</td><td>Nikomu.</td></tr>
+              <tr><td>Záloha nastavení (súbor JSON)</td><td>Súbor v priečinku Stiahnuté súbory. Vznikne len, keď používateľ klikne na Export.</td><td>Nikomu. Súbor spravuje používateľ.</td></tr>
+              <tr><td>Mesto pre počasie</td><td><code>chrome.storage</code>.</td><td>Open-Meteo (súradnice mesta a vyhľadávaný názov mesta).</td></tr>
+              <tr><td>Vlastná URL obrázka pozadia</td><td>URL v <code>chrome.storage</code>.</td><td>Server na tejto URL: prehliadač z neho stiahne obrázok pri každej novej karte.</td></tr>
+              <tr><td>Fotky na pozadie</td><td>Vybraná fotka v IndexedDB.</td><td>Unsplash (<code>images.unsplash.com</code>): stiahnutie náhľadov galérie a vybranej fotky, bez dát používateľa.</td></tr>
+              <tr><td>Kurzy mien</td><td>Cache v <code>chrome.storage</code>.</td><td>Frankfurter API (len požiadavka na kurzy, bez dát používateľa).</td></tr>
+              <tr><td>Vyhľadávaný výraz</td><td>Neukladá sa.</td><td>Predvolený vyhľadávač používateľa alebo YouTube, až keď používateľ odošle vyhľadávanie.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Anonymné okno</h2>
+        <p>Extension v anonymnom okne nerobí screenshoty a nemeria aktívny čas, ani keď ju tam používateľ povolí.</p>
+
+        <h2>Hľadanie na stránkach</h2>
+        <p>Po stlačení ⌘K extension vloží do aktuálnej stránky okno hľadania. Obsah stránky nečíta a neukladá.</p>
+
+        <h2>Čo extension nerobí</h2>
+        <ul>
+          <li>Nepredáva ani nezdieľa dáta s tretími stranami okrem služieb v tabuľke.</li>
+          <li>Nepoužíva analytiku, reklamu ani sledovanie.</li>
+          <li>Nenačítava vzdialený kód.</li>
+          <li>Neposiela históriu, bookmarky ani screenshoty na žiadny server.</li>
+        </ul>
+
+        <h2>Oprávnenia</h2>
+        <p>Voliteľné oprávnenia (história, karty, stiahnuté súbory, prístup k stránkam pre náhľady) extension vypýta až vtedy, keď používateľ zapne funkciu. V nastaveniach ich môže kedykoľvek vypnúť.</p>
+
+        <h2>Vymazanie dát</h2>
+        <ul>
+          <li>Náhľady: Nastavenia › Funkcie › Náhľady stránok › Vymazať všetky.</li>
+          <li>Aktívny čas: widget Čas na webe › ikona koša.</li>
+          <li>Všetky dáta extension: odinštalovanie extension.</li>
+        </ul>
+
+        <h2>Kontakt</h2>
+        <p>Otázky o ochrane súkromia: <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+      </article>
+
+      <footer>SuperTab Dashboard by Softverse</footer>
+    </div>
+  </body>
+</html>

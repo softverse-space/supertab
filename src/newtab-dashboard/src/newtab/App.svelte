@@ -146,7 +146,7 @@
       }
       objectUrl = r.objectUrl;
       // Decode the image first, so it appears at once with a fade and not line by line.
-      const src = r.css.match(/^url\("(.+)"\)$/)?.[1];
+      const src = r.src;
       if (src) {
         const img = new Image();
         // Unsplash sends CORS headers, so the color of the photo can be read. Other URLs may not.
@@ -167,6 +167,8 @@
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   });
+
+  const layout = $derived(settings.value.header.layout);
 </script>
 
 <div class="toolbar">
@@ -189,12 +191,15 @@
   >
 </div>
 
-<main>
-  <header class="top">
-    <Clock />
-    <SearchBar />
-  </header>
+<!-- Header layout (ADR-0025). It waits for the settings, so the wrong layout does not flash. -->
+<main class="layout-{layout}">
   {#if settings.loaded}
+    {#if layout !== 'widgets'}
+      <header class="top">
+        <Clock variant={layout} />
+        <SearchBar />
+      </header>
+    {/if}
     <Dashboard />
   {/if}
 </main>
@@ -214,17 +219,58 @@
     /* 14 grid columns of ~100 px (ADR-0017). */
     max-width: calc(1400px * var(--s) + 32px);
     margin: 0 auto;
-    padding: calc(36px * var(--s)) 16px 48px;
+    padding: 20px 16px 48px;
     display: grid;
-    gap: calc(22px * var(--s));
+    gap: calc(14px * var(--s));
   }
   .top {
     display: grid;
-    gap: calc(20px * var(--s));
     justify-items: center;
+    gap: calc(16px * var(--s));
   }
   .top :global(form) {
     width: min(calc(640px * var(--s)), 100%);
+  }
+  /* corner: the clock is in the top left corner of the page, the search is top center. */
+  .layout-corner .top :global(.clock) {
+    position: absolute;
+    top: 16px;
+    left: 24px;
+  }
+  /* bar: clock | search | room for the toolbar. The search gets narrower before it touches the clock. */
+  .layout-bar .top {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, calc(640px * var(--s))) minmax(140px, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+  .layout-bar .top :global(.clock) {
+    justify-self: start;
+  }
+  .layout-bar .top :global(form) {
+    width: 100%;
+  }
+  main.layout-inline {
+    padding-top: calc(28px * var(--s));
+  }
+  /* widgets: no header. The grid starts below the toolbar, so the toolbar does not cover a panel. */
+  main.layout-widgets {
+    padding-top: 64px;
+  }
+  /* Narrow window: no room beside the search. The clock goes back above the search, centered. */
+  @media (max-width: 1100px) {
+    .layout-bar .top {
+      grid-template-columns: none;
+      gap: calc(16px * var(--s));
+    }
+    .layout-corner .top :global(.clock),
+    .layout-bar .top :global(.clock) {
+      position: static;
+      justify-self: center;
+      text-align: center;
+    }
+    .top :global(.clock .extra) {
+      justify-content: center;
+    }
   }
   .toolbar {
     position: fixed;

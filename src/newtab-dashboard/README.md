@@ -15,6 +15,7 @@ Spustite príkazy v tomto priečinku, alebo v koreni repozitára s prepínačom 
 | `npm run check` | Kontrola typov (TypeScript a Svelte). |
 | `npm test` | Unit testy (Vitest). |
 | `npm run package` | Build a zip pre Chrome Web Store do `release/`. |
+| `npm run store-assets` | Screenshoty a promo obrázky pre Chrome Web Store do `release/store/` (ADR-0026). |
 | `npm run icons` | Vygeneruje ikony do `public/icons/`. |
 
 ## Štruktúra

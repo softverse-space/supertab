@@ -25,3 +25,9 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0019](0019-weather-widget-v2.md) | Widget počasia v2: obsah podľa veľkosti a farby počasia | Prijaté |
 | [0020](0020-screen-time-widget.md) | Widget Čas na webe: meranie aktívneho času | Prijaté |
 | [0021](0021-ui-language-from-browser.md) | Jazyk rozhrania podľa prehliadača | Prijaté |
+| [0022](0022-public-release-hardening.md) | Ochrana súkromia a odolnosť pred verejnou verziou 1.0 | Prijaté |
+| [0023](0023-downloads-and-calendar-widgets.md) | Widgety Stiahnuté súbory a Kalendár | Prijaté |
+| [0024](0024-settings-backup-and-tabs.md) | Záloha nastavení do súboru a záložky v nastaveniach | Prijaté |
+| [0025](0025-header-layouts.md) | Rozloženie hlavičky a widgety Hodiny a Vyhľadávanie | Prijaté |
+| [0026](0026-store-assets-script.md) | Obrázky pre Chrome Web Store zo skriptu | Prijaté |
+| [0027](0027-github-actions-and-website.md) | GitHub, GitHub Actions a stránka na Azure Static Web Apps | Prijaté |

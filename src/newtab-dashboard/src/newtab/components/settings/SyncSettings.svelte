@@ -3,6 +3,7 @@
   import { resolveGroupFolders } from '$lib/actions';
   import { settings, toasts } from '$lib/state.svelte';
   import { isSyncEnabled, setSyncEnabled } from '$lib/storage';
+  import Toggle from './Toggle.svelte';
 
   let enabled = $state(false);
   let busy = $state(false);
@@ -29,21 +30,4 @@
   }
 </script>
 
-<label class="switch">
-  <input type="checkbox" checked={enabled} disabled={busy} onchange={toggle} />
-  <span>{t.syncSettings.enable}</span>
-</label>
-<p class="hint">{t.syncSettings.hint}</p>
-
-<style>
-  .switch {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .hint {
-    color: var(--text-muted);
-    font-size: 0.82rem;
-  }
-</style>
+<Toggle label={t.syncSettings.enable} hint={t.syncSettings.hint} checked={enabled} disabled={busy} onchange={toggle} />

@@ -2,6 +2,13 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-15 | ADR-0027, CLAUDE.md, store/, README | Repozitár na GitHube, CI cez GitHub Actions a stránka `supertab.softverse.space` so zásadami ochrany súkromia, ktoré Chrome Web Store chce na verejnej URL.
+- 2026-11-13 | ADR-0026, store/listing, store/monetization, index | Podklady do obchodu: popis EN a SK, obrázky zo skriptu s ukážkovými dátami, podmienky pre platenú verziu.
+- 2026-11-13 | ADR-0025, spec F5 F6 F8 F9, glossary | Rozloženie hlavičky: Vľavo hore, V strede, Jeden riadok alebo Vlastné (hodiny a vyhľadávanie ako widgety). Top Sites len ako ikony v 1 riadku, v dlaždici ako bookmark v zobrazení Ikony. Panely začínajú vyššie.
+- 2026-11-12 | ADR-0024, spec F7 F10 F12 F13, architecture, glossary, store/privacy-policy | Export a import zálohy do JSON, aby používateľ preniesol rovnaký setup. Nastavenia v 4 záložkách, lebo dlhý zoznam bol neprehľadný.
+- 2026-11-12 | ADR-0023, spec F9, store/, glossary, architecture | Widgety Stiahnuté súbory (voliteľné `downloads`, `downloads.open`) a Kalendár (mesačný a ročný pohľad).
+- 2026-11-12 | ADR-0022, spec, store/, glossary | Review pred verziou 1.0: dynamická URL pre web accessible resources, bez merania v anonymnom okne, limity og:image, kontrola nastavení. Chrome 130+.
+- 2026-11-11 | spec, index, store/ | Nový názov extension: SuperTab Dashboard (by Softverse). Pôvodný názov bol príliš všeobecný.
 - 2026-11-11 | ADR-0021, spec F8 F11, architecture, glossary, CLAUDE.md | Lokalizácia: UI po slovensky alebo po anglicky podľa jazyka prehliadača.
 - 2026-11-11 | ADR-0020, spec F9, glossary, architecture, store/ | Widget Čas na webe: meranie aktívneho času po stránkach, oprávnenia `idle` a `alarms`.
 - 2026-11-11 | ADR-0019, spec F9, glossary | Widget počasia v2: obsah podľa veľkosti panela, hodinová predpoveď, 7 dní, dráha slnka a farby počasia.

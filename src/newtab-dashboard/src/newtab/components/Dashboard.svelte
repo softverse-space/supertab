@@ -5,7 +5,7 @@
   import { onMount, tick } from 'svelte';
   import { removeItem } from '$lib/actions';
   import { t } from '$lib/i18n';
-  import { GRID_COLUMNS, GRID_ROW, type DashboardItem } from '$lib/settings';
+  import { GRID_COLUMNS, GRID_ROW, WIDGET_DEFAULTS, type DashboardItem } from '$lib/settings';
   import { settings, ui } from '$lib/state.svelte';
   import BookmarkGroup from './groups/BookmarkGroup.svelte';
   import { WIDGET_COMPONENTS } from './widgets/registry';
@@ -66,7 +66,8 @@
   /** gridstack reads the initial position from gs-* attributes. */
   function gsAttrs(item: DashboardItem): Record<string, string | number> {
     const { x, y, w, h } = item.grid;
-    return { 'gs-id': item.id, 'gs-x': x, 'gs-y': y, 'gs-w': w, 'gs-h': h, 'gs-min-w': 2, 'gs-min-h': 2 };
+    const minH = item.kind === 'widget' ? (WIDGET_DEFAULTS[item.widget].minH ?? 2) : 2;
+    return { 'gs-id': item.id, 'gs-x': x, 'gs-y': y, 'gs-w': w, 'gs-h': h, 'gs-min-w': 2, 'gs-min-h': minH };
   }
 
   /** Registers a Svelte-rendered element as a gridstack widget. */

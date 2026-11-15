@@ -14,9 +14,21 @@ import {
   removeFolderTree,
   type BookmarkNode,
 } from './bookmarks';
-import { isSyncEnabled } from './storage';
+import { loadBackgroundImage, saveBackgroundImage } from './background';
+import { backupFileName, buildBackup, dataUrlToBlob, parseBackup } from './backup';
+import { isSyncEnabled, readValue, writeValue } from './storage';
 import { hueFor } from './url';
-import { bottomRow, newId, WIDGET_DEFAULTS, type GroupItem, type WidgetType } from './settings';
+import {
+  bottomRow,
+  defaultSettings,
+  itemsForHeader,
+  newId,
+  WIDGET_DEFAULTS,
+  type GroupItem,
+  type HeaderLayout,
+  type Settings,
+  type WidgetType,
+} from './settings';
 import { folderIdOf, groupFolders, settings, toasts, ui } from './state.svelte';
 
 export async function pinFolder(folderId: string): Promise<void> {
@@ -44,6 +56,14 @@ export function addWidget(widget: WidgetType): void {
   const d = WIDGET_DEFAULTS[widget];
   settings.update((s) => {
     s.items.push({ id: newId(), kind: 'widget', widget, grid: { x: 0, y: bottomRow(s.items), w: d.w, h: d.h } });
+  });
+}
+
+/** Changes the header layout. The 'widgets' layout adds the clock and search widgets, the others remove them. */
+export function setHeaderLayout(layout: HeaderLayout): void {
+  settings.update((s) => {
+    s.header.layout = layout;
+    s.items = itemsForHeader(s.items, layout);
   });
 }
 
@@ -176,4 +196,75 @@ export async function resolveGroupFolders(): Promise<void> {
     else if (!sync && node && !node.url) next[g.id] = node.id;
   }
   await groupFolders.set(next);
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+/** Saves the dashboard setup to a JSON file in the Downloads folder (ADR-0024). */
+export async function exportBackup(): Promise<void> {
+  await settings.flush();
+  const current = JSON.parse(JSON.stringify(settings.value)) as Settings;
+  const image = current.background.kind === 'image' ? await loadBackgroundImage() : undefined;
+  const backup = buildBackup({
+    settings: current,
+    todos: await readValue('todos'),
+    appVersion: chrome.runtime.getManifest().version,
+    backgroundImage: image ? await blobToDataUrl(image) : undefined,
+  });
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = backupFileName();
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  toasts.push(t.backup.exported);
+}
+
+/**
+ * Replaces the dashboard setup with the content of a backup file (ADR-0024).
+ * Groups find their folders on this device by folder path. Groups without a folder stay and show "missing".
+ */
+export async function importBackup(file: File): Promise<void> {
+  const parsed = parseBackup(await file.text());
+  if (!(await ui.ask(t.backup.confirm, t.backup.import))) return;
+
+  const next = parsed.settings;
+  if (next.background.kind === 'image') {
+    const blob = parsed.backgroundImage ? dataUrlToBlob(parsed.backgroundImage) : undefined;
+    if (blob) await saveBackgroundImage(blob);
+    else if (!(await loadBackgroundImage())) next.background = defaultSettings().background;
+  }
+
+  const tree = await getTree();
+  const folderIds: Record<string, string> = {};
+  let missing = 0;
+  for (const item of next.items) {
+    if (item.kind !== 'group') continue;
+    const node = await getNode(item.folderId);
+    const id =
+      node && !node.url && samePath(await getFolderPath(node.id), item.folderPath)
+        ? node.id
+        : findFolderByPath(tree, item.folderPath)?.id;
+    if (id) {
+      item.folderId = id;
+      folderIds[item.id] = id;
+    } else {
+      // An id from another device can point to a different folder here. resolveGroupFolders finds it later by path.
+      item.folderId = '';
+      missing++;
+    }
+  }
+
+  await groupFolders.set(folderIds);
+  settings.update((s) => Object.assign(s, next));
+  await settings.flush();
+  await writeValue('todos', parsed.todos);
+  toasts.push(missing ? t.backup.importedMissing(missing) : t.backup.imported);
 }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · SuperTab Dashboard</title>
+    <meta name="description" content="Privacy policy of the SuperTab Dashboard Chrome extension." />
+    <link rel="icon" href="/icon.png" />
+    <link rel="alternate" hreflang="sk" href="/sk/privacy/" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="/"><img src="/icon.png" alt="" />SuperTab Dashboard</a>
+        <div class="links">
+          <a href="/sk/privacy/" hreflang="sk" lang="sk">Slovensky</a>
+        </div>
+      </nav>
+
+      <article>
+        <h1>Privacy policy</h1>
+        <p>Effective from 2026-11-11. SuperTab Dashboard does not collect any data for its author. It has no account, no analytics, no ads and no tracking.</p>
+
+        <h2>Data the extension uses</h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Where it is stored</th><th>Who receives it</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bookmarks</td><td>Chrome bookmarks. The extension reads and changes them only when you tell it to.</td><td>Nobody. Chrome syncs them by your account settings.</td></tr>
+              <tr><td>Most visited sites (Top Sites)</td><td>Only shown. Not stored.</td><td>Nobody.</td></tr>
+              <tr><td>Browsing history (title, address, time, visit count)</td><td>Read only for search in the palette, if you allow it. Not stored.</td><td>Nobody.</td></tr>
+              <tr><td>Active time on sites (host name, seconds per day and hour)</td><td>IndexedDB in the browser, 90 days. Only when the Time online widget is on the dashboard and you allow <code>tabs</code>. Full URLs and page titles are not stored.</td><td>Nobody.</td></tr>
+              <tr><td>Recently closed tabs</td><td>Only shown. Not stored.</td><td>Nobody.</td></tr>
+              <tr><td>Downloads (file name, size, source, time)</td><td>Only shown, if you allow it. Not stored.</td><td>Nobody.</td></tr>
+              <tr><td>Page previews (screenshots, og:image)</td><td>IndexedDB in the browser.</td><td>Nobody. With previews on, the extension downloads the HTML of bookmarked pages and their <code>og:image</code>, without cookies.</td></tr>
+              <tr><td>Settings, layout, tasks</td><td><code>chrome.storage</code> in the browser. With sync on, also in your Chrome account.</td><td>Google (Chrome sync), only if you turn sync on.</td></tr>
+              <tr><td>Your own background image</td><td>IndexedDB in the browser.</td><td>Nobody.</td></tr>
+              <tr><td>Settings backup (JSON file)</td><td>A file in your Downloads folder. It is created only when you click Export.</td><td>Nobody. You manage the file.</td></tr>
+              <tr><td>City for the weather</td><td><code>chrome.storage</code>.</td><td>Open-Meteo (city coordinates and the searched city name).</td></tr>
+              <tr><td>Your own background image URL</td><td>URL in <code>chrome.storage</code>.</td><td>The server at this URL: the browser downloads the image on every new tab.</td></tr>
+              <tr><td>Background photos</td><td>The selected photo in IndexedDB.</td><td>Unsplash (<code>images.unsplash.com</code>): gallery thumbnails and the selected photo, without user data.</td></tr>
+              <tr><td>Exchange rates</td><td>Cache in <code>chrome.storage</code>.</td><td>Frankfurter API (only the request for rates, without user data).</td></tr>
+              <tr><td>Search text</td><td>Not stored.</td><td>Your default search engine or YouTube, only when you send the search.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Incognito window</h2>
+        <p>In an incognito window the extension does not take screenshots and does not measure active time, even when you allow it there.</p>
+
+        <h2>Search on pages</h2>
+        <p>When you press ⌘K, the extension puts a search window into the current page. It does not read or store the content of the page.</p>
+
+        <h2>What the extension does not do</h2>
+        <ul>
+          <li>It does not sell or share data with third parties, except the services in the table.</li>
+          <li>It does not use analytics, ads or tracking.</li>
+          <li>It does not load remote code.</li>
+          <li>It does not send history, bookmarks or screenshots to any server.</li>
+        </ul>
+
+        <h2>Permissions</h2>
+        <p>Optional permissions (history, tabs, downloads, access to sites for page previews) are requested only when you turn the feature on. You can turn them off in the settings at any time.</p>
+
+        <h2>Deleting data</h2>
+        <ul>
+          <li>Previews: Settings › Features › Page previews › Delete all.</li>
+          <li>Active time: Time online widget › trash icon.</li>
+          <li>All data of the extension: uninstall the extension.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>Questions about privacy: <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+      </article>
+
+      <footer>SuperTab Dashboard by Softverse</footer>
+    </div>
+  </body>
+</html>
