@@ -1,32 +1,32 @@
-# ADR-0012: Náhľady v2 a práca s bookmarkami
+# ADR-0012: Previews v2 and working with bookmarks
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Náhľad vznikal až po návšteve stránky a pri intranete často zachytil prihlasovaciu obrazovku. Veľké skupiny (35 položiek) boli s kartami príliš rozsiahle a bookmark sa nedal rýchlo nájsť.
+## Context
+A preview appeared only after a visit to the page, and on an intranet it often captured the login screen. Large groups (35 items) with cards were too large, and the user could not find a bookmark fast.
 
-## Rozhodnutie
-**Náhľady**
-- **og:image pred prvou návštevou.** Karta bez náhľadu pošle service workeru správu `og-request`. Service worker stiahne HTML stránky **bez cookies** (`credentials: 'omit'`), nájde `og:image` / `twitter:image` / `image_src`, obrázok oreže na stred 16:10 a uloží so `source: 'og'`. Rad má max. 3 súbežné požiadavky a časový limit 8 s.
-- URL bez obrázka sa zapíše do `previewMisses` a skúsi sa znova až po 7 dňoch.
-- Screenshot má vždy prednosť pred og:image. og:image nikdy neprepíše screenshot.
-- **Bez prihlasovacích stránok.** Screenshot sa neuloží, keď stránka presmerovala na inú doménu, URL obsahuje login/SSO cestu alebo titulok znie ako prihlásenie (`looksLikeLogin`).
-- **Ostrejšie:** 640×400 px WebP, zdroj PNG v plnom rozlíšení obrazovky.
-- **Náhľad pri podržaní myši:** po 600 ms popover 440 px s titulkom, URL a zdrojom náhľadu.
-- Signál náhľadov je po URL (`previews.byUrl`): po novom náhľade sa obnoví len jedna karta.
+## Decision
+**Previews**
+- **og:image before the first visit.** A card without a preview sends the `og-request` message to the service worker. The service worker downloads the page HTML **without cookies** (`credentials: 'omit'`), finds `og:image` / `twitter:image` / `image_src`, crops the image to a centered 16:10 and stores it with `source: 'og'`. The queue has max. 3 parallel requests and a timeout of 8 s.
+- A URL without an image goes to `previewMisses`. The extension tries it again only after 7 days.
+- A screenshot always has priority over og:image. og:image never overwrites a screenshot.
+- **No login pages.** The extension does not store a screenshot when the page redirected to a different domain, the URL contains a login/SSO path, or the title sounds like a login (`looksLikeLogin`).
+- **Sharper:** 640×400 px WebP, source PNG at full screen resolution.
+- **Preview on mouse hover:** after 600 ms, a 440 px popover with the title, the URL and the preview source.
+- The previews signal is per URL (`previews.byUrl`): after a new preview, only one card refreshes.
 
-**Bookmarky**
-- **Zobrazenie skupiny:** karty, ikony alebo zoznam (`GroupItem.view`). Modal priečinka má vlastný prepínač.
-- **Paleta ⌘K / `/`:** hľadá vo všetkých bookmarkoch a priečinkoch bez ohľadu na diakritiku. Každé slovo musí sedieť. Poradie: celé slovo v názve, začiatok názvu, začiatok slova, časť názvu, URL, cesta.
-- **Skupina kariet:** „Otvoriť ako skupinu kariet“ vytvorí skupinu kariet Chrome s názvom priečinka a stálou farbou podľa názvu. Oprávnenie `tabGroups` (bez varovania pri inštalácii).
-- **Kratšie názvy:** `displayTitle()` vynechá všeobecné časti („Domov“, „Home“) a názov webu na konci („· GitHub“). Bookmark sa nemení, plný názov je v tooltipe.
-- **Drag & drop:** ukazovateľ (čiara) ukáže miesto vloženia. Polovica dlaždice určuje „pred“ alebo „za“. Stred dlaždice priečinka znamená „do priečinka“. Ostatné dlaždice sa plynulo posunú (FLIP). Pustenie na hlavičku skupiny presunie položku na koniec.
+**Bookmarks**
+- **Group view:** cards, icons or list (`GroupItem.view`). The folder modal has its own switch.
+- **Palette ⌘K / `/`:** searches all bookmarks and folders and ignores diacritics. Each word must match. Order: whole word in the name, start of the name, start of a word, part of the name, URL, path.
+- **Tab group:** "Open as tab group" creates a Chrome tab group with the folder name and a fixed color based on the name. Permission `tabGroups` (no warning at installation).
+- **Shorter names:** `displayTitle()` leaves out generic parts ("Domov", "Home") and the site name at the end ("· GitHub"). The bookmark does not change. The full name is in the tooltip.
+- **Drag & drop:** an indicator (line) shows the drop position. The half of the tile sets "before" or "after". The center of a folder tile means "into the folder". The other tiles move smoothly (FLIP). A drop on a group header moves the item to the end.
 
-## Zvážené možnosti
-- Hromadné vytvorenie screenshotov v pomocnom okne: zatiaľ nie, závisí od správania macOS.
-- og:image s cookies: zobrazilo by obsah za prihlásením, ale robilo by požiadavky v mene používateľa. Zamietnuté.
+## Considered options
+- Bulk screenshots in a helper window: not now, it depends on macOS behavior.
+- og:image with cookies: it would show content behind a login, but it would send requests on behalf of the user. Rejected.
 
-## Dôsledky
-- Pri zapnutých náhľadoch extension sťahuje HTML stránok z bookmarkov (bez cookies). Je to v privacy policy.
-- Intranetové stránky za SSO zvyčajne og:image nemajú. Náhľad pre ne vznikne až po návšteve.
+## Consequences
+- With previews on, the extension downloads the HTML of bookmarked pages (without cookies). The privacy policy states this.
+- Intranet pages behind SSO usually have no og:image. Their preview appears only after a visit.

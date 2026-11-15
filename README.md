@@ -1,95 +1,96 @@
 # chrome-dashboard
 
-Osobný dashboard pre Chrome. Repozitár je monorepo. Prvá služba je Chrome extension, ktorá nahradí stránku novej karty.
+A personal dashboard for Chrome. The repository is a monorepo. The first service is a Chrome extension that replaces the new tab page.
 
-![verzia](https://img.shields.io/badge/verzia-0.9.0-blue) ![stav](https://img.shields.io/badge/stav-lok%C3%A1lny%20test-orange)
+![version](https://img.shields.io/badge/version-0.9.0-blue) ![status](https://img.shields.io/badge/status-local%20test-orange)
 
-## Funkcie
+## Features
 
-- Pripnuté priečinky bookmarkov ako skupiny. Podpriečinok sa otvorí v modale s navigáciou.
-- Grid: panely sa dajú presúvať a meniť ich veľkosť (režim úprav „✎“).
-- Správa bookmarkov z dashboardu: pridať, upraviť, presunúť (drag & drop), vymazať s „Vrátiť späť“.
-- Náhľady stránok (voliteľné): `og:image` pred prvou návštevou, screenshot po návšteve (bez prihlasovacích stránok), väčší náhľad pri podržaní myši.
-- Zobrazenie skupiny: karty, ikony alebo zoznam. Otvorenie priečinka ako skupiny kariet.
-- Rýchle hľadanie v bookmarkoch a voliteľne v histórii na ktorejkoľvek stránke: ⌘K (Windows: Ctrl+K). Skratku zmeníte v `chrome://extensions/shortcuts`.
-- Vyhľadávanie: predvolený vyhľadávač (Google) a YouTube.
-- Čas, dátum, slovenské meniny a štátne sviatky.
-- Widgety: Top Sites, počasie, kurzy mien (ECB), nedávno zatvorené karty, úlohy.
-- Pozadie: gradienty, vlastný obrázok alebo URL; stmavenie a rozmazanie panelov.
-- Voliteľná synchronizácia nastavení cez účet Chrome.
+- Pinned bookmark folders as groups. A subfolder opens in a modal with navigation.
+- Grid: you can move and resize panels (edit mode "✎").
+- Bookmark management from the dashboard: add, edit, move (drag & drop), delete with "Undo".
+- Page previews (optional): `og:image` before the first visit, a screenshot after a visit (not of login pages), a larger preview on mouse hover.
+- Group view: cards, icons or list. Open a folder as a tab group.
+- Quick search in bookmarks, and optionally in history, on any page: ⌘K (Windows: Ctrl+K). Change the shortcut in `chrome://extensions/shortcuts`.
+- Search: default search engine (Google) and YouTube.
+- Time, date, Slovak name days and public holidays.
+- Widgets: Top Sites, weather, exchange rates (ECB), recently closed tabs, tasks.
+- Background: gradients, your own image or URL; dimming and blur of panels.
+- Optional settings sync through your Chrome account.
 
-Podrobnosti sú v [špecifikácii](docs/spec/newtab-dashboard.md).
+The details are in the [specification](docs/spec/newtab-dashboard.md).
 
-## Požiadavky
+## Requirements
 
-- Node.js 22 alebo novší (pozri `.nvmrc`).
-- Google Chrome alebo iný prehliadač na báze Chromium.
+- Node.js 22 or newer (see `.nvmrc`).
+- Google Chrome or another Chromium-based browser.
 
-## Spustenie
+## Getting started
 
-1. Nainštalujte závislosti: `npm install`.
-2. Spustite vývojový build: `npm run dev`.
-3. V Chrome otvorte `chrome://extensions`.
-4. Zapnite **Režim pre vývojárov** (Developer mode).
-5. Kliknite na **Načítať rozbalené** (Load unpacked).
-6. Vyberte priečinok `src/newtab-dashboard/dist`.
-7. Otvorte novú kartu.
+1. Install the dependencies: `npm install`.
+2. Start the development build: `npm run dev`.
+3. In Chrome, open `chrome://extensions`.
+4. Turn on **Developer mode**.
+5. Click **Load unpacked**.
+6. Select the `src/newtab-dashboard/dist` folder.
+7. Open a new tab.
 
-Pri prvom otvorení sa Chrome opýta, či chcete ponechať zmenu novej karty. Kliknite na **Ponechať**.
+On the first open, Chrome asks if you want to keep the new tab change. Click **Keep it**.
 
-## Príkazy
+## Commands
 
-| Príkaz | Výsledok |
+| Command | Result |
 |---|---|
-| `npm run dev` | Vývojový build extension s automatickým obnovením. |
-| `npm run build` | Produkčný build všetkých služieb. |
-| `npm run check` | Kontrola typov. |
-| `npm test` | Unit testy. |
-| `npm run package -w newtab-dashboard` | Build a zip pre Chrome Web Store do `src/newtab-dashboard/release/`. |
-| `npm run icons -w newtab-dashboard` | Znovu vygeneruje ikony. |
+| `npm run dev` | Development build of the extension with automatic reload. |
+| `npm run website` | Local preview of the website at `http://localhost:4321`. |
+| `npm run build` | Production build of all services. |
+| `npm run check` | Type check. |
+| `npm test` | Unit tests. |
+| `npm run package -w newtab-dashboard` | Build and zip for the Chrome Web Store into `src/newtab-dashboard/release/`. |
+| `npm run icons -w newtab-dashboard` | Generates the icons again. |
 
-## Oprávnenia
+## Permissions
 
-| Oprávnenie | Prečo |
+| Permission | Why |
 |---|---|
-| `bookmarks` | Skupiny a správa bookmarkov. |
-| `topSites`, `sessions` | Widgety Top Sites a Nedávno zatvorené. |
-| `favicon` | Ikony stránok. |
-| `storage`, `unlimitedStorage` | Nastavenia, náhľady, obrázok pozadia. |
-| `search` | Vyhľadávanie cez predvolený vyhľadávač. |
-| `activeTab`, `scripting` | Hľadanie ⌘K v strede aktuálnej stránky. |
-| `tabGroups` | Otvorenie priečinka ako skupiny kariet. |
-| `history` (voliteľné) | Hľadanie v histórii v palete ⌘K. |
-| `tabs` (voliteľné) | Názvy zatvorených kariet. Extension ho vypýta vo widgete. |
-| `<all_urls>` (voliteľné) | Screenshoty pre náhľady. Extension ho vypýta po zapnutí náhľadov. |
+| `bookmarks` | Groups and bookmark management. |
+| `topSites`, `sessions` | Top Sites and Recently closed widgets. |
+| `favicon` | Site icons. |
+| `storage`, `unlimitedStorage` | Settings, previews, background image. |
+| `search` | Search with the default search engine. |
+| `activeTab`, `scripting` | ⌘K search in the center of the current page. |
+| `tabGroups` | Open a folder as a tab group. |
+| `history` (optional) | History search in the ⌘K palette. |
+| `tabs` (optional) | Titles of closed tabs. The extension requests it in the widget. |
+| `<all_urls>` (optional) | Screenshots for previews. The extension requests it after you turn on previews. |
 
-Podrobnosti sú v [docs/store/listing.md](docs/store/listing.md).
-## Štruktúra repozitára
+The details are in [docs/store/listing.md](docs/store/listing.md).
+## Repository structure
 
 ```
 chrome-dashboard/
-├── CLAUDE.md            # inštrukcie pre AI agentov
+├── CLAUDE.md            # instructions for AI agents
 ├── AGENTS.md -> CLAUDE.md
-├── docs/                # LLM wiki: špecifikácia, ADR, architektúra
-│   ├── index.md         # vstupný bod wiki
+├── docs/                # LLM wiki: specification, ADRs, architecture
+│   ├── index.md         # wiki entry point
 │   ├── spec/
 │   ├── adr/
 │   ├── architecture/
-│   ├── store/           # podklady pre Chrome Web Store, privacy policy
+│   ├── store/           # Chrome Web Store materials, privacy policy
 │   └── triage/
 └── src/
     ├── newtab-dashboard/  # Chrome extension (Vite + Svelte + TypeScript)
-    └── website/           # statická stránka supertab.softverse.space
+    └── website/           # static website supertab.softverse.space
 ```
 
-CI beží v GitHub Actions (`.github/workflows/`). Stránku hostí Azure Static Web Apps (ADR-0027).
+CI runs in GitHub Actions (`.github/workflows/`). Azure Static Web Apps hosts the website (ADR-0027).
 
-Ďalšia extension alebo služba bude nový priečinok v `src/`.
+The next extension or service goes into a new folder in `src/`.
 
-## Dokumentácia
+## Documentation
 
-Projekt používa LLM wiki v priečinku [docs/](docs/index.md). Ľudia aj AI agenti ju udržiavajú podľa pravidiel v [CLAUDE.md](CLAUDE.md).
+The project uses an LLM wiki in the [docs/](docs/index.md) folder. People and AI agents maintain it by the rules in [CLAUDE.md](CLAUDE.md).
 
-## Technológie
+## Technologies
 
-Vite, Svelte 5, TypeScript, CRXJS, Vitest. Dôvody sú v [ADR-0002](docs/adr/0002-vite-svelte-typescript-crxjs.md).
+Vite, Svelte 5, TypeScript, CRXJS, Vitest. The reasons are in [ADR-0002](docs/adr/0002-vite-svelte-typescript-crxjs.md).

@@ -1,24 +1,24 @@
-# ADR-0007: Grid s knižnicou gridstack.js
+# ADR-0007: Grid with the gridstack.js library
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Používateľ chce meniť polohu a veľkosť skupín a widgetov. Vlastná implementácia drag a resize je pracná a zložitá na prístupnosť a dotykové ovládanie.
+## Context
+The user wants to change the position and size of groups and widgets. Our own drag and resize implementation is a lot of work. Accessibility and touch control are also hard.
 
-## Rozhodnutie
-- Použijeme `gridstack` (v14), 12 stĺpcov, riadok 80 px, režim `mode: 'top'` (panely sa posúvajú hore).
-- Svelte vykreslí položky. Akcia `use:gridItem` ich zaregistruje cez `grid.makeWidget()`. Počiatočná poloha je v atribútoch `gs-*`.
-- Grid je mimo režimu úprav statický (`setStatic(true)`). Kliknutie na dlaždicu tak nikdy nespustí presun panelu.
-- Udalosť `change` uloží polohy do `Settings.items[].grid`.
-- Pod šírkou 760 px má grid 1 stĺpec. V tomto režime sa polohy neukladajú, aby sa neprepísalo rozloženie pre desktop.
+## Decision
+- We use `gridstack` (v14), 12 columns, an 80 px row, mode `mode: 'top'` (panels move up).
+- Svelte renders the items. The `use:gridItem` action registers them through `grid.makeWidget()`. The initial position is in the `gs-*` attributes.
+- Outside edit mode the grid is static (`setStatic(true)`). Thus a click on a tile never starts a panel move.
+- The `change` event saves the positions to `Settings.items[].grid`.
+- Below a width of 760 px the grid has 1 column. In this mode positions are not saved, so the desktop layout is not overwritten.
 
-## Zvážené možnosti
-- Vlastný CSS grid s drag a resize: menej závislostí, ale veľa práce.
-- `svelte-grid` a podobné knižnice: slabšia údržba, nejasná podpora Svelte 5.
+## Considered options
+- Own CSS grid with drag and resize: fewer dependencies, but a lot of work.
+- `svelte-grid` and similar libraries: weaker maintenance, unclear Svelte 5 support.
 
-## Dôsledky
-- gridstack vytvára ovládače drag a resize až pri prvom prejdení myšou nad panel (lazy init).
-- Pri `mode: 'top'` panel nemôže zostať pod voľným miestom. Grid ho posunie hore.
-- Zmena polohy z inej karty sa prejaví až po novom otvorení karty.
-- `animate` je pri štarte vypnuté. Inak gridstack pri otvorení karty posúva panely na miesto a pôsobí to trhane. Animácia sa zapne len v režime úprav (`setAnimation`).
+## Consequences
+- gridstack creates the drag and resize handles only on the first mouse hover over a panel (lazy init).
+- With `mode: 'top'` a panel cannot stay below empty space. The grid moves it up.
+- A position change from another tab shows only after the tab opens again.
+- `animate` is off at startup. Otherwise gridstack moves the panels into place when the tab opens, and this looks jerky. Animation is on only in edit mode (`setAnimation`).

@@ -1,26 +1,35 @@
 # website
 
-Statická stránka SuperTab Dashboard na `https://supertab.softverse.space` (ADR-0027).
+Static website of SuperTab Dashboard at `https://supertab.softverse.space` (ADR-0027).
 
-## Obsah
+## Content
 
-| Cesta | Stránka |
+| Path | Page |
 |---|---|
-| `public/index.html` | Úvodná stránka (EN). |
-| `public/privacy/` | Zásady ochrany súkromia (EN). Túto URL vložte do Chrome Web Store. |
-| `public/sk/` | Úvodná stránka a zásady ochrany súkromia (SK). |
-| `public/staticwebapp.config.json` | Konfigurácia Azure Static Web Apps: hlavičky, stránka 404. |
+| `public/index.html` | Landing page (EN). |
+| `public/privacy/` | Privacy policy (EN). Put this URL into the Chrome Web Store form. |
+| `public/sk/` | Landing page and privacy policy (SK). |
+| `public/staticwebapp.config.json` | Azure Static Web Apps configuration: headers, 404 page. |
+| `scripts/serve.mjs` | Local preview server. No dependencies. |
 
-Stránka nemá build. Súbory v `public/` sa nasadia tak, ako sú.
+The website has no build step. The workflow deploys the files in `public/` as they are.
 
-## Pravidlá
+## Preview
 
-- Text zásad ochrany súkromia musí byť v súlade s `docs/store/privacy-policy.md`. Zmeňte oba naraz.
-- Nepoužívajte externé skripty, fonty ani analytiku. Stránka sľubuje „no tracking“.
+1. Run `npm run website` in the repository root.
+2. Open `http://localhost:4321`.
 
-## Nasadenie
+Do not open `public/index.html` directly from the disk. The pages use absolute paths (`/styles.css`), which work only on a server.
 
-Workflow `.github/workflows/website.yml` nasadí `public/` pri pushi do `main`, keď sa zmení `src/website/`.
-Potrebuje secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. Workflow zlyhá, keď stránka obsahuje zástupný text `CONTACT_EMAIL`.
+When the deployment token is set, each pull request that changes `src/website/` also gets a preview URL on Azure. The bot posts the URL as a comment in the pull request.
 
-Lokálny náhľad: otvorte `public/index.html` v prehliadači, alebo spustite `npx serve src/website/public`.
+## Rules
+
+- Keep the privacy policy in sync with `docs/store/privacy-policy.md`. Change all of them together.
+- Do not use external scripts, fonts or analytics. The website promises "no tracking".
+
+## Deployment
+
+The workflow `.github/workflows/website.yml` deploys `public/` on a push to `main` when `src/website/` changes.
+It needs the repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. Without the secret, it skips the deployment.
+On `main`, the workflow fails while a page contains the placeholder `CONTACT_EMAIL`.

@@ -1,29 +1,29 @@
-# ADR-0022: Ochrana súkromia a odolnosť pred verejnou verziou 1.0
+# ADR-0022: Privacy and robustness before the public 1.0 release
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-12
+- **Status:** Accepted
+- **Date:** 2026-11-12
 
-## Kontext
-Pred prvou verejnou verziou v Chrome Web Store prebehol review bezpečnosti a výkonu. Review našiel tieto problémy:
+## Context
+Before the first public release in the Chrome Web Store, we did a security and performance review. The review found these problems:
 
-1. `src/overlay/index.html` a `_favicon/*` boli prístupné pre `<all_urls>` cez pevné ID extension. Každá webová stránka mohla zistiť, že je extension nainštalovaná. Cez `_favicon/?pageUrl=…` mohla tiež zistiť, ktoré weby má používateľ v cache faviconov (únik histórie).
-2. Ak používateľ povolí extension v anonymnom okne, service worker robil screenshoty a meral aktívny čas aj tam.
-3. Sťahovanie `og:image` nemalo limit veľkosti. Veľký súbor mohol minúť pamäť service workera.
-4. Nastavenia z iného zariadenia (synchronizácia) sa nekontrolovali. Chybný typ mohol zhodiť widget.
+1. `src/overlay/index.html` and `_favicon/*` were accessible to `<all_urls>` through the fixed extension ID. Each web page could find out that the extension is installed. Through `_favicon/?pageUrl=…`, it could also find out which sites the user has in the favicon cache (a history leak).
+2. If the user allows the extension in an incognito window, the service worker took screenshots and measured active time there too.
+3. The `og:image` download had no size limit. A large file could use up the memory of the service worker.
+4. The extension did not validate settings from another device (sync). A wrong type could crash a widget.
 
-## Rozhodnutie
-1. `web_accessible_resources` má `use_dynamic_url: true`. Chrome vytvorí náhodné ID pre každú reláciu. `chrome.runtime.getURL()` vráti dynamickú URL. Minimálna verzia Chrome je 130.
-2. Service worker preskočí karty a okná s `incognito === true`. Platí to pre screenshoty aj pre aktívny čas.
-3. Z HTML stránky sa pre `og:image` číta najviac 300 KB. Obrázok `og:image` môže mať najviac 10 MB.
-4. `migrateSettings` overí typ a rozsah každého poľa. Neplatná hodnota sa nahradí predvolenou.
-5. Service worker drží zoznam URL bookmarkov a Top Sites v pamäti. Zoznam sa obnoví pri zmene bookmarkov alebo po 5 minútach.
+## Decision
+1. `web_accessible_resources` has `use_dynamic_url: true`. Chrome creates a random ID for each session. `chrome.runtime.getURL()` returns the dynamic URL. The minimum Chrome version is 130.
+2. The service worker skips tabs and windows with `incognito === true`. This applies to screenshots and to active time.
+3. The extension reads max. 300 KB of the HTML page for `og:image`. The `og:image` image can be max. 10 MB.
+4. `migrateSettings` validates the type and range of each field. A default value replaces an invalid value.
+5. The service worker keeps the list of bookmark URLs and Top Sites in memory. The list refreshes when the bookmarks change or after 5 minutes.
 
-## Zvážené možnosti
-- `use_dynamic_url: true`: zachová ikony v overlayi a skryje extension pred stránkami. Vyžaduje Chrome 130.
-- Odstrániť `_favicon/*` z `web_accessible_resources`: úplne zastaví únik, ale overlay ukáže namiesto ikon len písmeno. Ostáva ako náhrada, ak dynamická URL v niektorej verzii Chrome nefunguje.
-- `"incognito": "not_allowed"` v manifeste: extension by v anonymnom okne nebola vôbec. Zvolená kontrola v kóde je menej obmedzujúca.
+## Considered options
+- `use_dynamic_url: true`: keeps the icons in the overlay and hides the extension from pages. Needs Chrome 130.
+- Remove `_favicon/*` from `web_accessible_resources`: fully stops the leak, but the overlay shows only a letter instead of icons. It stays as a fallback if the dynamic URL does not work in some Chrome version.
+- `"incognito": "not_allowed"` in the manifest: the extension would not be in an incognito window at all. The selected check in the code is less restrictive.
 
-## Dôsledky
-- Používatelia Chrome starší ako 130 extension nenainštalujú.
-- Dynamické ID sa mení pri reštarte prehliadača. Stránka, na ktorej je overlay práve otvorený, môže ID zistiť (napr. cez Resource Timing). Toto zvyškové riziko prijímame.
-- Overlay ⌘K treba po každej zmene manifestu otestovať na bežnej webovej stránke.
+## Consequences
+- Users of Chrome older than 130 cannot install the extension.
+- The dynamic ID changes when the browser restarts. A page where the overlay is open at the moment can find out the ID (e.g. through Resource Timing). We accept this remaining risk.
+- Test the ⌘K overlay on a normal web page after each manifest change.

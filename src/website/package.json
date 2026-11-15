@@ -2,5 +2,8 @@
   "name": "website",
   "private": true,
   "version": "1.0.0",
-  "description": "Static website of SuperTab Dashboard: landing page and privacy policy (supertab.softverse.space)."
+  "description": "Static website of SuperTab Dashboard: landing page and privacy policy (supertab.softverse.space).",
+  "scripts": {
+    "dev": "node scripts/serve.mjs"
+  }
 }

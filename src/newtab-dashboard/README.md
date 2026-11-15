@@ -1,30 +1,30 @@
 # newtab-dashboard
 
-Chrome extension (Manifest V3), ktorá nahradí stránku novej karty osobným dashboardom.
+A Chrome extension (Manifest V3) that replaces the new tab page with a personal dashboard.
 
-Špecifikácia: [docs/spec/newtab-dashboard.md](../../docs/spec/newtab-dashboard.md).
+Specification: [docs/spec/newtab-dashboard.md](../../docs/spec/newtab-dashboard.md).
 
-## Príkazy
+## Commands
 
-Spustite príkazy v tomto priečinku, alebo v koreni repozitára s prepínačom `-w newtab-dashboard`.
+Run the commands in this folder, or in the repository root with the `-w newtab-dashboard` flag.
 
-| Príkaz | Výsledok |
+| Command | Result |
 |---|---|
-| `npm run dev` | Vývojový build do `dist/` s automatickým obnovením. |
-| `npm run build` | Produkčný build do `dist/`. |
-| `npm run check` | Kontrola typov (TypeScript a Svelte). |
-| `npm test` | Unit testy (Vitest). |
-| `npm run package` | Build a zip pre Chrome Web Store do `release/`. |
-| `npm run store-assets` | Screenshoty a promo obrázky pre Chrome Web Store do `release/store/` (ADR-0026). |
-| `npm run icons` | Vygeneruje ikony do `public/icons/`. |
+| `npm run dev` | Development build into `dist/` with automatic reload. |
+| `npm run build` | Production build into `dist/`. |
+| `npm run check` | Type check (TypeScript and Svelte). |
+| `npm test` | Unit tests (Vitest). |
+| `npm run package` | Build and zip for the Chrome Web Store into `release/`. |
+| `npm run store-assets` | Screenshots and promo images for the Chrome Web Store into `release/store/` (ADR-0026). |
+| `npm run icons` | Generates the icons into `public/icons/`. |
 
-## Štruktúra
+## Structure
 
-| Cesta | Obsah |
+| Path | Content |
 |---|---|
-| `manifest.config.ts` | Manifest extension (oprávnenia, nová karta, service worker). |
-| `src/newtab/` | UI novej karty (Svelte). |
+| `manifest.config.ts` | Extension manifest (permissions, new tab, service worker). |
+| `src/newtab/` | New tab UI (Svelte). |
 | `src/background/` | Service worker. |
-| `src/lib/` | Zdieľaná logika: bookmarky, nastavenia, vyhľadávanie, dátum, meniny. |
-| `public/` | Statické súbory (ikony). |
-| `scripts/` | Generovanie ikon a balenie pre Web Store. |
+| `src/lib/` | Shared logic: bookmarks, settings, search, date, name days. |
+| `public/` | Static files (icons). |
+| `scripts/` | Icon generation and packaging for the Web Store. |

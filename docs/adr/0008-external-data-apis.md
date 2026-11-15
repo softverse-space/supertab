@@ -1,22 +1,22 @@
-# ADR-0008: Externé dáta pre widgety bez API kľúča
+# ADR-0008: External data for widgets without an API key
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Widgety počasie a kurzy mien potrebujú dáta zo siete. Extension nesmie obsahovať tajné kľúče (kód extension je verejný) a nesmie spomaliť zobrazenie novej karty.
+## Context
+The weather and exchange rate widgets need data from the network. The extension must not contain secret keys (the extension code is public). It must not slow down the display of the new tab.
 
-## Rozhodnutie
-- **Počasie:** Open-Meteo (`api.open-meteo.com`, geokódovanie `geocoding-api.open-meteo.com`). Bez kľúča, CORS povolený. Cache 30 min.
-- **Kurzy mien:** Frankfurter (`api.frankfurter.dev`), dáta Európskej centrálnej banky, základ EUR. Cache 6 h.
-- Cache je v `chrome.storage.local` pod kľúčom `cache:<názov>` (`src/lib/cache.ts`). Bez siete widget ukáže staré dáta.
-- Požiadavky idú priamo zo stránky novej karty. Extension na ne nepotrebuje host oprávnenia.
+## Decision
+- **Weather:** Open-Meteo (`api.open-meteo.com`, geocoding `geocoding-api.open-meteo.com`). No key, CORS allowed. Cache 30 min.
+- **Exchange rates:** Frankfurter (`api.frankfurter.dev`), European Central Bank data, base EUR. Cache 6 h.
+- The cache is in `chrome.storage.local` under the key `cache:<name>` (`src/lib/cache.ts`). Without a network the widget shows the old data.
+- Requests go directly from the new tab page. The extension does not need host permissions for them.
 
-## Zvážené možnosti
-- MET.no: vyžaduje identifikáciu klienta v hlavičke User-Agent, ktorú prehliadač nedovolí nastaviť.
-- OpenWeatherMap: vyžaduje API kľúč.
-- Národná banka Slovenska: kurzy sú rovnaké ako ECB, ale bez jednoduchého JSON API s CORS.
+## Considered options
+- MET.no: requires client identification in the User-Agent header, and the browser does not allow you to set it.
+- OpenWeatherMap: requires an API key.
+- National Bank of Slovakia: the rates are the same as the ECB rates, but there is no simple JSON API with CORS.
 
-## Dôsledky
-- Do služieb sa posielajú súradnice mesta. Iné dáta používateľa sa neposielajú. Toto treba uviesť v privacy policy.
-- Ak služba prestane fungovať, treba ju vymeniť v jednom module (`weather.ts`, `currency.ts`).
+## Consequences
+- The extension sends the city coordinates to the services. It sends no other user data. The privacy policy must state this.
+- If a service stops working, replace it in one module (`weather.ts`, `currency.ts`).

@@ -1,31 +1,66 @@
 # Deploys src/website to Azure Static Web Apps: supertab.softverse.space (ADR-0027).
+# A pull request gets its own preview environment; closing the pull request removes it.
 # Needs the repository secret AZURE_STATIC_WEB_APPS_API_TOKEN (deployment token of the Static Web App).
+# Until the secret exists, the workflow skips the deployment.
 name: Website
 
 on:
   push:
     branches: [main]
     paths: ['src/website/**', '.github/workflows/website.yml']
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths: ['src/website/**', '.github/workflows/website.yml']
   workflow_dispatch:
 
 concurrency:
-  group: website
+  group: website-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   deploy:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      HAS_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Check that no placeholder is left
-        run: "! grep -rn 'CONTACT_EMAIL' src/website/public"
+        run: |
+          if grep -rn 'CONTACT_EMAIL' src/website/public; then
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              echo "::warning::Replace CONTACT_EMAIL before the website goes live."
+            else
+              echo "::error::Replace CONTACT_EMAIL before the website goes live."
+              exit 1
+            fi
+          fi
+      - name: Skip without the deployment token
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::AZURE_STATIC_WEB_APPS_API_TOKEN is not set. Deployment skipped."
       - uses: Azure/static-web-apps-deploy@v1
+        if: env.HAS_TOKEN == 'true'
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
           app_location: src/website/public
           skip_app_build: true
+
+  close-preview:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+    steps:
+      - uses: Azure/static-web-apps-deploy@v1
+        if: env.HAS_TOKEN == 'true'
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close

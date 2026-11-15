@@ -1,72 +1,72 @@
-# Prehľad architektúry
+# Architecture overview
 
-## Časti extension `newtab-dashboard`
+## Parts of the `newtab-dashboard` extension
 
-| Časť | Cesta | Úloha |
+| Part | Path | Task |
 |---|---|---|
-| Nová karta | `src/newtab/` | UI dashboardu (Svelte 5). |
-| Popup | `src/popup/` | Cieľ skratky ⌘K. Rozhodne, kde sa hľadanie otvorí (ADR-0013, ADR-0015). |
-| Overlay | `src/overlay/` | Hľadanie v strede bežnej stránky (iframe, ADR-0015). |
-| Service worker | `src/background/` | Screenshoty pre náhľady (`previews.ts`), meranie aktívneho času (`screenTime.ts`, ADR-0020). Listenery sa registrujú synchrónne pri štarte. |
-| Knižnica | `src/lib/` | Prístup k Chrome API a k úložiskám. UI nevolá Chrome API priamo. |
+| New tab | `src/newtab/` | Dashboard UI (Svelte 5). |
+| Popup | `src/popup/` | Target of the ⌘K shortcut. It decides where the search opens (ADR-0013, ADR-0015). |
+| Overlay | `src/overlay/` | Search in the center of a normal page (iframe, ADR-0015). |
+| Service worker | `src/background/` | Screenshots for previews (`previews.ts`), active time measurement (`screenTime.ts`, ADR-0020). Listeners register synchronously at startup. |
+| Library | `src/lib/` | Access to the Chrome API and to storage. The UI does not call the Chrome API directly. |
 
-## Moduly v `src/lib/`
+## Modules in `src/lib/`
 
-| Modul | Úloha |
+| Module | Task |
 |---|---|
-| `settings.ts` | Model nastavení, predvolené hodnoty, migrácia (ADR-0006). Bez Chrome API. |
-| `storage.ts` | Čítanie a zápis do `chrome.storage` (local alebo sync). |
-| `state.svelte.ts` | Reaktívny stav: nastavenia, mapa priečinkov skupín (`folderIdOf`), signály zmien bookmarkov a náhľadov, stav UI, oznamy. |
-| `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku, export a import zálohy. |
-| `backup.ts` | Formát súboru zálohy: vytvorenie, kontrola, data URL obrázka (ADR-0024). Bez Chrome API. |
-| `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
-| `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
-| `cache.ts`, `weather.ts`, `currency.ts` | Sieťové dáta widgetov a ich cache (ADR-0008). |
-| `calendar.ts`, `downloads.ts` | Mriežka mesiaca a obsah kalendára podľa veľkosti; stav a formát stiahnutých súborov (ADR-0023). |
-| `screenTime.ts` | Aktívny čas: denné záznamy v IndexedDB, súhrn pre widget (ADR-0020). Používa ho aj service worker. |
-| `previews.ts` | Náhľady stránok: čítanie, zápis, oprávnenie (ADR-0004). Používa ho aj service worker. |
-| `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
-| `favicon.ts`, `url.ts`, `search.ts` | Favicony, práca s URL, vyhľadávanie. |
-| `i18n/` | Texty UI v slovenčine a angličtine, jazyk podľa prehliadača, `intlLocale` pre formát dátumu a čísel (ADR-0021). |
+| `settings.ts` | Settings model, default values, migration (ADR-0006). No Chrome API. |
+| `storage.ts` | Reads and writes `chrome.storage` (local or sync). |
+| `state.svelte.ts` | Reactive state: settings, group folder map (`folderIdOf`), bookmark and preview change signals, UI state, notifications. |
+| `actions.ts` | User actions: pin a folder, add a widget, remove an item, export and import a backup. |
+| `backup.ts` | Backup file format: creation, validation, image data URL (ADR-0024). No Chrome API. |
+| `bookmarks.ts` | Wrapper around `chrome.bookmarks`. |
+| `background.ts`, `idb.ts` | Background and binary data in IndexedDB. |
+| `cache.ts`, `weather.ts`, `currency.ts` | Network data of widgets and their cache (ADR-0008). |
+| `calendar.ts`, `downloads.ts` | Month grid and calendar content by size; download state and format (ADR-0023). |
+| `screenTime.ts` | Active time: daily records in IndexedDB, summary for the widget (ADR-0020). The service worker also uses it. |
+| `previews.ts` | Page previews: read, write, permission (ADR-0004). The service worker also uses it. |
+| `namedays.ts`, `holidays.ts`, `date.ts` | Name days, public holidays, date format. |
+| `favicon.ts`, `url.ts`, `search.ts` | Favicons, URL handling, search. |
+| `i18n/` | UI text in Slovak and English, language from the browser, `intlLocale` for date and number format (ADR-0021). |
 
-## Komponenty v `src/newtab/components/`
+## Components in `src/newtab/components/`
 
-| Priečinok | Obsah |
+| Folder | Content |
 |---|---|
-| `groups/` | Skupina, dlaždice, modal priečinka. |
-| `widgets/` | Widgety a `registry.ts` (zoznam dostupných widgetov). |
-| `settings/` | Panel nastavení so záložkami, časti nastavení (`Section`), prepínač (`Toggle`), posuvník (`Slider`), výber priečinka, pozadie, záloha. |
-| `ui/` | Spoločné prvky: Dialog, Panel, ContextMenu, Toasts, ConfirmDialog. |
+| `groups/` | Group, tiles, folder modal. |
+| `widgets/` | Widgets and `registry.ts` (list of available widgets). |
+| `settings/` | Settings panel with tabs, settings sections (`Section`), switch (`Toggle`), slider (`Slider`), folder picker, background, backup. |
+| `ui/` | Shared elements: Dialog, Panel, ContextMenu, Toasts, ConfirmDialog. |
 
-## Úložiská
+## Storage
 
-| Dáta | Úložisko | Dôvod |
+| Data | Storage | Reason |
 |---|---|---|
-| Bookmarky a priečinky | Chrome bookmarks | Jediný zdroj pravdy (ADR-0003). |
-| Nastavenia, pripnuté skupiny, grid, úlohy | `chrome.storage.local` alebo `sync` | Malé dáta. Prístup len cez `lib/storage.ts`. |
-| Cache počasia a kurzov | `chrome.storage.local` (`cache:*`) | Dáta zariadenia, nesynchronizujú sa. |
-| Príznak sync, mapa `groupFolderIds` | `chrome.storage.local` | Dáta zariadenia (ADR-0009). |
-| Pozadie, náhľady | IndexedDB | Veľké binárne dáta, `unlimitedStorage`. |
-| Aktívny čas po dňoch | IndexedDB (`screenTime`) | Zápis každú minútu, 90 dní (ADR-0020). |
-| Otvorený úsek merania | `chrome.storage.session` | Prežije ukončenie service workera (ADR-0020). |
+| Bookmarks and folders | Chrome bookmarks | The single source of truth (ADR-0003). |
+| Settings, pinned groups, grid, tasks | `chrome.storage.local` or `sync` | Small data. Access only through `lib/storage.ts`. |
+| Weather and exchange rate cache | `chrome.storage.local` (`cache:*`) | Device data, it does not sync. |
+| Sync flag, `groupFolderIds` map | `chrome.storage.local` | Device data (ADR-0009). |
+| Background, previews | IndexedDB | Large binary data, `unlimitedStorage`. |
+| Active time by day | IndexedDB (`screenTime`) | A write every minute, 90 days (ADR-0020). |
+| Open measurement segment | `chrome.storage.session` | It survives when the service worker stops (ADR-0020). |
 
-## Tok dát pri otvorení novej karty
+## Data flow when a new tab opens
 
 ```
-Chrome otvorí novú kartu
+Chrome opens a new tab
   → newtab/index.html → main.ts → App.svelte
-  → lib/storage.ts: načíta pripnuté skupiny
-  → lib/bookmarks.ts: načíta obsah priečinkov
-  → vykreslenie (bez čakania na sieť)
-  → potom: náhľady z IndexedDB, sieťové widgety
+  → lib/storage.ts: loads the pinned groups
+  → lib/bookmarks.ts: loads the folder content
+  → render (no wait for the network)
+  → then: previews from IndexedDB, network widgets
 ```
 
 ## Monorepo
-Každá služba je samostatný npm workspace v `src/<názov>/` (ADR-0001).
+Each service is a separate npm workspace in `src/<name>/` (ADR-0001).
 
-## Skripty v `src/newtab-dashboard/scripts/`
+## Scripts in `src/newtab-dashboard/scripts/`
 
-| Skript | Úloha |
+| Script | Task |
 |---|---|
-| `generate-icons.mjs` | Vygeneruje ikony do `public/icons/` (`npm run icons`). Bez závislostí. |
-| `package.mjs` | Zabalí `dist/` do `release/newtab-dashboard-<verzia>.zip` (`npm run package`). Potrebuje príkaz `zip`. |
+| `generate-icons.mjs` | Generates the icons into `public/icons/` (`npm run icons`). No dependencies. |
+| `package.mjs` | Packs `dist/` into `release/newtab-dashboard-<version>.zip` (`npm run package`). It needs the `zip` command. |

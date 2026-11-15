@@ -1,22 +1,22 @@
 # ADR-0002: Vite + Svelte 5 + TypeScript + CRXJS
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Nová karta sa otvára veľmi často. UI musí štartovať rýchlo a bundle musí byť malý. Chrome API potrebujú presné typy.
+## Context
+The new tab opens very often. The UI must start fast and the bundle must be small. The Chrome APIs need exact types.
 
-## Rozhodnutie
-- **Vite 8:** vývoj a build.
-- **CRXJS (`@crxjs/vite-plugin` 3):** z `manifest.config.ts` vytvorí extension, v dev režime obnovuje extension automaticky.
-- **Svelte 5 (runes):** kompilovaný UI framework bez runtime knižnice.
-- **TypeScript 6:** typová kontrola, `@types/chrome`.
-- **Vitest:** unit testy.
+## Decision
+- **Vite 8:** development and build.
+- **CRXJS (`@crxjs/vite-plugin` 3):** creates the extension from `manifest.config.ts` and reloads the extension automatically in dev mode.
+- **Svelte 5 (runes):** a compiled UI framework without a runtime library.
+- **TypeScript 6:** type checking, `@types/chrome`.
+- **Vitest:** unit tests.
 
-## Zvážené možnosti
-- React: väčší ekosystém, ale väčší bundle a viac boilerplate.
-- Vanilla TS + Lit: malé, ale pomalší vývoj UI.
-- TypeScript 7: `svelte-check` ho zatiaľ nepodporuje.
+## Considered options
+- React: a larger ecosystem, but a larger bundle and more boilerplate.
+- Vanilla TS + Lit: small, but slower UI development.
+- TypeScript 7: `svelte-check` does not support it yet.
 
-## Dôsledky
-UI kód používa runes (`$state`, `$derived`). Prechod na TypeScript 7 je možný, keď ho podporí `svelte-check`.
+## Consequences
+UI code uses runes (`$state`, `$derived`). We can move to TypeScript 7 when `svelte-check` supports it.

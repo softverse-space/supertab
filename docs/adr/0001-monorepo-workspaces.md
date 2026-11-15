@@ -1,17 +1,17 @@
-# ADR-0001: Monorepo s npm workspaces v `src/`
+# ADR-0001: Monorepo with npm workspaces in `src/`
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Teraz vzniká jedna extension. Neskôr môže pribudnúť ďalšia extension alebo služba (napr. backend pre sync).
+## Context
+Now we build one extension. Later we can add another extension or service (for example, a backend for sync).
 
-## Rozhodnutie
-Repozitár je monorepo. Každá služba je priečinok `src/<názov>/` s vlastným `package.json`. Root `package.json` ich spája cez npm workspaces (`src/*`). Spoločná dokumentácia je v `docs/`.
+## Decision
+The repository is a monorepo. Each service is a folder `src/<name>/` with its own `package.json`. The root `package.json` connects them through npm workspaces (`src/*`). Shared documentation is in `docs/`.
 
-## Zvážené možnosti
-- Jeden projekt v koreni: jednoduchšie teraz, ťažké rozšírenie neskôr.
-- pnpm/Turborepo: silnejšie nástroje, ale zbytočné pre jednu službu.
+## Considered options
+- One project in the root: simpler now, hard to extend later.
+- pnpm/Turborepo: stronger tools, but not necessary for one service.
 
-## Dôsledky
-Príkazy v koreni bežia pre všetky služby (`npm run build`). Pri raste počtu služieb môžeme prejsť na pnpm alebo Turborepo novým ADR.
+## Consequences
+Commands in the root run for all services (`npm run build`). When the number of services grows, we can move to pnpm or Turborepo with a new ADR.
