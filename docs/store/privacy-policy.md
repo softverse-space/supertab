@@ -2,7 +2,7 @@
 
 Effective from: 2026-11-11
 
-> The public version is in `src/website/public/privacy/` (EN) and `src/website/public/sk/privacy/` (SK), URL `https://supertab.softverse.space/privacy/` (ADR-0027). Make each text change in all 3 places. Put the contact address in place of `CONTACT_EMAIL`.
+> The public version is in `src/website/public/privacy/` (EN) and `src/website/public/sk/privacy/` (SK), URL `https://supertab.softverse.space/privacy/` (ADR-0027). Make each text change in all 3 places.
 
 ## Data the extension uses
 
@@ -46,3 +46,7 @@ The justification for each permission is in [listing.md](listing.md).
 - Previews: Settings › Features › Page previews › Delete all.
 - Active time: Time online widget › trash icon.
 - All data of the extension: uninstall the extension.
+
+## Contact
+
+Questions about privacy: info@softverse.sk

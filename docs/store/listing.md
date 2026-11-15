@@ -149,5 +149,5 @@ In the "Data usage" form, select **Web history**: the Time online widget stores 
 5. Upload `src/newtab-dashboard/release/newtab-dashboard-<version>.zip` to the Developer Dashboard.
 6. Fill in the form from this document: the EN description first. Then add the SK language with its description and images.
 7. Enter the privacy policy URL in the form: `https://supertab.softverse.space/privacy/` (SK: `/sk/privacy/`). The `website.yml` workflow deploys the page (ADR-0027).
-8. Add the contact e-mail and the website `https://supertab.softverse.space`.
+8. Add the contact e-mail `info@softverse.sk` and the website `https://supertab.softverse.space`.
 9. Submit for review. The review usually takes a few days. The optional permissions `<all_urls>` and `history` can make it longer.

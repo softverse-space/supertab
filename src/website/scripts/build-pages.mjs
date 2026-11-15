@@ -535,7 +535,7 @@ function page(t) {
         <span>${t.footer.by}</span>
         <nav aria-label="Footer">
           <a href="${t.privacyUrl}">${t.footer.privacy}</a>
-          <a href="mailto:CONTACT_EMAIL">${t.footer.contact}</a>
+          <a href="mailto:info@softverse.sk">${t.footer.contact}</a>
           <a href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${t.other.label}</a>
         </nav>
       </div>
