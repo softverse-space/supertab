@@ -2,7 +2,7 @@
 
 Platné od: 2026-11-11
 
-> Pred zverejnením v Chrome Web Store doplňte kontakt na autora a zverejnite tento text na verejnej URL. Ak bude záznam v obchode v angličtine, pridajte anglický preklad.
+> Verejná verzia je v `src/website/public/privacy/` (EN) a `src/website/public/sk/privacy/` (SK), URL `https://supertab.softverse.space/privacy/` (ADR-0027). Zmenu textu urobte na všetkých 3 miestach. Kontakt doplňte namiesto `CONTACT_EMAIL`.
 
 ## Aké dáta extension používa
 

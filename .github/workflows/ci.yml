@@ -1,0 +1,39 @@
+# Checks, tests and builds the extension (ADR-0027).
+# On main it also packages the zip for the Chrome Web Store as an artifact.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Package for the Chrome Web Store
+        if: github.ref == 'refs/heads/main'
+        run: node src/newtab-dashboard/scripts/package.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: newtab-dashboard-zip
+          path: src/newtab-dashboard/release/*.zip
+          retention-days: 30

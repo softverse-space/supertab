@@ -30,3 +30,4 @@ Nové ADR vytvorte podľa [šablóny](0000-template.md). Prijaté ADR nemeňte. 
 | [0024](0024-settings-backup-and-tabs.md) | Záloha nastavení do súboru a záložky v nastaveniach | Prijaté |
 | [0025](0025-header-layouts.md) | Rozloženie hlavičky a widgety Hodiny a Vyhľadávanie | Prijaté |
 | [0026](0026-store-assets-script.md) | Obrázky pre Chrome Web Store zo skriptu | Prijaté |
+| [0027](0027-github-actions-and-website.md) | GitHub, GitHub Actions a stránka na Azure Static Web Apps | Prijaté |

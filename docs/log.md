@@ -2,6 +2,7 @@
 
 Jeden riadok na zmenu. Najnovšie hore. Formát: `RRRR-MM-DD | stránka | čo a prečo`.
 
+- 2026-11-15 | ADR-0027, CLAUDE.md, store/, README | Repozitár na GitHube, CI cez GitHub Actions a stránka `supertab.softverse.space` so zásadami ochrany súkromia, ktoré Chrome Web Store chce na verejnej URL.
 - 2026-11-13 | ADR-0026, store/listing, store/monetization, index | Podklady do obchodu: popis EN a SK, obrázky zo skriptu s ukážkovými dátami, podmienky pre platenú verziu.
 - 2026-11-13 | ADR-0025, spec F5 F6 F8 F9, glossary | Rozloženie hlavičky: Vľavo hore, V strede, Jeden riadok alebo Vlastné (hodiny a vyhľadávanie ako widgety). Top Sites len ako ikony v 1 riadku, v dlaždici ako bookmark v zobrazení Ikony. Panely začínajú vyššie.
 - 2026-11-12 | ADR-0024, spec F7 F10 F12 F13, architecture, glossary, store/privacy-policy | Export a import zálohy do JSON, aby používateľ preniesol rovnaký setup. Nastavenia v 4 záložkách, lebo dlhý zoznam bol neprehľadný.

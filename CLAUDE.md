@@ -13,6 +13,8 @@ Monorepo pre osobný dashboard v Chrome. Prvá služba je Chrome extension `src/
 | `docs/` | LLM wiki: znalostná báza projektu. Začnite v `docs/index.md`. |
 | `src/<služba>/` | Jedna samostatná služba alebo extension. Každá má vlastný `package.json` a `README.md`. |
 | `src/newtab-dashboard/` | Chrome extension (MV3): Vite + Svelte 5 + TypeScript + CRXJS. |
+| `src/website/` | Statická stránka `supertab.softverse.space`: úvod a zásady ochrany súkromia (ADR-0027). |
+| `.github/workflows/` | CI (`ci.yml`) a nasadenie stránky (`website.yml`). |
 
 Novú extension alebo službu pridajte ako nový priečinok `src/<názov>/`. Root `package.json` ju nájde cez npm workspaces (`src/*`).
 
@@ -72,3 +74,5 @@ Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava k
 
 - Vetvy: `feature/<krátky-popis>`, `fix/<krátky-popis>`.
 - Commit správy v angličtine, v imperatíve: `Add pinned group modal`.
+- Remote: súkromný `softverse-space/supertab` na GitHube. Zmeny do `main` dávajte cez PR. CI musí prejsť (ADR-0027).
+- Zmenu zásad ochrany súkromia urobte v `docs/store/privacy-policy.md` aj v `src/website/public/` (EN a SK).

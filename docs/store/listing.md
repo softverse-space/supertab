@@ -148,6 +148,6 @@ Vo formulári „Data usage“ označte **Web history**: widget Čas na webe ukl
 4. Skontrolujte obrázky v `src/newtab-dashboard/release/store/`.
 5. Nahrajte `src/newtab-dashboard/release/newtab-dashboard-<verzia>.zip` do Developer Dashboard.
 6. Vyplňte formulár podľa tohto dokumentu: popis EN, potom pridajte jazyk SK s jeho popisom a obrázkami.
-7. Zverejnite privacy policy na verejnej URL (EN aj SK) a vložte odkaz do formulára.
-8. Doplňte kontaktný e-mail a webovú stránku (napr. Softverse).
+7. Do formulára vložte URL zásad ochrany súkromia: `https://supertab.softverse.space/privacy/` (SK: `/sk/privacy/`). Stránku nasadí workflow `website.yml` (ADR-0027).
+8. Doplňte kontaktný e-mail a webovú stránku `https://supertab.softverse.space`.
 9. Odošlite na kontrolu. Kontrola trvá zvyčajne niekoľko dní. Voliteľné oprávnenia `<all_urls>` a `history` ju môžu predĺžiť.
