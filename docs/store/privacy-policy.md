@@ -1,48 +1,48 @@
-# Zásady ochrany súkromia: SuperTab Dashboard
+# Privacy policy: SuperTab Dashboard
 
-Platné od: 2026-11-11
+Effective from: 2026-11-11
 
-> Verejná verzia je v `src/website/public/privacy/` (EN) a `src/website/public/sk/privacy/` (SK), URL `https://supertab.softverse.space/privacy/` (ADR-0027). Zmenu textu urobte na všetkých 3 miestach. Kontakt doplňte namiesto `CONTACT_EMAIL`.
+> The public version is in `src/website/public/privacy/` (EN) and `src/website/public/sk/privacy/` (SK), URL `https://supertab.softverse.space/privacy/` (ADR-0027). Make each text change in all 3 places. Put the contact address in place of `CONTACT_EMAIL`.
 
-## Aké dáta extension používa
+## Data the extension uses
 
-| Dáta | Kde sú uložené | Komu sa posielajú |
+| Data | Where it is stored | Who receives it |
 |---|---|---|
-| Bookmarky | Bookmarky Chrome. Extension ich číta a mení len na pokyn používateľa. | Nikomu. Synchronizuje ich Chrome podľa nastavení účtu. |
-| Najnavštevovanejšie stránky (Top Sites) | Len sa zobrazia. Extension ich neukladá. | Nikomu. |
-| História prehliadania (názov, adresa, čas, počet návštev) | Len sa prečíta pri hľadaní v palete, ak to používateľ povolí. Extension ju neukladá. | Nikomu. |
-| Aktívny čas na stránkach (názov hostiteľa, sekundy po dňoch a hodinách) | IndexedDB v prehliadači, 90 dní. Len ak je widget Čas na webe na dashboarde a používateľ povolí `tabs`. Extension neukladá celé URL ani názvy stránok. | Nikomu. |
-| Nedávno zatvorené karty | Len sa zobrazia. Extension ich neukladá. | Nikomu. |
-| Stiahnuté súbory (názov súboru, veľkosť, zdroj, čas) | Len sa zobrazia, ak to používateľ povolí. Extension ich neukladá. | Nikomu. |
-| Náhľady stránok (screenshoty, og:image) | IndexedDB v prehliadači. | Nikomu. Pri zapnutých náhľadoch extension stiahne HTML stránok z bookmarkov a ich obrázok `og:image`, bez cookies. |
-| Nastavenia, rozloženie, úlohy | `chrome.storage` v prehliadači. Pri zapnutej synchronizácii aj v účte Chrome. | Google (synchronizácia Chrome), len ak ju používateľ zapne. |
-| Vlastný obrázok pozadia | IndexedDB v prehliadači. | Nikomu. |
-| Záloha nastavení (súbor JSON) | Súbor v priečinku Stiahnuté súbory. Vznikne len, keď používateľ klikne na Export. | Nikomu. Súbor spravuje používateľ. |
-| Mesto pre počasie | `chrome.storage`. | Open-Meteo (súradnice mesta a vyhľadávaný názov mesta). |
-| Vlastná URL obrázka pozadia | URL v `chrome.storage`. | Server na tejto URL: prehliadač z neho stiahne obrázok pri každej novej karte. |
-| Fotky na pozadie | Vybraná fotka v IndexedDB. | Unsplash (`images.unsplash.com`): stiahnutie náhľadov galérie a vybranej fotky, bez dát používateľa. |
-| Kurzy mien | Cache v `chrome.storage`. | Frankfurter API (len požiadavka na kurzy, bez dát používateľa). |
-| Vyhľadávaný výraz | Neukladá sa. | Predvolený vyhľadávač používateľa alebo YouTube, až keď používateľ odošle vyhľadávanie. |
+| Bookmarks | Chrome bookmarks. The extension reads and changes them only when you tell it to. | Nobody. Chrome syncs them by your account settings. |
+| Most visited sites (Top Sites) | Only shown. Not stored. | Nobody. |
+| Browsing history (title, address, time, visit count) | Read only for search in the palette, if you allow it. Not stored. | Nobody. |
+| Active time on sites (host name, seconds per day and hour) | IndexedDB in the browser, 90 days. Only when the Time online widget is on the dashboard and you allow `tabs`. Full URLs and page titles are not stored. | Nobody. |
+| Recently closed tabs | Only shown. Not stored. | Nobody. |
+| Downloads (file name, size, source, time) | Only shown, if you allow it. Not stored. | Nobody. |
+| Page previews (screenshots, og:image) | IndexedDB in the browser. | Nobody. With previews on, the extension downloads the HTML of bookmarked pages and their `og:image`, without cookies. |
+| Settings, layout, tasks | `chrome.storage` in the browser. With sync on, also in your Chrome account. | Google (Chrome sync), only if you turn sync on. |
+| Your own background image | IndexedDB in the browser. | Nobody. |
+| Settings backup (JSON file) | A file in your Downloads folder. It is created only when you click Export. | Nobody. You manage the file. |
+| City for the weather | `chrome.storage`. | Open-Meteo (city coordinates and the searched city name). |
+| Your own background image URL | URL in `chrome.storage`. | The server at this URL: the browser downloads the image on every new tab. |
+| Background photos | The selected photo in IndexedDB. | Unsplash (`images.unsplash.com`): gallery thumbnails and the selected photo, without user data. |
+| Exchange rates | Cache in `chrome.storage`. | Frankfurter API (only the request for rates, without user data). |
+| Search text | Not stored. | Your default search engine or YouTube, only when you send the search. |
 
-## Anonymné okno
-Extension v anonymnom okne nerobí screenshoty a nemeria aktívny čas, ani keď ju tam používateľ povolí.
+## Incognito window
+In an incognito window the extension does not take screenshots and does not measure active time, even when you allow it there.
 
-## Hľadanie na stránkach
-Po stlačení ⌘K extension vloží do aktuálnej stránky okno hľadania. Obsah stránky nečíta a neukladá.
+## Search on pages
+When you press ⌘K, the extension puts a search window into the current page. It does not read or store the content of the page.
 
-## Čo extension nerobí
+## What the extension does not do
 
-- Nepredáva ani nezdieľa dáta s tretími stranami okrem služieb v tabuľke.
-- Nepoužíva analytiku, reklamu ani sledovanie.
-- Nenačítava vzdialený kód.
-- Neposiela históriu, bookmarky ani screenshoty na žiadny server.
+- It does not sell or share data with third parties, except the services in the table.
+- It does not use analytics, ads or tracking.
+- It does not load remote code.
+- It does not send history, bookmarks or screenshots to any server.
 
-## Oprávnenia
+## Permissions
 
-Zdôvodnenie každého oprávnenia je v [listing.md](listing.md).
+The justification for each permission is in [listing.md](listing.md).
 
-## Vymazanie dát
+## Deleting data
 
-- Náhľady: Nastavenia › Funkcie › Náhľady stránok › Vymazať všetky.
-- Aktívny čas: widget Čas na webe › ikona koša.
-- Všetky dáta extension: odinštalovanie extension.
+- Previews: Settings › Features › Page previews › Delete all.
+- Active time: Time online widget › trash icon.
+- All data of the extension: uninstall the extension.

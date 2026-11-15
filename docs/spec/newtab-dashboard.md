@@ -1,189 +1,189 @@
-# Špecifikácia: SuperTab Dashboard
+# Specification: SuperTab Dashboard
 
-- **Stav:** fázy 1 až 5 hotové, verzia 1.0.0 pripravená na zverejnenie v Chrome Web Store (ADR-0022). Vyžaduje Chrome 130 alebo novší.
-- **Služba:** `src/newtab-dashboard`
-- **Posledná zmena:** 2026-11-11
+- **Status:** phases 1 to 5 done, version 1.0.0 ready for publication in the Chrome Web Store (ADR-0022). It requires Chrome 130 or later.
+- **Service:** `src/newtab-dashboard`
+- **Last change:** 2026-11-11
 
-## Cieľ
+## Goal
 
-Extension nahradí stránku novej karty Chrome osobným dashboardom. Dashboard ukazuje hlavne pripnuté skupiny bookmarkov s náhľadmi stránok. Vizuálny štýl: tmavé pozadie s fotografiou a panely s efektom „glass“ (rozmazané pozadie).
+The extension replaces the Chrome new tab page with a personal dashboard. The dashboard mainly shows pinned bookmark groups with page previews. Visual style: a dark background with a photo and panels with a "glass" effect (blurred background).
 
-## Rozsah
+## Scope
 
-### F1: Pripnuté skupiny bookmarkov
-1. Používateľ si v nastaveniach vyberie priečinok zo stromu bookmarkov a pripne ho.
-2. Pripnúť sa dá ľubovoľný priečinok v ľubovoľnej hĺbke, aj samostatný podpriečinok.
-3. Extension nepripne nič automaticky.
-4. Každý pripnutý priečinok je jedna skupina na gride.
-5. Skupina ukazuje priame odkazy priečinka ako dlaždice s náhľadom.
-6. Podpriečinok sa v skupine zobrazí ako dlaždica podpriečinka (ikona priečinka a počet položiek).
-7. Klik na dlaždicu podpriečinka otvorí modal priečinka.
-8. Modal priečinka ukazuje obsah podpriečinka. Ďalší podpriečinok sa otvorí v tom istom modale.
-9. Modal má navigáciu (breadcrumb), napr. `Práca › Klienti › Softec`.
-10. Modal má tlačidlo „Pripnúť ako skupinu“.
-11. Odopnutie skupiny ju odstráni z dashboardu. Bookmarky zostanú.
-12. Skupina má zobrazenie: karty s náhľadom, ikony alebo zoznam (menu skupiny). Modal priečinka má vlastný prepínač.
-13. Názvy sa zobrazujú skrátené: bez „Domov“/„Home“ a bez názvu webu na konci. Plný názov je v tooltipe (ADR-0012).
-14. „Otvoriť ako skupinu kariet“ otvorí odkazy priečinka ako skupinu kariet Chrome s názvom priečinka.
-15. Paleta hľadá vo všetkých bookmarkoch a voliteľne aj v histórii prehliadania za 90 dní (názov a adresa, ADR-0014). Výsledky sú v sekciách Bookmarky a História. Enter otvorí stránku, ⌘Enter na novej karte, priečinok sa otvorí v modale.
-16. Paleta sa otvára globálnou skratkou ⌘K (Windows: Ctrl+K) na ktorejkoľvek stránke v strede okna s rozmazaným pozadím (ADR-0015). Na stránkach `chrome://` a vo Web Store ako popup pri ikone extension. Na dashboarde sa otvorí v stránke. Pri prázdnom poli ukáže naposledy pridané bookmarky a nedávno navštívené stránky.
-18. Posledný riadok palety je **Web**, ako adresný riadok Chrome: text, ktorý vyzerá ako adresa (`slovensko.sk`), sa otvorí na novej karte, iný text sa vyhľadá v predvolenom vyhľadávači na novej karte. Ak bookmarky ani história nič nenájdu, je to jediný riadok a Enter ho hneď spustí. Na dashboarde funguje aj `/`. Skratka sa mení v `chrome://extensions/shortcuts` (ADR-0013).
-17. Skupina môže mať vlastnú farbu (menu skupiny › „Farba skupiny…“): 11 farieb alebo bez farby (`GroupItem.color`). Farba tónuje pozadie panela, karty, okraj a zvýraznenie v skupine. Pri názve skupiny je farebná bodka. Farebný panel je o niečo menej priehľadný, aby farba bola vidieť aj na pestrej fotke. Funguje vo svetlom aj tmavom režime.
+### F1: Pinned bookmark groups
+1. In the settings, the user selects a folder from the bookmark tree and pins it.
+2. The user can pin any folder at any depth, also a single subfolder.
+3. The extension does not pin anything automatically.
+4. Each pinned folder is one group on the grid.
+5. A group shows the direct links of the folder as tiles with a preview.
+6. A group shows a subfolder as a subfolder tile (folder icon and number of items).
+7. A click on a subfolder tile opens the folder modal.
+8. The folder modal shows the content of the subfolder. A nested subfolder opens in the same modal.
+9. The modal has navigation (breadcrumb), for example `Work › Clients › Softec`.
+10. The modal has a "Pin as group" button.
+11. Unpinning a group removes it from the dashboard. The bookmarks stay.
+12. A group has a view: cards with a preview, icons or a list (group menu). The folder modal has its own switch.
+13. Names show in a short form: without "Domov"/"Home" and without the site name at the end. The full name is in the tooltip (ADR-0012).
+14. "Open as tab group" opens the folder links as a Chrome tab group with the folder name.
+15. The palette searches all bookmarks and, as an option, the browsing history of the last 90 days (title and address, ADR-0014). The results are in the Bookmarks and History sections. Enter opens the page, ⌘Enter opens it in a new tab, a folder opens in the modal.
+16. The global shortcut ⌘K (Windows: Ctrl+K) opens the palette on any page in the center of the window with a blurred background (ADR-0015). On `chrome://` pages and in the Web Store, it opens as a popup at the extension icon. On the dashboard, it opens in the page. With an empty field, it shows the most recently added bookmarks and recently visited pages.
+18. The last row of the palette is **Web**, like the Chrome address bar: text that looks like an address (`slovensko.sk`) opens in a new tab, other text is searched with the default search engine in a new tab. If bookmarks and history find nothing, it is the only row and Enter runs it immediately. On the dashboard, `/` also works. The user changes the shortcut in `chrome://extensions/shortcuts` (ADR-0013).
+17. A group can have a custom color (group menu › "Group color…"): 11 colors or no color (`GroupItem.color`). The color tints the panel background, cards, border and highlight in the group. A colored dot is next to the group name. A colored panel is slightly less transparent, so that the color is visible also on a colorful photo. It works in light and dark mode.
 
-### F2: Správa bookmarkov
-Všetky zmeny idú priamo do bookmarkov Chrome cez `chrome.bookmarks` (ADR-0003).
+### F2: Bookmark management
+All changes go directly to the Chrome bookmarks through `chrome.bookmarks` (ADR-0003).
 
-| Akcia | Ovládanie | API |
+| Action | Control | API |
 |---|---|---|
-| Pridať odkaz | tlačidlo „+“ v skupine; pridať aktuálnu kartu | `bookmarks.create` |
-| Upraviť názov alebo URL | kontextové menu dlaždice | `bookmarks.update` |
-| Zmeniť poradie | drag & drop v skupine | `bookmarks.move` (index) |
-| Presunúť do inej skupiny | drag & drop medzi skupinami alebo do modalu | `bookmarks.move` (parentId) |
-| Vymazať odkaz | kontextové menu; potom „Vrátiť späť“ 5 s | `bookmarks.remove` |
-| Vymazať podpriečinok | len po potvrdení | `bookmarks.removeTree` |
+| Add a link | "+" button in the group; add the current tab | `bookmarks.create` |
+| Edit the name or URL | tile context menu | `bookmarks.update` |
+| Change the order | drag & drop in the group | `bookmarks.move` (index) |
+| Move to another group | drag & drop between groups or into the modal | `bookmarks.move` (parentId) |
+| Delete a link | context menu; then "Undo" for 5 s | `bookmarks.remove` |
+| Delete a subfolder | only after confirmation | `bookmarks.removeTree` |
 
-Pravidlá pre drag & drop:
-- Čiara vo farbe zvýraznenia ukazuje miesto vloženia.
-- Ľavá (v zozname horná) polovica dlaždice: položka sa vloží **pred** ňu, pravá (dolná) polovica: **za** ňu.
-- Stredná polovica dlaždice podpriečinka: položka sa presunie **do** podpriečinka (na koniec).
-- Pustenie na voľné miesto alebo na hlavičku skupiny: položka sa presunie na koniec priečinka.
-- Ostatné dlaždice sa na nové miesto plynulo posunú.
-- Pustenie odkazu z inej stránky alebo z adresného riadka: vznikne nový bookmark.
-- Priečinok nemožno presunúť do seba ani do svojho podpriečinka. Dashboard ukáže oznam.
+Drag & drop rules:
+- A line in the highlight color shows the drop position.
+- Left half of a tile (top half in a list): the item goes **before** it. Right (bottom) half: the item goes **after** it.
+- Middle half of a subfolder tile: the item moves **into** the subfolder (to the end).
+- Drop on empty space or on the group header: the item moves to the end of the folder.
+- The other tiles move smoothly to their new position.
+- Drop of a link from another page or from the address bar: a new bookmark is created.
+- A folder cannot move into itself or into its own subfolder. The dashboard shows a notification.
 
-Kontextové menu (pravý klik alebo tlačidlo „⋯“):
-- Odkaz: otvoriť na novej karte, upraviť, kopírovať URL, vymazať.
-- Podpriečinok: otvoriť, pripnúť ako skupinu, otvoriť všetky odkazy, premenovať, vymazať.
-- Skupina: pridať odkaz, nový podpriečinok, otvoriť všetky odkazy, upraviť rozloženie, odopnúť.
+Context menu (right click or the "⋯" button):
+- Link: open in a new tab, edit, copy URL, delete.
+- Subfolder: open, pin as group, open all links, rename, delete.
+- Group: add link, new subfolder, open all links, edit layout, unpin.
 
-Vymazanie priečinka nemá „Vrátiť späť“. Dashboard sa preto najprv opýta na potvrdenie.
+Deleting a folder has no "Undo". For this reason, the dashboard asks for confirmation first.
 
-Zmeny mimo dashboardu (správca bookmarkov Chrome) sa prejavia hneď cez udalosti `onCreated`, `onChanged`, `onMoved` a `onRemoved`. Ak používateľ vymaže pripnutý priečinok (aj nadradený priečinok), skupina zmizne a dashboard ukáže oznam. Po premenovaní alebo presune priečinka sa aktualizuje `folderPath`.
+Changes outside the dashboard (the Chrome bookmark manager) show immediately through the `onCreated`, `onChanged`, `onMoved` and `onRemoved` events. If the user deletes a pinned folder (also a parent folder), the group disappears and the dashboard shows a notification. After a rename or move of a folder, `folderPath` updates.
 
 ### F3: Grid
-- Tlačidlo „✎“ zapne režim úprav. Len v ňom sa dajú panely presúvať a meniť ich veľkosť.
-- V režime úprav má každý panel tlačidlo „✕“ (odopnúť skupinu alebo odstrániť widget).
-- Rozloženie sa uloží do nastavení (`DashboardItem.grid`, ADR-0006).
-- Knižnica: `gridstack.js` (ADR-0007).
-- Grid má 14 stĺpcov, šírka obsahu je 1400 px × veľkosť rozhrania (ADR-0017).
-- Hlavička panela je úsporná (cca 32 px), aby sa skupina v zobrazení Ikony s výškou 2 riadky zmestila aj s názvami stránok.
+- The "✎" button turns on edit mode. Only in edit mode can the user move panels and change their size.
+- In edit mode, each panel has a "✕" button (unpin the group or remove the widget).
+- The layout is saved in the settings (`DashboardItem.grid`, ADR-0006).
+- Library: `gridstack.js` (ADR-0007).
+- The grid has 14 columns. The content width is 1400 px × interface size (ADR-0017).
+- The panel header is compact (approx. 32 px), so that a group in the Icons view with a height of 2 rows fits together with the page names.
 
-### F4: Náhľady stránok
-- Používateľ zapne náhľady v nastaveniach. Až vtedy si extension vypýta oprávnenie `<all_urls>`. Pri vypnutí extension oprávnenie vráti.
-- Service worker urobí screenshot, keď sa načíta alebo aktivuje karta so stránkou z bookmarkov alebo z Top Sites (ADR-0004).
-- Screenshot sa urobí 1,5 s po načítaní. Karta musí byť stále aktívna a okno nesmie byť minimalizované.
-- Náhľad má 640×400 px (WebP), zachytí hornú časť stránky a uloží sa do IndexedDB podľa normalizovanej URL.
-- Náhľad starší ako 24 hodín sa pri ďalšej návšteve nahradí novým.
-- Bez náhľadu sa ukáže fallback dlaždica (favicon v ikone).
-- Pred prvou návštevou sa použije `og:image` stránky, ak ho stránka má (HTML bez cookies). Screenshot ho neskôr nahradí (ADR-0012).
-- Prihlasovacia stránka (presmerovanie na inú doménu, login/SSO URL alebo titulok) sa nezachytí.
-- Po 600 ms nad dlaždicou sa ukáže väčší náhľad s URL a dátumom.
-- Kontextové menu odkazu má akciu „Obnoviť náhľad pri ďalšej návšteve“. Nastavenia majú „Vymazať všetky“.
-- Otvorená nová karta dostane správu `preview-updated` a náhľad ukáže hneď.
+### F4: Page previews
+- The user turns on previews in the settings. Only then does the extension request the `<all_urls>` permission. When the user turns previews off, the extension gives the permission back.
+- The service worker takes a screenshot when a tab with a page from bookmarks or from Top Sites loads or becomes active (ADR-0004).
+- The screenshot happens 1.5 s after the page loads. The tab must still be active and the window must not be minimized.
+- A preview is 640×400 px (WebP). It captures the top part of the page. The extension stores it in IndexedDB by the normalized URL.
+- A preview older than 24 hours is replaced with a new one on the next visit.
+- Without a preview, a fallback tile shows (favicon in an icon).
+- Before the first visit, the extension uses the `og:image` of the page if the page has one (HTML without cookies). A screenshot replaces it later (ADR-0012).
+- The extension does not capture a login page (redirect to another domain, login/SSO URL or title).
+- After 600 ms over a tile, a larger preview shows with the URL and date.
+- The link context menu has the "Refresh preview" action (the preview refreshes on the next visit). The settings have "Delete all".
+- An open new tab receives the `preview-updated` message and shows the preview immediately.
 
 ### F5: Top Sites
-- Zdroj: `chrome.topSites`. Ikony: `_favicon` API.
-- Ak Chrome favicon nevráti (chyba požiadavky), všade sa ukáže farebný štvorček s prvým písmenom domény (`Favicon.svelte`), nie nefunkčný obrázok.
-- Zobrazenie bez rámu, priamo na pozadí, vycentrované. Len ikony bez názvu, v rovnakej dlaždici ako bookmark v zobrazení Ikony. Názov a URL sú v tooltipe.
-- Predvolená výška widgetu je 1 riadok gridu. Widget môže mať 1 riadok, ostatné panely min. 2 (ADR-0025).
+- Source: `chrome.topSites`. Icons: `_favicon` API.
+- If Chrome does not return a favicon (request error), a colored square with the first letter of the domain shows everywhere (`Favicon.svelte`), not a broken image.
+- Display without a frame, directly on the background, centered. Only icons without a name, in the same tile as a bookmark in the Icons view. The name and URL are in the tooltip.
+- The default widget height is 1 grid row. This widget can have 1 row, other panels have min. 2 (ADR-0025).
 
-### F6: Vyhľadávanie
-- Poloha poľa závisí od rozloženia hlavičky (F8, ADR-0025). Pole je vstup do palety (ADR-0018). Klik nastaví kurzor, prvý napísaný znak plynulo zmení pole na paletu s týmto textom. Esc ju vráti späť do poľa.
-- Sekcia Web v palete: „Hľadať na webe“ (`chrome.search.query`, predvolený vyhľadávač), „Hľadať na YouTube“, pre adresu „Otvoriť adresu“ (`github.com`, `localhost:5173`). Všetko na novej karte.
+### F6: Search
+- The position of the field depends on the header layout (F8, ADR-0025). The field is the entry to the palette (ADR-0018). A click sets the cursor. The first typed character smoothly changes the field into the palette with this text. Esc changes it back into the field.
+- Web section in the palette: "Search the web" (`chrome.search.query`, default search engine), "Search YouTube", and for an address "Open the address" (`github.com`, `localhost:5173`). All in a new tab.
 
-### F7: Pozadie a vzhľad
-- Režim: podľa systému, svetlý, tmavý (Nastavenia › Vzhľad › Režim a farba, ADR-0010). Platí pre panely, karty, nastavenia aj dialógy.
-- Farba: podľa pozadia (predvolene), neutrálna alebo 8 predvolieb ako v „Customize Chrome“ (ADR-0011). Farba tónuje panely a určuje zvýraznenie (accent).
-- Pozadie: 22 fotiek z Unsplash (Príroda, Mesto, Abstraktné), 7 farebných prechodov, vlastný obrázok (IndexedDB, max. 20 MB) alebo URL obrázka (len `https://`).
-- Prekrytie pozadia (0 až 80 %): v tmavom režime stmaví, vo svetlom zosvetlí pozadie.
-- Nastavenia › Vzhľad › Režim a farba › Veľkosť rozhrania (80–115 %, predvolene 90 %) zmenší alebo zväčší celý dashboard aj výšku riadkov gridu (ADR-0017).
-- Nastavenia › Vzhľad › Panely a karty (`Settings.appearance`): rozmazanie panelov (0 až 48 px), sýtosť panelov (0 až 90 %), tieň panelov a kariet (0 až 100 %), zaoblenie panelov (0 až 32 px), zaoblenie kariet (0 až 28 px). Tlačidlo obnoví predvolený vzhľad.
-- Karta odkazu: náhľad hore a pod ním lišta s ikonou a názvom, celé ako jedna zaoblená karta s tieňom. Karta podpriečinka má rovnaký tvar.
-- Scrollbary sú skryté. Ukážu sa, až keď je myš nad oblasťou, ktorá sa posúva.
+### F7: Background and appearance
+- Mode: System, Light, Dark (Settings › Appearance › Mode and color, ADR-0010). It applies to panels, cards, settings and dialogs.
+- Color: from the background (default), neutral or 8 presets as in "Customize Chrome" (ADR-0011). The color tints the panels and sets the highlight (accent).
+- Background: 22 Unsplash photos (Nature, City, Abstract), 7 color gradients, a custom image (IndexedDB, max. 20 MB) or an image URL (`https://` only).
+- Background overlay (0 to 80 %): in dark mode it darkens the background, in light mode it lightens it.
+- Settings › Appearance › Mode and color › Interface size (80–115 %, default 90 %) makes the whole dashboard and the grid row height smaller or larger (ADR-0017).
+- Settings › Appearance › Panels and cards (`Settings.appearance`): panel blur (0 to 48 px), panel opacity (0 to 90 %), panel and card shadow (0 to 100 %), panel corner radius (0 to 32 px), card corner radius (0 to 28 px). A button restores the default appearance.
+- Link card: the preview at the top and below it a bar with the icon and name, all as one rounded card with a shadow. A subfolder card has the same shape.
+- Scrollbars are hidden. They show only when the mouse is over an area that scrolls.
 
-### F8: Dátum, čas a meniny
-- Rozloženie hlavičky (Nastavenia › Vzhľad › Hlavička, ADR-0025):
-  - **Vľavo hore** (predvolené): čas, dátum a meniny vľavo hore, vyhľadávanie hore v strede.
-  - **V strede**: čas a dátum s meninami vedľa seba v strede, vyhľadávanie pod nimi.
-  - **Jeden riadok**: malé hodiny vľavo a vyhľadávanie v jednom riadku s tlačidlami.
-  - **Vlastné**: hodiny a vyhľadávanie sú widgety. Používateľ ich umiestni v režime úprav.
-- V okne užšom ako 1100 px sú hodiny pri „Vľavo hore“ a „Jeden riadok“ vycentrované nad vyhľadávaním.
-- Čas a dátum v jazyku rozhrania (F11). Meniny podľa slovenského kalendára, aj v angličtine.
-- Kalendár menín je statická tabuľka v extension (366 dní, `src/lib/namedays.ts`). **Údaje treba overiť** podľa oficiálneho kalendára.
-- Štátne sviatky a pamätné dni SR (`src/lib/holidays.ts`). Názvy sviatkov sú v jazyku rozhrania. Veľký piatok a Veľkonočný pondelok sa počítajú z dátumu Veľkej noci. Zoznam neurčuje, či je deň voľný.
+### F8: Date, time and name days
+- Header layout (Settings › Appearance › Header, ADR-0025):
+  - **Top left** (default): time, date and name days in the top left, search at the top center.
+  - **Center**: time and date with name days side by side in the center, search below them.
+  - **One line**: a small clock on the left and search in one line with the buttons.
+  - **Custom**: the clock and search are widgets. The user places them in edit mode.
+- In a window narrower than 1100 px, the clock is centered above the search in "Top left" and "One line".
+- Time and date in the UI language (F11). Name days from the Slovak calendar, also in English.
+- The name day calendar is a static table in the extension (366 days, `src/lib/namedays.ts`). **The data must be verified** against the official calendar.
+- Slovak public holidays and memorial days (`src/lib/holidays.ts`). Holiday names are in the UI language. Good Friday and Easter Monday are calculated from the Easter date. The list does not define whether a day is a day off.
 
-### F9: Widgety
-Widgety pridáva používateľ v nastaveniach. Každý widget môže byť na dashboarde najviac raz.
+### F9: Widgets
+The user adds widgets in the settings. Each widget can be on the dashboard at most one time.
 
-| Widget | Zdroj | Poznámka |
+| Widget | Source | Note |
 |---|---|---|
-| Hodiny a dátum | Bez zdroja dát (ADR-0025) | Len v rozložení hlavičky Vlastné. Čas, dátum, meniny, sviatok. Veľkosť podľa panela. Pri výške 1 riadok čas a dátum vedľa seba. |
-| Vyhľadávanie | Paleta (ADR-0018) | Len v rozložení hlavičky Vlastné. Rovnaké pole ako v hlavičke. |
-| Top Sites | `chrome.topSites` | Počet: `settings.topSites.limit` (predvolene 8). |
-| Počasie | Open-Meteo (ADR-0008) | Mesto používateľ vyhľadá vo widgete. Väčší panel ukáže viac: hlavička s krátkou predpoveďou zrážok, hodinová predpoveď, hodnoty (pocitová teplota, vietor, vlhkosť, tlak), dni (dlaždice alebo zoznam 7 dní), dráha slnka a UV index (ADR-0019). Farby podľa počasia. Cache 30 min. |
-| Kurzy mien | Frankfurter / ECB (ADR-0008) | Prevodník medzi všetkými menami ECB a zoznam kurzov voči EUR (`settings.currency.symbols`). Cache 6 h. |
-| Nedávno zatvorené | `chrome.sessions` | Potrebuje voliteľné oprávnenie `tabs`. Widget ho vypýta tlačidlom „Povoliť“. Klik kartu obnoví. |
-| Úlohy | `chrome.storage` (kľúč `todos`) | Pridať, označiť ako hotové, vymazať, vymazať hotové. |
-| Čas na webe | Meranie v service workeri, IndexedDB (ADR-0020) | Aktívny čas po stránkach: Dnes, 7 dní, 30 dní. Celkový čas a zmena oproti predošlému obdobiu, graf po hodinách alebo dňoch (vo vyššom paneli), 8 najdlhších stránok a „Ostatné“. Potrebuje voliteľné oprávnenie `tabs`. Tlačidlo vymaže všetky údaje. Údaje sa uchovávajú 90 dní. |
-| Stiahnuté súbory | `chrome.downloads` (ADR-0023) | 15 posledných sťahovaní bez anonymného okna. Klik súbor otvorí. Akcie: ukázať v priečinku, odstrániť zo zoznamu, pozastaviť, pokračovať, zrušiť. Priebeh sťahovania. Potrebuje voliteľné oprávnenia `downloads` a `downloads.open`. |
-| Kalendár | Bez zdroja dát (ADR-0023) | Mesačný a ročný pohľad, prepínač v hlavičke (`settings.calendar.view`). Šípky, „Dnes“. Väčší panel ukáže čísla týždňov, sviatky mesiaca a viac mesiacov v riadku. Sviatky SR sú vyznačené. Udalosti zatiaľ nie. |
+| Clock and date | No data source (ADR-0025) | Only in the Custom header layout. Time, date, name days, public holiday. Size by panel. At a height of 1 row, time and date side by side. |
+| Search | Palette (ADR-0018) | Only in the Custom header layout. The same field as in the header. |
+| Top Sites | `chrome.topSites` | Count: `settings.topSites.limit` (default 8). |
+| Weather | Open-Meteo (ADR-0008) | The user searches for the city in the widget. A larger panel shows more: a header with a short precipitation forecast, hourly forecast, values (feels-like temperature, wind, humidity, pressure), days (tiles or a list of 7 days), sun path and UV index (ADR-0019). Colors by weather. Cache 30 min. |
+| Exchange rates | Frankfurter / ECB (ADR-0008) | A converter between all ECB currencies and a list of rates against EUR (`settings.currency.symbols`). Cache 6 h. |
+| Recently closed | `chrome.sessions` | Needs the optional `tabs` permission. The widget requests it with the "Allow" button. A click restores the tab. |
+| Tasks | `chrome.storage` (key `todos`) | Add, mark as done, delete, delete done tasks. |
+| Time online | Measurement in the service worker, IndexedDB (ADR-0020) | Active time by site: Today, 7 days, 30 days. Total time and change against the previous period, a chart by hours or days (in a taller panel), the 8 longest sites and "Other". Needs the optional `tabs` permission. A button deletes all data. The data is kept for 90 days. |
+| Downloads | `chrome.downloads` (ADR-0023) | The 15 latest downloads without incognito windows. A click opens the file. Actions: show in folder, remove from the list, pause, resume, cancel. Download progress. Needs the optional `downloads` and `downloads.open` permissions. |
+| Calendar | No data source (ADR-0023) | Month and year view, switch in the header (`settings.calendar.view`). Arrows, "Today". A larger panel shows week numbers, the public holidays of the month and more months in a row. Slovak public holidays are marked. No events yet. |
 
-Predvolený dashboard po inštalácii: Top Sites a Počasie.
+Default dashboard after installation: Top Sites and Weather.
 
-### Neskoršie nápady
-Udalosti z Google Calendar (OAuth cez `chrome.identity`), Bing obrázok dňa, Unsplash.
+### Later ideas
+Google Calendar events (OAuth through `chrome.identity`), Bing image of the day, Unsplash.
 
-## Nefunkčné požiadavky
-- Dashboard sa vykreslí okamžite. Sieťové dáta sa načítajú až po prvom vykreslení.
-- Pri otvorení karty sa panely nesmú posúvať ani rozbaľovať. Grid sa ukáže naraz krátkym prelínaním (180 ms). Pozadie sa prelinie, až keď je obrázok dekódovaný. Animácie gridu sú zapnuté len v režime úprav.
-- Oprávnenia sú minimálne (ADR-0005).
-- Inštalácia: zatiaľ „unpacked“. Kód je pripravený na Chrome Web Store.
-- Synchronizácia medzi zariadeniami je voliteľná (Nastavenia › Dáta › Synchronizácia, ADR-0009).
+## Non-functional requirements
+- The dashboard renders immediately. Network data loads only after the first render.
+- When a tab opens, panels must not move or expand. The grid shows all at once with a short fade-in (180 ms). The background fades in only when the image is decoded. Grid animations are on only in edit mode.
+- Permissions are minimal (ADR-0005).
+- Installation: "unpacked" for now. The code is ready for the Chrome Web Store.
+- Sync between devices is optional (Settings › Data › Sync, ADR-0009).
 
-## Fázy
-1. **MVP:** nová karta, pozadie, hodiny, dátum, meniny, vyhľadávanie, pripnuté skupiny s faviconmi, modal priečinka, Top Sites.
-2. **Grid a správa:** drag a resize skupín, správa bookmarkov (F2), nastavenia.
-3. **Náhľady:** screenshoty, IndexedDB, fallback.
-4. **Widgety:** počasie, nedávno zatvorené karty, kurzy, poznámky.
-5. **Sync a Web Store:** `storage.sync`, ikony, balíček `npm run package`, privacy policy a podklady pre obchod (`docs/store/`). Zverejnenie v obchode urobí používateľ.
+## Phases
+1. **MVP:** new tab, background, clock, date, name days, search, pinned groups with favicons, folder modal, Top Sites.
+2. **Grid and management:** drag and resize of groups, bookmark management (F2), settings.
+3. **Previews:** screenshots, IndexedDB, fallback.
+4. **Widgets:** weather, recently closed tabs, exchange rates, notes.
+5. **Sync and Web Store:** `storage.sync`, icons, `npm run package` package, privacy policy and store materials (`docs/store/`). The user publishes the extension in the store.
 
-### F10: Synchronizácia
-- Prepínač v nastaveniach. Synchronizujú sa skupiny, rozloženie, widgety, pozadie (okrem vlastného obrázka) a úlohy.
-- Pri zapnutí majú prednosť nastavenia, ktoré už sú v účte Chrome (z iného zariadenia).
-- Skupina nájde svoj priečinok na inom zariadení podľa cesty (ADR-0009).
+### F10: Sync
+- A switch in the settings. Groups, layout, widgets, background (except a custom image) and tasks sync.
+- When the user turns sync on, the settings that are already in the Chrome account (from another device) have priority.
+- A group finds its folder on another device by the folder path (ADR-0009).
 
-### F11: Jazyk rozhrania
-1. UI je po slovensky alebo po anglicky (ADR-0021).
-2. Jazyk určuje jazyk prehliadača: slovenčina pre `sk`, angličtina pre každý iný jazyk.
-3. Používateľ jazyk nenastavuje.
-4. Dátum, čas a čísla majú formát podľa jazyka rozhrania.
-5. Popis extension v manifeste a v obchode je v oboch jazykoch (`public/_locales`).
+### F11: UI language
+1. The UI is in Slovak or English (ADR-0021).
+2. The browser language sets the UI language: Slovak for `sk`, English for every other language.
+3. The user does not set the language.
+4. Date, time and numbers have the format of the UI language.
+5. The extension description in the manifest and in the store is in both languages (`public/_locales`).
 
-### F12: Panel nastavení
-1. Panel nastavení má 4 záložky (ADR-0024):
-   - **Obsah:** Skupiny z bookmarkov, Widgety.
-   - **Vzhľad:** Režim a farba (režim, farba, veľkosť rozhrania), Pozadie, Panely a karty. Tlačidlo na konci obnoví predvolený vzhľad.
-   - **Funkcie:** Hľadanie, Náhľady stránok.
-   - **Dáta:** Záloha a obnova, Synchronizácia.
-2. Každá časť záložky je karta s ikonou, názvom a krátkym popisom.
-3. Prepínač s povolením má názov a popis vľavo a prepínač vpravo.
+### F12: Settings panel
+1. The settings panel has 4 settings tabs (ADR-0024):
+   - **Content:** Bookmark groups, Widgets.
+   - **Appearance:** Mode and color (mode, color, interface size), Background, Panels and cards. A button at the end restores the default appearance.
+   - **Features:** Search, Page previews.
+   - **Data:** Backup and restore, Sync.
+2. Each section of a settings tab is a card with an icon, a name and a short description.
+3. A switch for a permission has the name and description on the left and the switch on the right.
 
-### F13: Záloha a obnova
-1. Nastavenia › Dáta › Exportovať do súboru uloží zálohu do priečinka Stiahnuté súbory (ADR-0024).
-2. Záloha je súbor JSON `supertab-dashboard-RRRR-MM-DD.json`.
-3. Záloha obsahuje celé `Settings` (skupiny, rozloženie a veľkosti panelov, widgety a ich nastavenia, vzhľad, pozadie) a úlohy.
-4. Ak je pozadie vlastný obrázok, záloha ho obsahuje ako data URL.
-5. Záloha neobsahuje bookmarky, náhľady, aktívny čas, cache, príznak synchronizácie ani povolenia.
-6. Import zo súboru najprv overí formát. Potom si vypýta potvrdenie a nahradí nastavenia, rozloženie a úlohy.
-7. Skupina nájde svoj priečinok podľa cesty. Ak priečinok neexistuje, skupina zostane a ukáže, že priečinok chýba. Oznam ukáže počet takých skupín.
-8. Povolenia (história, náhľady, karty, stiahnuté súbory) import nezapne. Používateľ ich zapne znova.
+### F13: Backup and restore
+1. Settings › Data › Export to file saves the backup to the Downloads folder (ADR-0024).
+2. The backup is a JSON file `supertab-dashboard-YYYY-MM-DD.json`.
+3. The backup contains all of `Settings` (groups, layout and panel sizes, widgets and their settings, appearance, background) and the tasks.
+4. If the background is a custom image, the backup contains it as a data URL.
+5. The backup does not contain bookmarks, previews, active time, cache, the sync flag or permissions.
+6. Import from a file first validates the format. Then it asks for confirmation and replaces the settings, layout and tasks.
+7. A group finds its folder by the folder path. If the folder does not exist, the group stays and shows that the folder is missing. A notification shows the number of such groups.
+8. Import does not turn on permissions (history, previews, tabs, downloads). The user turns them on again.
 
-## Otvorené otázky
-- Overenie kalendára menín podľa oficiálneho zdroja.
-- Rôzny jazyk Chrome na zariadeniach mení názvy najvyšších priečinkov a sync ich podľa cesty nenájde (ADR-0009).
-- Správanie vnorených podpriečinkov pri drag & drop do modalu.
+## Open questions
+- Verification of the name day calendar against an official source.
+- A different Chrome language on different devices changes the names of the top-level folders, and sync does not find them by the folder path (ADR-0009).
+- Behavior of nested subfolders during drag & drop into the modal.
 
-## Známe obmedzenia Chrome
-- Po otvorení novej karty má fokus adresný riadok, nie vyhľadávacie pole dashboardu.
-- Pri inštalácii sa Chrome raz opýta, či ponechať zmenu novej karty.
-- Novú kartu môže prepísať len jedna extension.
+## Known Chrome limitations
+- After a new tab opens, the address bar has the focus, not the dashboard search field.
+- During installation, Chrome asks one time whether to keep the new tab change.
+- Only one extension can override the new tab.

@@ -1,17 +1,17 @@
-# ADR-0005: Pripravenosť na Chrome Web Store
+# ADR-0005: Chrome Web Store readiness
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Teraz stačí inštalácia „unpacked“. Neskôr môže extension ísť do Chrome Web Store.
+## Context
+Now an "unpacked" installation is enough. Later the extension can go to the Chrome Web Store.
 
-## Rozhodnutie
-Od začiatku dodržiavame pravidlá Web Store:
-- Manifest V3, žiadny vzdialene načítaný kód.
-- Minimálne oprávnenia. `<all_urls>` (náhľady) a `tabs` (nedávno zatvorené karty) sú voliteľné. Extension ich vypýta za behu po akcii používateľa.
-- Vyhľadávanie Google cez `chrome.search` (rešpektuje predvolený vyhľadávač).
-- Jeden jasný účel: dashboard novej karty.
+## Decision
+We follow the Web Store rules from the start:
+- Manifest V3, no remotely loaded code.
+- Minimal permissions. `<all_urls>` (previews) and `tabs` (recently closed tabs) are optional. The extension requests them at runtime after a user action.
+- Google search through `chrome.search` (respects the default search engine).
+- One clear purpose: a new tab dashboard.
 
-## Dôsledky
-Pred zverejnením treba doplniť ikony (16, 48, 128 px), privacy policy, popis a screenshoty do obchodu. Vývojársky účet stojí jednorazovo 5 USD.
+## Consequences
+Before publication, add icons (16, 48, 128 px), a privacy policy, a description and screenshots for the store. The developer account costs a one-time fee of 5 USD.

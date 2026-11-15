@@ -1,22 +1,22 @@
-# ADR-0006: Model nastavení a jednotný grid
+# ADR-0006: Settings model and a single grid
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Na dashboarde sú skupiny bookmarkov aj widgety (Top Sites, počasie…). Používateľ chce meniť ich polohu a veľkosť na jednom gride.
+## Context
+The dashboard has bookmark groups and widgets (Top Sites, weather…). The user wants to change their position and size on one grid.
 
-## Rozhodnutie
-- Nastavenia sú jeden objekt `Settings` (`src/lib/settings.ts`).
-- Skupiny aj widgety sú položky v jednom zozname `items`. Položka má `kind: 'group' | 'widget'` a polohu `grid: { x, y, w, h }`.
-- Grid má 12 stĺpcov, riadok má 80 px.
-- Skupina ukladá `folderId` a `folderPath` (pole názvov priečinkov od najvyššej úrovne).
-- `migrateSettings()` doplní predvolené hodnoty a vyhodí neplatné položky. Pri zmene modelu treba zvýšiť `version` a doplniť migráciu.
-- UI zapisuje nastavenia cez `settings.update()` s oneskorením 400 ms. `storage.sync` má limit zápisov.
-- Zmeny z iných kariet prichádzajú cez `chrome.storage.onChanged`.
+## Decision
+- Settings are one `Settings` object (`src/lib/settings.ts`).
+- Groups and widgets are items in one `items` list. An item has `kind: 'group' | 'widget'` and a position `grid: { x, y, w, h }`.
+- The grid has 12 columns. A row is 80 px.
+- A group stores `folderId` and `folderPath` (an array of folder names from the top level).
+- `migrateSettings()` adds default values and removes invalid items. When the model changes, increase `version` and add a migration.
+- The UI writes settings through `settings.update()` with a 400 ms delay. `storage.sync` has a write limit.
+- Changes from other tabs come through `chrome.storage.onChanged`.
 
-## Zvážené možnosti
-- Oddelené zoznamy pre skupiny a widgety: zložitejší grid, dve miesta pre polohu.
+## Considered options
+- Separate lists for groups and widgets: a more complex grid, two places for the position.
 
-## Dôsledky
-Nový widget = nový `WidgetType`, záznam vo `WIDGET_DEFAULTS` a komponent v `widgets/registry.ts`.
+## Consequences
+A new widget = a new `WidgetType`, an entry in `WIDGET_DEFAULTS` and a component in `widgets/registry.ts`.

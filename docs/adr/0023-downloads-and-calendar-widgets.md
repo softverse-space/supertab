@@ -1,43 +1,43 @@
-# ADR-0023: Widgety Stiahnuté súbory a Kalendár
+# ADR-0023: Downloads and Calendar widgets
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-12
+- **Status:** Accepted
+- **Date:** 2026-11-12
 
-## Kontext
-Používateľ chce dva nové widgety:
+## Context
+The user wants two new widgets:
 
-- **Stiahnuté súbory:** posledné stiahnuté súbory s možnosťou ich otvoriť.
-- **Kalendár:** prehľadný mesačný a ročný pohľad. Udalosti (napr. Google Calendar) prídu neskôr.
+- **Downloads:** the recent downloaded files, with the option to open them.
+- **Calendar:** a clear month and year view. Events (e.g. Google Calendar) come later.
 
-Chrome dáva zoznam stiahnutých súborov len cez `chrome.downloads`. Oprávnenie `downloads` má varovanie pri inštalácii („Spravovať stiahnuté súbory“). Otvorenie súboru (`chrome.downloads.open`) potrebuje navyše `downloads.open`.
+Chrome gives the list of downloaded files only through `chrome.downloads`. The `downloads` permission has a warning at installation ("Manage your downloads"). To open a file (`chrome.downloads.open`), the extension also needs `downloads.open`.
 
-## Rozhodnutie
-### Stiahnuté súbory
-1. `downloads` a `downloads.open` sú **voliteľné** oprávnenia. Widget ich vypýta tlačidlom „Povoliť“. Inštalácia tak nemá nové varovanie.
-2. Widget ukáže najviac 15 posledných sťahovaní (`chrome.downloads.search`, zoradené od najnovšieho). Sťahovania z anonymného okna nezobrazí (ADR-0022).
-3. Klik na hotový súbor ho otvorí. Akcie v riadku: ukázať v priečinku, odstrániť zo zoznamu (súbor zostane na disku), pri sťahovaní pozastaviť, pokračovať a zrušiť.
-4. Hlavička: otvoriť priečinok Stiahnuté a stránku `chrome://downloads`.
-5. Widget nič neukladá. Ikony súborov dáva systém cez `chrome.downloads.getFileIcon`.
-6. Chrome neposiela udalosť pri prijatých bajtoch. Počas sťahovania widget obnoví zoznam každú sekundu.
+## Decision
+### Downloads
+1. `downloads` and `downloads.open` are **optional** permissions. The widget asks for them with an "Allow" button. So the installation has no new warning.
+2. The widget shows max. 15 recent downloads (`chrome.downloads.search`, sorted from the newest). It does not show downloads from an incognito window (ADR-0022).
+3. A click on a finished file opens it. Row actions: show in folder, remove from the list (the file stays on the disk), and during a download pause, resume and cancel.
+4. Header: open the Downloads folder and the `chrome://downloads` page.
+5. The widget saves nothing. The system gives the file icons through `chrome.downloads.getFileIcon`.
+6. Chrome does not send an event for received bytes. During a download, the widget refreshes the list every second.
 
-### Kalendár
-1. Pohľady **Mesiac** a **Rok**. Prepínač je v hlavičke widgetu. Zvolený pohľad je v nastaveniach (`settings.calendar.view`).
-2. Šípky posúvajú mesiac alebo rok. Tlačidlo „Dnes“ sa vráti na aktuálny mesiac. Klik na mesiac v ročnom pohľade otvorí mesačný pohľad.
-3. Obsah podľa veľkosti panela (`calendarLayout()`):
-   - mesačný pohľad: čísla týždňov (ISO 8601) od šírky 300 px, zoznam sviatkov mesiaca od výšky 360 px,
-   - ročný pohľad: 1, 2, 3, 4 alebo 6 mesiacov v riadku podľa šírky.
-4. Prvý deň týždňa určuje jazyk prehliadača (`Intl.Locale`). Ak ho prehliadač nepozná, je to pondelok.
-5. Sviatky SR (`src/lib/holidays.ts`) sú vyznačené farbou témy a bodkou.
-6. Mesačný pohľad má vždy 6 riadkov. Výška mriežky sa medzi mesiacmi nemení.
+### Calendar
+1. **Month** and **Year** views. The switch is in the widget header. The selected view is in the settings (`settings.calendar.view`).
+2. The arrows move the month or the year. The "Today" button goes back to the current month. A click on a month in the year view opens the month view.
+3. Content by panel size (`calendarLayout()`):
+   - month view: week numbers (ISO 8601) from a width of 300 px, the list of public holidays of the month from a height of 360 px,
+   - year view: 1, 2, 3, 4 or 6 months in a row by width.
+4. The browser language sets the first day of the week (`Intl.Locale`). If the browser does not know it, it is Monday.
+5. Slovak public holidays (`src/lib/holidays.ts`) have the theme color and a dot.
+6. The month view always has 6 rows. The grid height does not change between months.
 
-## Zvážené možnosti
-- `downloads` ako povinné oprávnenie: jednoduchšie, ale varovanie pri inštalácii pre všetkých používateľov. Zamietnuté.
-- Bez `downloads.open`, klik len ukáže súbor v priečinku: o jedno oprávnenie menej, ale horšie použitie. Zamietnuté. Oprávnenie je voliteľné.
-- Pohľad kalendára len podľa veľkosti panela, bez prepínača: menej ovládania, ale používateľ nemôže mať ročný pohľad v malom paneli. Zamietnuté.
-- Pohľad kalendára len v pamäti stránky: nová karta by vždy začala mesiacom. Zamietnuté.
+## Considered options
+- `downloads` as a required permission: simpler, but a warning at installation for all users. Rejected.
+- Without `downloads.open`, a click only shows the file in the folder: one permission less, but worse to use. Rejected. The permission is optional.
+- Calendar view only by panel size, without a switch: less control, but the user cannot have the year view in a small panel. Rejected.
+- Calendar view only in page memory: a new tab would always start with the month. Rejected.
 
-## Dôsledky
-- Chrome Web Store: zdôvodniť `downloads` a `downloads.open` v podkladoch (`docs/store/listing.md`).
-- Kalendár nepotrebuje oprávnenie ani sieť.
-- Udalosti v kalendári treba doplniť neskôr. `monthWeeks()` vracia dni ako objekty, udalosti sa dajú pridať ako ďalšie pole.
-- Sviatky sú len slovenské, aj pri anglickom rozhraní.
+## Consequences
+- Chrome Web Store: justify `downloads` and `downloads.open` in the listing materials (`docs/store/listing.md`).
+- The calendar needs no permission and no network.
+- Add calendar events later. `monthWeeks()` returns days as objects. Events can be added as one more field.
+- The public holidays are only Slovak, also with the English UI.

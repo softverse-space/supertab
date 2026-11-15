@@ -1,25 +1,25 @@
-# ADR-0027: GitHub, GitHub Actions a stránka na Azure Static Web Apps
+# ADR-0027: GitHub, GitHub Actions and a website on Azure Static Web Apps
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-15
+- **Status:** Accepted
+- **Date:** 2026-11-15
 
-## Kontext
-Repozitár bol len lokálny. Chrome Web Store chce verejnú URL zásad ochrany súkromia. Projekt potrebuje automatickú kontrolu, testy a build pri každej zmene. Repozitár má byť súkromný.
+## Context
+The repository was only local. The Chrome Web Store wants a public URL for the privacy policy. The project needs an automatic check, tests and a build for each change. The repository must be private.
 
-## Rozhodnutie
-1. **Repozitár:** súkromný `softverse-space/supertab` na GitHube.
-2. **CI:** workflow `.github/workflows/ci.yml` spustí pri každom PR a pushi do `main` príkazy `npm ci`, `check`, `test` a `build`. Na `main` vytvorí zip pre Chrome Web Store ako artefakt na 30 dní. Nahranie do obchodu zostáva ručné.
-3. **Stránka:** nová služba `src/website/`. Je to statické HTML bez buildu, skriptov a externých zdrojov. Obsahuje úvodnú stránku a zásady ochrany súkromia v angličtine a slovenčine.
-4. **Hosting:** Azure Static Web Apps (plán Free) na doméne `supertab.softverse.space`. Workflow `.github/workflows/website.yml` nasadí `src/website/public` pri zmene v `src/website/` na `main`.
-5. **Tajné hodnoty:** deployment token Static Web App je len v GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. Nastaví ho používateľ.
+## Decision
+1. **Repository:** private `softverse-space/supertab` on GitHub.
+2. **CI:** the workflow `.github/workflows/ci.yml` runs `npm ci`, `check`, `test` and `build` for each PR and each push to `main`. On `main`, it creates the Chrome Web Store zip as an artifact for 30 days. The upload to the store stays manual.
+3. **Website:** a new service `src/website/`. It is static HTML without a build, scripts or external resources. It contains a home page and the privacy policy in English and Slovak.
+4. **Hosting:** Azure Static Web Apps (Free plan) on the domain `supertab.softverse.space`. The workflow `.github/workflows/website.yml` deploys `src/website/public` when `src/website/` changes on `main`.
+5. **Secrets:** the Static Web App deployment token is only in the GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The user sets it.
 
-## Zvážené možnosti
-- Azure DevOps (Repos a Pipelines): súkromné zadarmo, ale bezplatný agent pre novú organizáciu treba žiadať formulárom. GitHub Actions má minúty pre súkromné repozitáre hneď.
-- Static Web App s pripojeným GitHubom (Azure vytvorí workflow sám): Azure pridá do repozitára vlastný súbor workflow. Zamietnuté, vlastný workflow je jednoduchší a kontrolovaný.
-- GitHub Pages: pre súkromný repozitár v bezplatnej organizácii nie je dostupné.
-- Generátor stránok (Astro, Vite): na 4 stránky zbytočný.
+## Considered options
+- Azure DevOps (Repos and Pipelines): private for free, but a new organization must request the free agent with a form. GitHub Actions has minutes for private repositories immediately.
+- A Static Web App with a connected GitHub (Azure creates the workflow itself): Azure adds its own workflow file to the repository. Rejected. A custom workflow is simpler and under our control.
+- GitHub Pages: not available for a private repository in a free organization.
+- A site generator (Astro, Vite): not necessary for 4 pages.
 
-## Dôsledky
-- Bezplatná organizácia nemá ochranu vetiev pre súkromné repozitáre. Zmeny do `main` idú cez PR podľa dohody, nie podľa pravidla.
-- Text zásad ochrany súkromia je na 3 miestach: `docs/store/privacy-policy.md` a 2 stránky v `src/website/public/`. Zmena musí ísť do všetkých.
-- Workflow stránky zlyhá, kým stránka obsahuje zástupný text `CONTACT_EMAIL`.
+## Consequences
+- A free organization has no branch protection for private repositories. Changes go to `main` through a PR by agreement, not by a rule.
+- The privacy policy text is in 3 places: `docs/store/privacy-policy.md` and 2 pages in `src/website/public/`. A change must go into all of them.
+- The website workflow fails while the website contains the placeholder text `CONTACT_EMAIL`.

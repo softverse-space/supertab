@@ -1,30 +1,30 @@
-# Slovník pojmov
+# Glossary
 
-Pre jednu vec používajte vždy ten istý pojem.
+Always use the same term for the same thing.
 
-| Pojem | Význam |
+| Term | Meaning |
 |---|---|
-| **Dashboard** | Stránka, ktorú extension ukáže namiesto novej karty Chrome. |
-| **Skupina** | Panel na gride, ktorý ukazuje obsah jedného pripnutého priečinka bookmarkov. |
-| **Pripnutý priečinok** | Priečinok bookmarkov, ktorý si používateľ vybral do dashboardu. Môže byť v ľubovoľnej hĺbke. |
-| **Dlaždica** | Jedna položka v skupine: odkaz s náhľadom, alebo podpriečinok. |
-| **Dlaždica podpriečinka** | Dlaždica, ktorá zastupuje podpriečinok. Po kliknutí otvorí modal. |
-| **Modal priečinka** | Okno s obsahom podpriečinka a s navigáciou (breadcrumb). |
-| **Náhľad** | Zmenšený screenshot stránky. Extension ho uloží do IndexedDB podľa URL. |
-| **Fallback dlaždica** | Dlaždica s faviconom na farebnom pozadí. Extension ju ukáže, keď náhľad neexistuje. |
-| **Grid** | Mriežka, na ktorej používateľ mení polohu a veľkosť skupín. |
-| **Widget** | Samostatný blok dashboardu, napr. hodiny, počasie, Top Sites. |
-| **Hlavička** | Horná časť novej karty s hodinami a vyhľadávaním. Rozloženie hlavičky určuje ich polohu (ADR-0025). |
-| **Služba** | Samostatný projekt v `src/<názov>/`, napr. extension alebo backend. |
-| **Režim úprav** | Stav dashboardu, v ktorom používateľ presúva panely a mení ich veľkosť. Zapína ho tlačidlo „✎“. |
-| **Jazyk rozhrania** | Jazyk textov v UI: slovenčina alebo angličtina. Určuje ho jazyk prehliadača (ADR-0021). |
-| **Panel** | Jedna položka na gride: skupina alebo widget. |
-| **Cesta priečinka** (`folderPath`) | Názvy priečinkov od najvyššej úrovne po priečinok skupiny. Slúži na nájdenie priečinka na inom zariadení. |
-| **Záloha** | Súbor JSON s nastaveniami, rozložením, úlohami a vlastným obrázkom pozadia. Vznikne exportom, obnoví sa importom (ADR-0024). |
-| **Záložka nastavení** | Jedna zo 4 častí panela nastavení: Obsah, Vzhľad, Funkcie, Dáta. |
-| **Synchronizácia** | Ukladanie nastavení do `chrome.storage.sync` cez účet Chrome. Je voliteľná. |
-| **Farba skupiny** | Vlastná farba panela skupiny. Tónuje jej pozadie, karty a zvýraznenie. |
-| **Aktívny čas** | Čas, keď má okno Chrome fokus, karta s webovou stránkou je aktívna a používateľ nie je nečinný (ADR-0020). Karta so zvukom sa počíta aj počas nečinnosti. |
-| **Krátka predpoveď zrážok** | Jedna veta vo widgete počasia o zrážkach v najbližších 12 hodinách, napr. „Dážď okolo 15:00“ (`nowcast()`). |
-| **Mesačný a ročný pohľad** | Dva pohľady widgetu Kalendár: jeden mesiac po týždňoch, alebo 12 malých mesiacov roka (ADR-0023). |
-| **Dynamická URL** | Adresa súboru extension s náhodným ID, ktoré sa mení pri každej relácii prehliadača (`use_dynamic_url`, ADR-0022). Webové stránky ju nevedia uhádnuť. |
+| **Dashboard** | The page that the extension shows instead of the Chrome new tab. |
+| **Group** | A panel on the grid that shows the content of one pinned bookmark folder. |
+| **Pinned folder** | A bookmark folder that the user selected for the dashboard. It can be at any depth. |
+| **Tile** | One item in a group: a link with a preview, or a subfolder. |
+| **Subfolder tile** | A tile that represents a subfolder. A click opens a modal. |
+| **Folder modal** | A window with the content of a subfolder and with navigation (breadcrumb). |
+| **Preview** | A small screenshot of a page. The extension stores it in IndexedDB by URL. |
+| **Fallback tile** | A tile with a favicon on a colored background. The extension shows it when no preview exists. |
+| **Grid** | The layout grid on which the user changes the position and size of groups. |
+| **Widget** | A separate block of the dashboard, for example clock, weather, Top Sites. |
+| **Header** | The top part of the new tab with the clock and search. The header layout sets their position (ADR-0025). |
+| **Service** | A separate project in `src/<name>/`, for example an extension or a backend. |
+| **Edit mode** | The dashboard state in which the user moves panels and changes their size. The "✎" button turns it on. |
+| **UI language** | The language of the UI text: Slovak or English. The browser language sets it (ADR-0021). |
+| **Panel** | One item on the grid: a group or a widget. |
+| **Folder path** (`folderPath`) | The folder names from the top level down to the group folder. It helps to find the folder on another device. |
+| **Backup** | A JSON file with settings, layout, tasks and the custom background image. Export creates it, import restores it (ADR-0024). |
+| **Settings tab** | One of the 4 parts of the settings panel: Content, Appearance, Features, Data. |
+| **Sync** | Saving settings to `chrome.storage.sync` through the Chrome account. It is optional. |
+| **Group color** | A custom color of a group panel. It tints the panel background, cards and highlight. |
+| **Active time** | Time when a Chrome window has focus, a tab with a web page is active and the user is not idle (ADR-0020). A tab that plays audio also counts during idle time. |
+| **Short precipitation forecast** | One sentence in the weather widget about precipitation in the next 12 hours, for example "Rain around 15:00" (`nowcast()`). |
+| **Month and year view** | The two views of the Calendar widget: one month by weeks, or the 12 small months of a year (ADR-0023). |
+| **Dynamic URL** | The address of an extension file with a random ID that changes in every browser session (`use_dynamic_url`, ADR-0022). Websites cannot guess it. |

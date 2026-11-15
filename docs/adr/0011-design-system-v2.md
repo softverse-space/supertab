@@ -1,22 +1,22 @@
-# ADR-0011: Dizajn v2: farba z pozadia, ikony Lucide, štýl Chrome
+# ADR-0011: Design v2: color from the background, Lucide icons, Chrome style
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Prvá verzia pôsobila amatérsky: unicode a emoji ikony, panely bez vzťahu k pozadiu, slabý kontrast pri svetlých fotkách, pásikovanie v rozmazaní, ostro orezaný obsah panelov, Top Sites ako veľký prázdny panel. Cieľ: vzhľad, ktorý ladí s Chrome (Material 3, „Customize Chrome“) a s pozadím.
+## Context
+The first version looked amateurish: unicode and emoji icons, panels with no relation to the background, weak contrast on light photos, banding in the blur, sharply clipped panel content, Top Sites as a large empty panel. Goal: a look that matches Chrome (Material 3, "Customize Chrome") and the background.
 
-## Rozhodnutie
-- **Farba z pozadia (ako Material You).** `src/lib/colors.ts` zistí dominantný odtieň pozadia (canvas 32×20, priemer vážený sýtosťou). Panely majú jemný tint tohto odtieňa. Accent sa prichytí k najbližšiemu „čistému“ odtieňu, aby nevznikla olivová alebo hnedá. Používateľ môže zvoliť aj neutrálnu farbu alebo 8 predvolieb ako v Chrome (`Settings.appearance.accent`).
-- **Bez prebliknutia farieb.** Vypočítané tokeny sú v `localStorage` (`themeVars`) a `theme-init.js` ich nastaví pred štartom aplikácie.
-- **Ikony:** `@lucide/svelte` (ISC), import po jednej ikone (`@lucide/svelte/icons/<názov>`). Unicode a emoji ikony sú zakázané. Ikony počasia sú tiež z Lucide (`WeatherIcon.svelte`).
-- **Vyhľadávanie:** plný „pill“ ako v Chrome (52 px), lupa vľavo, prepínač vyhľadávača cez favicon Google a YouTube. Text, ktorý vyzerá ako adresa, sa otvorí ako URL.
-- **Hodiny:** tenké písmo (250), tabulárne číslice, vždy biele. Jemná tmavá vinetácia za hodinami drží kontrast aj na svetlej fotke.
-- **Top Sites:** bez rámu, priamo na pozadí, vycentrované, ako skratky v Chrome.
-- **Panely:** jemný šum proti pásikovaniu, svetlá horná hrana, `saturate(130%)`. Obsah sa na okraji, kde pokračuje, jemne stratí (`scrollFade`).
-- **Karty bez náhľadu:** favicon v „app icon“ (56 px), nie zväčšený favicon na farebnej ploche.
-- **Nedávno zatvorené:** skryje interné stránky a karty bez názvu.
+## Decision
+- **Color from the background (like Material You).** `src/lib/colors.ts` finds the dominant hue of the background (canvas 32×20, average weighted by saturation). Panels have a subtle tint of this hue. The accent snaps to the nearest "clean" hue, so it does not become olive or brown. The user can also choose a neutral color or 8 presets like in Chrome (`Settings.appearance.accent`).
+- **No color flash.** The calculated tokens are in `localStorage` (`themeVars`), and `theme-init.js` sets them before the app starts.
+- **Icons:** `@lucide/svelte` (ISC), imported one icon at a time (`@lucide/svelte/icons/<name>`). Unicode and emoji icons are not allowed. Weather icons are also from Lucide (`WeatherIcon.svelte`).
+- **Search:** a full "pill" like in Chrome (52 px), a magnifier on the left, a search engine switch through the Google and YouTube favicons. Text that looks like an address opens as a URL.
+- **Clock:** thin font (250), tabular digits, always white. A subtle dark vignette behind the clock keeps the contrast also on a light photo.
+- **Top Sites:** no frame, directly on the background, centered, like the shortcuts in Chrome.
+- **Panels:** subtle noise against banding, a light top edge, `saturate(130%)`. Content fades out softly at the edge where it continues (`scrollFade`).
+- **Cards without a preview:** a favicon in an "app icon" (56 px), not an enlarged favicon on a colored area.
+- **Recently closed:** hides internal pages and tabs without a title.
 
-## Dôsledky
-- Fotky z Unsplash sa načítavajú s `crossOrigin="anonymous"`, aby sa dala prečítať ich farba. Pri vlastnej URL bez CORS sa použije neutrálna farba.
-- Nový komponent používa tokeny a ikony Lucide. Výnimky treba zdôvodniť v ADR.
+## Consequences
+- Unsplash photos load with `crossOrigin="anonymous"`, so the extension can read their color. For a custom URL without CORS, the extension uses a neutral color.
+- A new component uses tokens and Lucide icons. Give the reason for an exception in an ADR.

@@ -1,33 +1,33 @@
-# Úvodná triáž: Newtab Dashboard (2026-11-11)
+# Initial triage: Newtab Dashboard (2026-11-11)
 
-Podklad z úvodnej diskusie. Platné požiadavky sú v [špecifikácii](../spec/newtab-dashboard.md).
+Background material from the initial discussion. The valid requirements are in the [specification](../spec/newtab-dashboard.md).
 
-## Záver
-Všetky požiadavky sa dajú realizovať ako Chrome extension (MV3). Najväčšie riziko sú náhľady stránok (ADR-0004).
+## Conclusion
+All requirements are possible as a Chrome extension (MV3). Page previews are the largest risk (ADR-0004).
 
-## Uskutočniteľnosť
+## Feasibility
 
-| Požiadavka | Stav | Riešenie |
+| Requirement | Status | Solution |
 |---|---|---|
-| Vlastná nová karta | áno | `chrome_url_overrides.newtab` |
-| Skupiny z bookmarkov | áno | `chrome.bookmarks` |
-| Rozmazané pozadie skupiny | áno | CSS `backdrop-filter` |
-| Náhľady stránok | čiastočne | screenshot pri návšteve, fallback favicon |
-| Veľkosť skupiny na gride | áno | `gridstack.js` |
-| Top Sites | áno | `chrome.topSites` + `_favicon` |
-| Vyhľadávanie Google a YouTube | áno | `chrome.search` + URL YouTube |
-| Zmena pozadia | áno | IndexedDB |
-| Dátum a meniny | áno | statická tabuľka |
+| Custom new tab | yes | `chrome_url_overrides.newtab` |
+| Groups from bookmarks | yes | `chrome.bookmarks` |
+| Blurred group background | yes | CSS `backdrop-filter` |
+| Page previews | partly | screenshot during a visit, fallback favicon |
+| Group size on the grid | yes | `gridstack.js` |
+| Top Sites | yes | `chrome.topSites` + `_favicon` |
+| Google and YouTube search | yes | `chrome.search` + YouTube URL |
+| Background change | yes | IndexedDB |
+| Date and name days | yes | static table |
 
-## Rozhodnutia používateľa
-1. Žiadne automatické pripnutie. Používateľ pripne vybraný priečinok, aj podpriečinok.
-2. Podpriečinok v skupine sa zobrazí ako dlaždica. Klik otvorí modal.
-3. Bookmarky sa dajú spravovať z dashboardu (aj vymazať).
-4. Inštalácia zatiaľ „unpacked“, kód pripravený na Web Store.
-5. Synchronizácia medzi zariadeniami až v neskoršej fáze.
+## User decisions
+1. No automatic pinning. The user pins a selected folder, also a subfolder.
+2. A subfolder in a group shows as a tile. A click opens a modal.
+3. The user can manage bookmarks from the dashboard (also delete them).
+4. Installation is "unpacked" for now. The code is ready for the Web Store.
+5. Sync between devices comes in a later phase.
 
-## Riziká
-- Náhľady potrebujú `<all_urls>` a vzniknú až po návšteve stránky.
-- Fokus novej karty má adresný riadok.
-- Chrome sa pri inštalácii raz opýta na zmenu novej karty.
-- Limity `chrome.storage` (sync 100 KB, local 10 MB): obrázky patria do IndexedDB.
+## Risks
+- Previews need `<all_urls>`. A preview exists only after a visit to the page.
+- The address bar has the focus in a new tab.
+- During installation, Chrome asks one time about the new tab change.
+- `chrome.storage` limits (sync 100 KB, local 10 MB): images go to IndexedDB.

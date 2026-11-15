@@ -1,17 +1,17 @@
-# ADR-XXXX: Názov rozhodnutia
+# ADR-XXXX: Decision title
 
-- **Stav:** Navrhnuté | Prijaté | Zamietnuté | Nahradené ADR-YYYY
-- **Dátum:** RRRR-MM-DD
+- **Status:** Proposed | Accepted | Rejected | Superseded by ADR-YYYY
+- **Date:** YYYY-MM-DD
 
-## Kontext
-Aký problém riešime. Aké sú obmedzenia.
+## Context
+What problem we solve. What the constraints are.
 
-## Rozhodnutie
-Čo sme sa rozhodli urobiť.
+## Decision
+What we decided to do.
 
-## Zvážené možnosti
-- Možnosť A: výhody, nevýhody.
-- Možnosť B: výhody, nevýhody.
+## Considered options
+- Option A: pros, cons.
+- Option B: pros, cons.
 
-## Dôsledky
-Čo z rozhodnutia vyplýva. Aké riziká prijímame.
+## Consequences
+What follows from the decision. What risks we accept.

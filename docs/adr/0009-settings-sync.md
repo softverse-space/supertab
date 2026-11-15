@@ -1,29 +1,29 @@
-# ADR-0009: Synchronizácia nastavení a ID priečinkov na zariadení
+# ADR-0009: Settings sync and per-device folder IDs
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Používateľ chce mať rovnaký dashboard na viacerých počítačoch. Bookmarky synchronizuje Chrome. ID bookmarkov sú však na každom zariadení iné. Keby sa ID ukladalo do `storage.sync`, každé zariadenie by ho prepísalo svojím ID a zariadenia by sa prepisovali dookola.
+## Context
+The user wants the same dashboard on several computers. Chrome syncs the bookmarks. But bookmark IDs are different on each device. If `storage.sync` stored the ID, each device would overwrite it with its own ID, and the devices would overwrite each other in an endless loop.
 
-## Rozhodnutie
-- Synchronizácia je voliteľná. Príznak `syncEnabled` je v `storage.local`. Podľa neho `storage.ts` číta a zapisuje kľúče `settings` a `todos` do `local` alebo `sync`.
-- Pri zapnutí: ak `sync` už má nastavenia (z iného zariadenia), použijú sa tie. Inak sa nahrajú lokálne nastavenia. Pri vypnutí sa nastavenia skopírujú zo `sync` do `local`.
-- Skupina v nastaveniach má `folderId` (ID zo zariadenia, ktoré ju pripnulo) a `folderPath` (názvy priečinkov).
-- Každé zariadenie má vlastnú mapu `groupFolderIds` (`{ id skupiny: id priečinka }`) len v `storage.local`.
-- `resolveGroupFolders()` nájde priečinok skupiny v tomto poradí:
-  1. ID z lokálnej mapy, ak priečinok existuje.
-  2. Uložené `folderId`, ak cesta k priečinku sedí s `folderPath`.
-  3. Priečinok s cestou `folderPath`.
-  4. Bez sync: uložené `folderId`, ak je to priečinok (cesta je len stará).
-- UI používa vždy `folderIdOf(item)`, nie `item.folderId`.
-- `folderPath` sa aktualizuje len pre skupiny s nájdeným priečinkom. Rovnaký priečinok má na všetkých zariadeniach rovnakú cestu, takže zápisy sa neopakujú.
+## Decision
+- Sync is optional. The `syncEnabled` flag is in `storage.local`. Based on this flag, `storage.ts` reads and writes the `settings` and `todos` keys in `local` or `sync`.
+- On enable: if `sync` already has settings (from another device), the extension uses them. Otherwise it uploads the local settings. On disable, the extension copies the settings from `sync` to `local`.
+- A group in the settings has `folderId` (the ID from the device that pinned it) and `folderPath` (the folder names).
+- Each device has its own `groupFolderIds` map (`{ group id: folder id }`), only in `storage.local`.
+- `resolveGroupFolders()` finds the group folder in this order:
+  1. The ID from the local map, if the folder exists.
+  2. The stored `folderId`, if the path to the folder matches `folderPath`.
+  3. The folder with the path `folderPath`.
+  4. Without sync: the stored `folderId`, if it is a folder (only the path is out of date).
+- The UI always uses `folderIdOf(item)`, not `item.folderId`.
+- `folderPath` is updated only for groups with a found folder. The same folder has the same path on all devices, so the writes do not repeat.
 
-## Zvážené možnosti
-- Synchronizovať ID: nefunguje, ID sú na zariadeniach rôzne.
-- Hľadať len podľa cesty: nefunguje pri dvoch priečinkoch s rovnakým názvom a pri premenovaní priečinka, keď je dashboard zatvorený.
+## Considered options
+- Sync the IDs: does not work, the IDs are different on each device.
+- Search by path only: does not work with two folders with the same name, or when the user renames a folder while the dashboard is closed.
 
-## Dôsledky
-- Názvy najvyšších priečinkov („Bookmarks bar“, „Panel so záložkami“) závisia od jazyka Chrome. Pri rôznych jazykoch na zariadeniach sa priečinok podľa cesty nenájde. Skupina potom ukáže oznam „priečinok sa nenašiel“.
-- Vlastný obrázok pozadia a náhľady sú v IndexedDB a nesynchronizujú sa.
-- `storage.sync` má limit 8 KB na kľúč. To stačí približne na 30 skupín. Pri chybe zápisu dashboard ukáže oznam.
+## Consequences
+- The names of the top-level folders ("Bookmarks bar", "Panel so záložkami") depend on the Chrome language. If devices use different languages, the extension does not find the folder by path. The group then shows the notice "Folder '…' was not found on this device."
+- The custom background image and the previews are in IndexedDB and do not sync.
+- `storage.sync` has a limit of 8 KB per key. This is enough for approx. 30 groups. If a write fails, the dashboard shows a notice.

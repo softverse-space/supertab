@@ -1,24 +1,24 @@
 # Wiki: index
 
-Vstupný bod znalostnej bázy projektu. Každá stránka wiki má odkaz tu. Pravidlá údržby sú v [CLAUDE.md](../CLAUDE.md).
+This is the entry point to the project knowledge base. Every wiki page has a link here. The maintenance rules are in [CLAUDE.md](../CLAUDE.md).
 
-## Špecifikácia
-- [SuperTab Dashboard](spec/newtab-dashboard.md): požiadavky, rozsah a fázy extension pre novú kartu.
+## Specification
+- [SuperTab Dashboard](spec/newtab-dashboard.md): requirements, scope and phases of the new tab extension.
 
-## Architektúra
-- [Prehľad architektúry](architecture/overview.md): časti extension, tok dát, úložiská.
+## Architecture
+- [Architecture overview](architecture/overview.md): extension parts, data flow, storage.
 
-## Rozhodnutia (ADR)
-- [Zoznam ADR](adr/README.md)
+## Decisions (ADR)
+- [ADR list](adr/README.md)
 
 ## Chrome Web Store
-- [Podklady pre obchod](store/listing.md): účel, zdôvodnenie oprávnení, postup zverejnenia.
-- [Zásady ochrany súkromia](store/privacy-policy.md)
-- [Platená verzia](store/monetization.md): podmienky obchodu, dane, poskytovatelia platieb a model predaja.
+- [Store listing materials](store/listing.md): purpose, permission justifications, publishing procedure.
+- [Privacy policy](store/privacy-policy.md)
+- [Paid version](store/monetization.md): store terms, taxes, payment providers and sales model.
 
-## Triáž a podklady
-- [2026-11-11: Úvodná triáž](triage/2026-11-11-newtab-dashboard.md): uskutočniteľnosť a riziká.
+## Triage and background
+- [2026-11-11: Initial triage](triage/2026-11-11-newtab-dashboard.md): feasibility and risks.
 
-## Ostatné
-- [Slovník pojmov](glossary.md)
-- [Log zmien wiki](log.md)
+## Other
+- [Glossary](glossary.md)
+- [Wiki change log](log.md)

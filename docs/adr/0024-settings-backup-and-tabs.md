@@ -1,28 +1,28 @@
-# ADR-0024: Záloha nastavení do súboru a záložky v nastaveniach
+# ADR-0024: Settings backup to a file and settings tabs
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-12
+- **Status:** Accepted
+- **Date:** 2026-11-12
 
-## Kontext
-Používateľ chce preniesť rovnaký setup do iného prehliadača alebo ho obnoviť po preinštalovaní. Synchronizácia (ADR-0009) to rieši len v rovnakom účte Chrome a bez vlastného obrázka pozadia.
+## Context
+The user wants to move the same setup to a different browser or restore it after a reinstall. Sync (ADR-0009) solves this only in the same Chrome account and without the custom background image.
 
-Panel nastavení bol jeden dlhý zoznam 7 sekcií. Vzhľad a pozadie boli oddelené, hoci patria k sebe. Funkcie s povolením boli medzi vzhľadom a obsahom.
+The settings panel was one long list of 7 sections. Appearance and background were separate, but they belong together. Features with a permission were between appearance and content.
 
-## Rozhodnutie
-1. **Export:** extension uloží súbor JSON cez `<a download>`. Netreba nové oprávnenie.
-2. **Formát:** `{ format: 'supertab-dashboard-backup', version: 1, exportedAt, appVersion, settings, todos, backgroundImage? }`. `settings` je celý model `Settings` (ADR-0006). Vlastný obrázok je data URL.
-3. **Import:** `parseBackup` overí `format` a `version`. `settings` prejde cez `migrateSettings`. Import potom nahradí nastavenia cez `settings.update()` a úlohy cez `storage.ts`.
-4. **Priečinky skupín:** import nájde priečinok podľa `folderPath` (ADR-0009). ID z iného zariadenia platí, len keď sa zhoduje aj cesta. Inak má skupina prázdne `folderId` a ukáže stav „chýba“. `resolveGroupFolders` ju neskôr nájde podľa cesty.
-5. **Mimo zálohy:** bookmarky (ADR-0003), náhľady, aktívny čas, cache, príznak synchronizácie, mapa `groupFolderIds` a povolenia. Sú to dáta zariadenia alebo ich vlastní Chrome.
-6. **Panel nastavení:** 4 záložky: Obsah, Vzhľad, Funkcie, Dáta. Každá časť je karta (`Section.svelte`). Prepínače (`Toggle.svelte`) a posuvníky (`Slider.svelte`) sú spoločné komponenty.
+## Decision
+1. **Export:** the extension saves a JSON file through `<a download>`. No new permission is necessary.
+2. **Format:** `{ format: 'supertab-dashboard-backup', version: 1, exportedAt, appVersion, settings, todos, backgroundImage? }`. `settings` is the full `Settings` model (ADR-0006). The custom image is a data URL.
+3. **Import:** `parseBackup` validates `format` and `version`. `settings` goes through `migrateSettings`. Then the import replaces the settings through `settings.update()` and the tasks through `storage.ts`.
+4. **Group folders:** the import finds the folder by `folderPath` (ADR-0009). An ID from a different device is valid only when the path also matches. Otherwise the group has an empty `folderId` and shows the "missing" state. `resolveGroupFolders` finds it later by the path.
+5. **Not in the backup:** bookmarks (ADR-0003), previews, active time, cache, the sync flag, the `groupFolderIds` map and permissions. This is device data, or Chrome owns it.
+6. **Settings panel:** 4 settings tabs: Content, Appearance, Features, Data. Each part is a card (`Section.svelte`). Switches (`Toggle.svelte`) and sliders (`Slider.svelte`) are shared components.
 
-## Zvážené možnosti
-- Záloha bez vlastného obrázka: malý súbor, ale setup nie je rovnaký. Zamietnuté.
-- Záloha aj s náhľadmi a aktívnym časom: veľký súbor, a ide o dáta zariadenia. Zamietnuté.
-- Oprávnenie `downloads` pre `chrome.downloads.download`: zbytočné, `<a download>` stačí.
-- Nastavenia ako akordeón namiesto záložiek: stále dlhý zoznam. Zamietnuté.
+## Considered options
+- A backup without the custom image: a small file, but the setup is not the same. Rejected.
+- A backup also with previews and active time: a large file, and it is device data. Rejected.
+- The `downloads` permission for `chrome.downloads.download`: not necessary, `<a download>` is sufficient.
+- Settings as an accordion instead of tabs: still a long list. Rejected.
 
-## Dôsledky
-- Súbor s vlastným obrázkom môže mať až ~27 MB (obrázok má najviac 20 MB).
-- Pri zapnutej synchronizácii import zapíše do `storage.sync`. Platia limity sync (8 KB na položku).
-- Nová verzia formátu musí zvýšiť `version`. Staršia extension novší súbor odmietne.
+## Consequences
+- A file with a custom image can be up to ~27 MB (the image is max. 20 MB).
+- When sync is on, the import writes to `storage.sync`. The sync limits apply (8 KB per item).
+- A new format version must increase `version`. An older extension rejects a newer file.

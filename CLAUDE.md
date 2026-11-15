@@ -1,78 +1,80 @@
 # CLAUDE.md
 
-Inštrukcie pre AI agentov (Claude Code, Codex a iné). `AGENTS.md` je symlink na tento súbor. Upravujte len `CLAUDE.md`.
+Instructions for AI agents (Claude Code, Codex and others). `AGENTS.md` is a symlink to this file. Edit only `CLAUDE.md`.
 
-## Projekt
+## Project
 
-Monorepo pre osobný dashboard v Chrome. Prvá služba je Chrome extension `src/newtab-dashboard`, ktorá nahradí stránku novej karty.
+Monorepo for a personal Chrome dashboard. The first service is the Chrome extension `src/newtab-dashboard`, which replaces the new tab page.
 
-## Štruktúra
+## Structure
 
-| Cesta | Obsah |
+| Path | Content |
 |---|---|
-| `docs/` | LLM wiki: znalostná báza projektu. Začnite v `docs/index.md`. |
-| `src/<služba>/` | Jedna samostatná služba alebo extension. Každá má vlastný `package.json` a `README.md`. |
+| `docs/` | LLM wiki: the knowledge base of the project. Start at `docs/index.md`. |
+| `src/<service>/` | One independent service or extension. Each has its own `package.json` and `README.md`. |
 | `src/newtab-dashboard/` | Chrome extension (MV3): Vite + Svelte 5 + TypeScript + CRXJS. |
-| `src/website/` | Statická stránka `supertab.softverse.space`: úvod a zásady ochrany súkromia (ADR-0027). |
-| `.github/workflows/` | CI (`ci.yml`) a nasadenie stránky (`website.yml`). |
+| `src/website/` | Static website `supertab.softverse.space`: landing page and privacy policy (ADR-0027). |
+| `.github/workflows/` | CI (`ci.yml`) and website deployment (`website.yml`). |
 
-Novú extension alebo službu pridajte ako nový priečinok `src/<názov>/`. Root `package.json` ju nájde cez npm workspaces (`src/*`).
+Add a new extension or service as a new folder `src/<name>/`. The root `package.json` finds it through npm workspaces (`src/*`).
 
-## Príkazy
+## Commands
 
-Spustite ich v koreni repozitára.
+Run them in the repository root.
 
-- `npm install`: nainštaluje závislosti všetkých služieb.
-- `npm run dev`: spustí vývojový build extension do `src/newtab-dashboard/dist/`.
-- `npm run build`: build všetkých služieb.
-- `npm run check`: kontrola typov.
-- `npm test`: unit testy.
-- `npm run package -w newtab-dashboard`: zip pre Chrome Web Store.
-- `npm run store-assets -w newtab-dashboard`: obrázky pre Chrome Web Store (ADR-0026).
+- `npm install`: installs the dependencies of all services.
+- `npm run dev`: runs the development build of the extension into `src/newtab-dashboard/dist/`.
+- `npm run website`: local preview of the website at `http://localhost:4321`.
+- `npm run build`: builds all services.
+- `npm run check`: type check.
+- `npm test`: unit tests.
+- `npm run package -w newtab-dashboard`: zip for the Chrome Web Store.
+- `npm run store-assets -w newtab-dashboard`: images for the Chrome Web Store (ADR-0026).
 
-Pred dokončením úlohy spustite `npm run check`, `npm test` a `npm run build`. Všetky tri musia prejsť.
+Before you finish a task, run `npm run check`, `npm test` and `npm run build`. All three must pass.
 
-## LLM wiki (`docs/`): povinné pravidlá
+## LLM wiki (`docs/`): mandatory rules
 
-Wiki je jediný zdroj pravdy pre požiadavky a rozhodnutia. Agent ju udržiava konzistentnú.
+The wiki is the single source of truth for requirements and decisions. The agent keeps it consistent.
 
-1. **Pred prácou** si prečítajte `docs/index.md` a stránky, ktoré sa týkajú úlohy.
-2. **Nové rozhodnutie o architektúre alebo technológii** zapíšte ako ADR do `docs/adr/` podľa `docs/adr/0000-template.md`. Pridajte ho do zoznamu v `docs/adr/README.md`.
-3. **ADR nemeňte, keď je prijaté.** Ak rozhodnutie zmeníte, napíšte nové ADR a staré označte ako `Nahradené ADR-XXXX`.
-4. **Zmena požiadavky** sa zapíše do špecifikácie v `docs/spec/`. Kód a špecifikácia musia byť v súlade.
-5. **Nová stránka wiki** patrí do `docs/index.md`. Stránka bez odkazu v indexe neexistuje.
-6. **Každú zmenu wiki** zapíšte jedným riadkom do `docs/log.md` (dátum, čo, prečo).
-7. **Nový pojem** pridajte do `docs/glossary.md`. Pre jednu vec používajte vždy ten istý pojem.
-8. **Rozpor** medzi kódom a wiki nahláste používateľovi. Neopravujte ho potichu.
+1. **Before you start**, read `docs/index.md` and the pages that relate to the task.
+2. **Record a new architecture or technology decision** as an ADR in `docs/adr/` from `docs/adr/0000-template.md`. Add it to the list in `docs/adr/README.md`.
+3. **Do not change an accepted ADR.** If a decision changes, write a new ADR and mark the old one `Superseded by ADR-XXXX`.
+4. **Record a requirement change** in the specification in `docs/spec/`. The code and the specification must agree.
+5. **Add each new wiki page** to `docs/index.md`. A page without a link in the index does not exist.
+6. **Record each wiki change** as one line in `docs/log.md` (date, what, why).
+7. **Add each new term** to `docs/glossary.md`. Always use the same term for the same thing.
+8. **Report a conflict** between the code and the wiki to the user. Do not fix it silently.
 
-## Jazyk
+## Language
 
-- Dokumentácia (`docs/`, `README.md`, `CLAUDE.md`): slovenčina so správnou diakritikou, štýl ASD STE100 (krátke vety, jeden pojem pre jednu vec).
-- Kód, identifikátory, komentáre v kóde, commit správy: angličtina.
-- Texty v UI extension: slovenčina a angličtina (ADR-0021). Píšte ich len cez `t` z `$lib/i18n`. Nový text pridajte do `src/lib/i18n/sk.ts` aj `en.ts`. Formát dátumu a čísel berte z `intlLocale`, nie `'sk-SK'`.
+- Documentation (`docs/`, all `README.md` files, `CLAUDE.md`): native English in the style of ASD STE100 (short sentences, one term for one thing). Do not write documentation in Slovak (ADR-0028).
+- Code, identifiers, code comments, commit messages: English.
+- UI texts of the extension: Slovak and English (ADR-0021). Write them only through `t` from `$lib/i18n`. Add each new text to both `src/lib/i18n/sk.ts` and `en.ts`. Take the date and number format from `intlLocale`, not `'sk-SK'`.
+- Store texts in `docs/store/listing.md` and the website have English and Slovak versions. The Slovak versions are content, not documentation.
 
-## Pravidlá pre Chrome extension
+## Chrome extension rules
 
-- Len Manifest V3. Žiadny vzdialene načítaný kód (požiadavka Chrome Web Store).
-- Oprávnenia držte na minime. Nové oprávnenie zdôvodnite v ADR. Široký prístup (`<all_urls>`) patrí do `optional_host_permissions`.
-- Bookmarky Chrome sú jediný zdroj dát pre skupiny (ADR-0003). Extension neukladá kópiu bookmarkov.
-- Nastavenia čítajte a zapisujte len cez `src/newtab-dashboard/src/lib/storage.ts` a `settings.update()`.
-- ID priečinka skupiny získajte cez `folderIdOf(item)`, nikdy nie priamo `item.folderId` (ADR-0009).
-- Favicon stránky zobrazujte len komponentom `Favicon.svelte` (má záložné písmeno), nie priamo `<img src={faviconUrl(…)}>`.
-- Ikony len z `@lucide/svelte` (`import X from '@lucide/svelte/icons/x'`). Unicode a emoji ikony nepoužívajte (ADR-0011).
-- Rozmery v UI píšte cez `rem` alebo `calc(N px * var(--s))`, aby fungovala veľkosť rozhrania (ADR-0017).
-- Farby píšte len cez tokeny z `src/newtab/app.css` (svetlý a tmavý režim, ADR-0010). Nepíšte farby natvrdo.
-- Novú HTML stránku, na ktorú manifest priamo neodkazuje (napr. `web_accessible_resources`), pridajte do `build.rollupOptions.input` vo `vite.config.ts`. Inak ju CRXJS skopíruje nezostavenú.
-- Nepíšte `-webkit-backdrop-filter`. Minifikátor CSS potom zahodí štandardný `backdrop-filter` a rozmazanie v Chrome nefunguje.
-- Paletu otvárajte a zatvárajte len cez `ui.openPalette()` a `ui.closePalette()` (animácia, ADR-0018).
-- Popover a `<dialog>` sú v top layer. Prvok, ktorý musí byť nad modalom (menu, oznamy), musí byť popover.
-- Obrázky (pozadie, náhľady) patria do IndexedDB, nie do `chrome.storage`.
-- Nová karta sa musí zobraziť okamžite. Sieťové dáta načítajte až po prvom vykreslení.
-- Svelte 5: používajte runes (`$state`, `$derived`, `$effect`, `$props`), nie starú syntax `export let`.
+- Manifest V3 only. No remotely loaded code (Chrome Web Store requirement).
+- Keep permissions to a minimum. Justify each new permission in an ADR. Broad access (`<all_urls>`) belongs in `optional_host_permissions`.
+- Chrome bookmarks are the only data source for groups (ADR-0003). The extension does not store a copy of the bookmarks.
+- Read and write settings only through `src/newtab-dashboard/src/lib/storage.ts` and `settings.update()`.
+- Get the folder ID of a group with `folderIdOf(item)`, never directly from `item.folderId` (ADR-0009).
+- Show a page favicon only with the `Favicon.svelte` component (it has a fallback letter), not directly with `<img src={faviconUrl(…)}>`.
+- Use icons only from `@lucide/svelte` (`import X from '@lucide/svelte/icons/x'`). Do not use Unicode or emoji icons (ADR-0011).
+- Write UI sizes in `rem` or `calc(N px * var(--s))`, so that the interface size works (ADR-0017).
+- Write colors only with the tokens from `src/newtab/app.css` (light and dark mode, ADR-0010). Do not hard-code colors.
+- Add each new HTML page that the manifest does not reference directly (for example `web_accessible_resources`) to `build.rollupOptions.input` in `vite.config.ts`. Otherwise CRXJS copies it unbuilt.
+- Do not write `-webkit-backdrop-filter`. The CSS minifier then drops the standard `backdrop-filter`, and the blur does not work in Chrome.
+- Open and close the palette only with `ui.openPalette()` and `ui.closePalette()` (animation, ADR-0018).
+- Popovers and `<dialog>` are in the top layer. An element that must be above a modal (menu, notices) must be a popover.
+- Images (background, previews) belong in IndexedDB, not in `chrome.storage`.
+- The new tab must show immediately. Load network data only after the first render.
+- Svelte 5: use runes (`$state`, `$derived`, `$effect`, `$props`), not the old `export let` syntax.
 
 ## Git
 
-- Vetvy: `feature/<krátky-popis>`, `fix/<krátky-popis>`.
-- Commit správy v angličtine, v imperatíve: `Add pinned group modal`.
-- Remote: súkromný `softverse-space/supertab` na GitHube. Zmeny do `main` dávajte cez PR. CI musí prejsť (ADR-0027).
-- Zmenu zásad ochrany súkromia urobte v `docs/store/privacy-policy.md` aj v `src/website/public/` (EN a SK).
+- Branches: `feature/<short-description>`, `fix/<short-description>`.
+- Commit messages in English, in the imperative: `Add pinned group modal`.
+- Remote: the private `softverse-space/supertab` on GitHub. Merge changes into `main` through a PR. CI must pass (ADR-0027).
+- Change the privacy policy in `docs/store/privacy-policy.md` and in `src/website/public/` (EN and SK) together.

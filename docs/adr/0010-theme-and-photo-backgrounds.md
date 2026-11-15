@@ -1,29 +1,29 @@
-# ADR-0010: Svetlý a tmavý režim, fotky na pozadie
+# ADR-0010: Light and dark mode, photo backgrounds
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Dashboard mal len tmavý vzhľad. Používateľ chce prepínať režim (svetlý, tmavý, podľa systému) a vybrať si pekné fotky na pozadie bez hľadania vlastného obrázka.
+## Context
+The dashboard had only a dark look. The user wants to switch the mode (light, dark, system) and to choose good background photos without a search for an own image.
 
-## Rozhodnutie
-**Režim**
-- `Settings.theme`: `system` | `light` | `dark` (predvolene `system`).
-- `App.svelte` nastaví `data-theme` na `<html>`. Pri `system` sleduje `prefers-color-scheme`.
-- Všetky farby sú tokeny (CSS premenné) v `app.css`. `:root[data-theme='light']` prepíše tie isté tokeny. Komponenty nesmú obsahovať farby natvrdo.
-- Posledný režim je aj v `localStorage`. `public/theme-init.js` ho nastaví pred načítaním aplikácie, aby svetlý režim pri otvorení karty nezablikal tmavo.
-- Prekrytie pozadia je v tmavom režime čierne, vo svetlom biele.
+## Decision
+**Mode**
+- `Settings.theme`: `system` | `light` | `dark` (default `system`).
+- `App.svelte` sets `data-theme` on `<html>`. With `system` it follows `prefers-color-scheme`.
+- All colors are tokens (CSS variables) in `app.css`. `:root[data-theme='light']` overrides the same tokens. Components must not contain hard-coded colors.
+- The last mode is also in `localStorage`. `public/theme-init.js` sets it before the app loads, so the light mode does not flash dark when a tab opens.
+- The background overlay is black in dark mode and white in light mode.
 
-**Fotky**
-- 22 fotiek z Unsplash v kategóriách Príroda, Mesto, Abstraktné (`src/lib/photos.ts`). Unsplash License dovoľuje bezplatné použitie.
-- Pozadie typu `{ kind: 'photo', id }`. Vybraná fotka sa stiahne raz (2560 px) a uloží do IndexedDB (kľúč `photo`). Ďalšie karty ju ukážu hneď a aj bez siete.
-- Cache uloží len fotku, ktorá je práve vybraná. Pomalé sťahovanie staršej voľby ju neprepíše.
-- Predvolené pozadie po inštalácii: fotka „Hmlisté hrebene“.
+**Photos**
+- 22 Unsplash photos in the categories Nature, City, Abstract (`src/lib/photos.ts`). The Unsplash License allows free use.
+- Background of type `{ kind: 'photo', id }`. The extension downloads the selected photo once (2560 px) and stores it in IndexedDB (key `photo`). Other tabs show it immediately, also without a network.
+- The cache stores only the photo that is currently selected. A slow download of an older choice does not overwrite it.
+- Default background after installation: the photo "Misty ridges".
 
-## Zvážené možnosti
-- Fotky priamo v balíčku: funguje bez siete, ale balíček by mal niekoľko MB a repozitár by obsahoval binárne súbory.
-- Unsplash API s kľúčom: viac fotiek, ale kľúč nemôže byť v kóde extension.
+## Considered options
+- Photos in the package: works without a network, but the package would have several MB and the repository would contain binary files.
+- Unsplash API with a key: more photos, but the key cannot be in the extension code.
 
-## Dôsledky
-- Galéria v nastaveniach a prvé zobrazenie fotky robia požiadavky na `images.unsplash.com`. Je to uvedené v privacy policy.
-- Nový komponent musí používať tokeny (`--surface`, `--card-bg`, `--btn-bg`…). Inak bude vo svetlom režime nečitateľný.
+## Consequences
+- The gallery in the settings and the first display of a photo send requests to `images.unsplash.com`. The privacy policy states this.
+- A new component must use tokens (`--surface`, `--card-bg`, `--btn-bg`…). Otherwise it will be unreadable in light mode.

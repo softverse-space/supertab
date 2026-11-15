@@ -1,23 +1,23 @@
-# ADR-0013: Globálna skratka ⌘K pre hľadanie v bookmarkoch
+# ADR-0013: Global ⌘K shortcut to search bookmarks
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Paleta ⌘K fungovala len na stránke dashboardu. Používateľ ju chce otvoriť na ktorejkoľvek stránke. Predvolená skratka má zostať ⌘K a dať sa zmeniť.
+## Context
+The ⌘K palette worked only on the dashboard page. The user wants to open it on any page. The default shortcut must stay ⌘K, and the user must be able to change it.
 
-## Rozhodnutie
-- Manifest má `action` s popupom `src/popup/index.html` a príkaz `_execute_action` so skratkou `Command+K` (Mac) a `Ctrl+K` (ostatné systémy).
-- Chrome otvorí popup pri ikone extension na každej stránke, aj na `chrome://` stránkach a keď je kurzor v adresnom riadku.
-- Používateľ mení skratku v `chrome://extensions/shortcuts`. Paleta ukazuje aktuálnu skratku a odkaz na zmenu.
-- **Na dashboarde:** popup najprv pošle správu `open-palette`. Ak je dashboard viditeľná karta (aktívna karta v aktívnom okne), otvorí paletu v stránke a popup sa hneď zavrie. Popup čaká na odpoveď max. 250 ms. Kým čaká, je neviditeľný, aby nepreblikol.
-- Jadro palety je jeden komponent `PaletteView.svelte`. Používa ho dialóg na dashboarde aj popup.
-- V popupe Enter otvorí stránku v aktuálnej karte, ⌘Enter na novej karte. Priečinok otvorí novú kartu s dashboardom a modalom priečinka (`#folder=<id>`).
+## Decision
+- The manifest has an `action` with the popup `src/popup/index.html` and the `_execute_action` command with the shortcut `Command+K` (Mac) and `Ctrl+K` (other systems).
+- Chrome opens the popup at the extension icon on every page, also on `chrome://` pages and when the cursor is in the address bar.
+- The user changes the shortcut in `chrome://extensions/shortcuts`. The palette shows the current shortcut and a link to change it.
+- **On the dashboard:** the popup first sends the `open-palette` message. If the dashboard is the visible tab (the active tab in the active window), it opens the palette in the page and the popup closes immediately. The popup waits for the response max. 250 ms. While it waits, it is invisible, so it does not flash.
+- The palette core is one component, `PaletteView.svelte`. The dialog on the dashboard and the popup both use it.
+- In the popup, Enter opens the page in the current tab, ⌘Enter in a new tab. A folder opens a new tab with the dashboard and the folder modal (`#folder=<id>`).
 
-## Zvážené možnosti
-- Prekrytie v stránke cez content script: potrebuje prístup ku všetkým stránkam a nefunguje na `chrome://` stránkach.
-- ⌘T: Chrome nedovolí extension priradiť túto skratku.
+## Considered options
+- An overlay in the page through a content script: needs access to all pages and does not work on `chrome://` pages.
+- ⌘T: Chrome does not allow an extension to use this shortcut.
 
-## Dôsledky
-- Ak Chrome alebo iná extension už ⌘K používa, Chrome skratku nepriradí. Paleta potom ukáže „Nastaviť skratku“.
-- Na Windows a Linuxe Ctrl+K v Chrome inak presunie kurzor do adresného riadka na hľadanie. Skratka extension má prednosť, kým ju používateľ nezmení.
+## Consequences
+- If Chrome or another extension already uses ⌘K, Chrome does not assign the shortcut. The palette then shows "Set a shortcut".
+- On Windows and Linux, Ctrl+K in Chrome normally moves the cursor to the address bar for a search. The extension shortcut has priority until the user changes it.

@@ -1,18 +1,18 @@
-# ADR-0003: Bookmarky Chrome ako jediný zdroj dát
+# ADR-0003: Chrome bookmarks as the only data source
 
-- **Stav:** Prijaté
-- **Dátum:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11
 
-## Kontext
-Skupiny dashboardu ukazujú bookmarky. Používateľ chce bookmarky spravovať aj z dashboardu.
+## Context
+Dashboard groups show bookmarks. The user also wants to manage bookmarks from the dashboard.
 
-## Rozhodnutie
-Extension neukladá kópiu bookmarkov. Číta a zapisuje ich cez `chrome.bookmarks`. Extension si ukladá len pripnuté priečinky (`folderId`, `folderPath`) a ich polohu na gride. Zmeny mimo dashboardu sleduje cez udalosti `chrome.bookmarks.on*`.
+## Decision
+The extension does not store a copy of the bookmarks. It reads and writes them through `chrome.bookmarks`. The extension stores only the pinned folders (`folderId`, `folderPath`) and their position on the grid. It tracks changes outside the dashboard through the `chrome.bookmarks.on*` events.
 
-## Zvážené možnosti
-- Vlastná databáza odkazov: nezávislosť od Chrome, ale duplicitné dáta a strata synchronizácie bookmarkov Chrome.
+## Considered options
+- Own link database: independent of Chrome, but duplicate data and no Chrome bookmark sync.
 
-## Dôsledky
-- Bookmarky sa synchronizujú cez účet Chrome bez ďalšej práce.
-- ID bookmarkov sú na každom zariadení iné. Pre sync nastavení slúži `folderPath` ako náhradný kľúč.
-- Obnovený bookmark („Vrátiť späť“) dostane nové ID. Náhľady sú preto uložené podľa URL.
+## Consequences
+- Bookmarks sync through the Chrome account with no extra work.
+- Bookmark IDs are different on each device. For settings sync, `folderPath` is the fallback key.
+- A restored bookmark ("Undo") gets a new ID. For this reason, previews are stored by URL.
