@@ -1,7 +1,9 @@
 {
   "trailingSlash": "auto",
   "responseOverrides": {
-    "404": { "rewrite": "/404.html" }
+    "404": {
+      "rewrite": "/404.html"
+    }
   },
   "globalHeaders": {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
@@ -10,6 +12,22 @@
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
   },
   "mimeTypes": {
-    "json": "application/json"
-  }
+    "json": "application/json",
+    "webp": "image/webp",
+    "svg": "image/svg+xml"
+  },
+  "routes": [
+    {
+      "route": "/img/*",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/icons.svg",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    }
+  ]
 }

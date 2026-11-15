@@ -4,15 +4,35 @@ Static website of SuperTab Dashboard at `https://supertab.softverse.space` (ADR-
 
 ## Content
 
-| Path | Page |
+| Path | Page or file |
 |---|---|
-| `public/index.html` | Landing page (EN). |
-| `public/privacy/` | Privacy policy (EN). Put this URL into the Chrome Web Store form. |
-| `public/sk/` | Landing page and privacy policy (SK). |
-| `public/staticwebapp.config.json` | Azure Static Web Apps configuration: headers, 404 page. |
+| `public/index.html` | Product page (EN). Generated. |
+| `public/sk/index.html` | Product page (SK). Generated. |
+| `public/privacy/`, `public/sk/privacy/` | Privacy policy (EN, SK). Written by hand. Put the EN URL into the Chrome Web Store form. |
+| `public/404.html` | Page not found. |
+| `public/styles.css` | All styles: light and dark mode, glass panels, scroll reveal without scripts. |
+| `public/icons.svg` | Sprite with Lucide icons. Generated. |
+| `public/img/<lang>/` | Product screenshots in WebP, 1280 and 2560 px wide. Generated. |
+| `public/staticwebapp.config.json` | Azure Static Web Apps configuration: security headers, MIME types, cache, 404 page. |
+| `scripts/build-pages.mjs` | Template and texts (EN and SK) of the product page. |
+| `scripts/build-assets.mjs` | Builds `icons.svg` and the screenshots. |
 | `scripts/serve.mjs` | Local preview server. No dependencies. |
 
-The website has no build step. The workflow deploys the files in `public/` as they are.
+The website has no build step on deployment. The scripts run locally, and the generated files are committed.
+
+## Change the product page
+
+1. Change the texts or the template in `scripts/build-pages.mjs`. Keep EN and SK in sync.
+2. Run `npm run pages -w website`.
+3. Check the result with `npm run website`.
+
+Do not edit `public/index.html` or `public/sk/index.html` by hand. The script overwrites them.
+
+## Update the screenshots and icons
+
+1. Run `npm run build` and `npm run store-assets -w newtab-dashboard`. The second command takes the screenshots of the real extension (ADR-0026).
+2. Run `npm run assets -w website`. It needs `cwebp` (`brew install webp`).
+3. To add an icon, add its Lucide name to `ICONS` in `scripts/build-assets.mjs` and run step 2.
 
 ## Preview
 
@@ -27,6 +47,8 @@ When the deployment token is set, each pull request that changes `src/website/` 
 
 - Keep the privacy policy in sync with `docs/store/privacy-policy.md`. Change all of them together.
 - Do not use external scripts, fonts or analytics. The website promises "no tracking".
+- Do not use inline `style` attributes or `<script>`. The Content Security Policy blocks them.
+- Describe only features that the extension has. Check them against `docs/spec/newtab-dashboard.md`.
 
 ## Deployment
 
