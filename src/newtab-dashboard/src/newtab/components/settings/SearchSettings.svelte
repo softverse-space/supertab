@@ -2,6 +2,7 @@
   import { t } from '$lib/i18n';
   import { hasHistoryPermission, removeHistoryPermission, requestHistoryPermission } from '$lib/history';
   import { toasts } from '$lib/state.svelte';
+  import Toggle from './Toggle.svelte';
 
   let allowed = $state(false);
   let shortcut = $state('');
@@ -26,23 +27,13 @@
   }
 </script>
 
-<label class="switch">
-  <input type="checkbox" checked={allowed} onchange={toggle} />
-  <span>{t.searchSettings.history}</span>
-</label>
-<p class="hint">{t.searchSettings.historyHint}</p>
+<Toggle label={t.searchSettings.history} hint={t.searchSettings.historyHint} checked={allowed} onchange={toggle} />
 <div class="row">
   <span class="hint">{t.searchSettings.shortcut}: <strong>{shortcut || t.searchSettings.shortcutNone}</strong></span>
   <button class="btn small" onclick={() => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })}>{t.searchSettings.change}</button>
 </div>
 
 <style>
-  .switch {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
   .hint {
     color: var(--text-muted);
     font-size: 0.82rem;

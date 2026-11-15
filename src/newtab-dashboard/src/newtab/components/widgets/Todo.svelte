@@ -2,6 +2,7 @@
   import { t } from '$lib/i18n';
   import X from '@lucide/svelte/icons/x';
   import { onValueChanged, readValue, writeValue } from '$lib/storage';
+  import { toasts } from '$lib/state.svelte';
   import Panel from '../ui/Panel.svelte';
 
   interface TodoItem {
@@ -19,7 +20,8 @@
   });
 
   function save() {
-    void writeValue('todos', $state.snapshot(items));
+    // storage.sync allows 8 KB per item: a long list fails there.
+    writeValue('todos', $state.snapshot(items)).catch(() => toasts.push(t.todo.saveFailed));
   }
 
   function add(event: SubmitEvent) {

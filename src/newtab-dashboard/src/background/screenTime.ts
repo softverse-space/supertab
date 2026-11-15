@@ -35,10 +35,11 @@ async function enabled(): Promise<boolean> {
 /** Site the user looks at now, or undefined. */
 async function currentSite(idle: IdleState): Promise<{ site: string; audible: boolean } | undefined> {
   const win = await chrome.windows.getLastFocused().catch(() => undefined);
-  if (!win?.focused || win.state === 'minimized' || win.id === undefined) return undefined;
+  // Incognito windows are never measured, also when the user allows the extension there.
+  if (!win?.focused || win.incognito || win.state === 'minimized' || win.id === undefined) return undefined;
   const [tab] = await chrome.tabs.query({ active: true, windowId: win.id });
   const site = siteOf(tab?.url);
-  if (!tab || !site) return undefined;
+  if (!tab || tab.incognito || !site) return undefined;
   const audible = tab.audible === true;
   if (idle !== 'active' && !audible) return undefined;
   return { site, audible };

@@ -17,10 +17,12 @@
 | `settings.ts` | Model nastavení, predvolené hodnoty, migrácia (ADR-0006). Bez Chrome API. |
 | `storage.ts` | Čítanie a zápis do `chrome.storage` (local alebo sync). |
 | `state.svelte.ts` | Reaktívny stav: nastavenia, mapa priečinkov skupín (`folderIdOf`), signály zmien bookmarkov a náhľadov, stav UI, oznamy. |
-| `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku. |
+| `actions.ts` | Akcie používateľa: pripnúť priečinok, pridať widget, odstrániť položku, export a import zálohy. |
+| `backup.ts` | Formát súboru zálohy: vytvorenie, kontrola, data URL obrázka (ADR-0024). Bez Chrome API. |
 | `bookmarks.ts` | Wrapper nad `chrome.bookmarks`. |
 | `background.ts`, `idb.ts` | Pozadie a binárne dáta v IndexedDB. |
 | `cache.ts`, `weather.ts`, `currency.ts` | Sieťové dáta widgetov a ich cache (ADR-0008). |
+| `calendar.ts`, `downloads.ts` | Mriežka mesiaca a obsah kalendára podľa veľkosti; stav a formát stiahnutých súborov (ADR-0023). |
 | `screenTime.ts` | Aktívny čas: denné záznamy v IndexedDB, súhrn pre widget (ADR-0020). Používa ho aj service worker. |
 | `previews.ts` | Náhľady stránok: čítanie, zápis, oprávnenie (ADR-0004). Používa ho aj service worker. |
 | `namedays.ts`, `holidays.ts`, `date.ts` | Meniny, sviatky, formát dátumu. |
@@ -33,7 +35,7 @@
 |---|---|
 | `groups/` | Skupina, dlaždice, modal priečinka. |
 | `widgets/` | Widgety a `registry.ts` (zoznam dostupných widgetov). |
-| `settings/` | Panel nastavení, výber priečinka, pozadie. |
+| `settings/` | Panel nastavení so záložkami, časti nastavení (`Section`), prepínač (`Toggle`), posuvník (`Slider`), výber priečinka, pozadie, záloha. |
 | `ui/` | Spoločné prvky: Dialog, Panel, ContextMenu, Toasts, ConfirmDialog. |
 
 ## Úložiská

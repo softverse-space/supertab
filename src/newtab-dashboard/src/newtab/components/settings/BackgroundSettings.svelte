@@ -4,6 +4,8 @@
   import { PHOTO_CATEGORIES, PHOTO_PRESETS, photoThumbUrl, type PhotoCategory } from '$lib/photos';
   import { GRADIENT_PRESETS } from '$lib/settings';
   import { settings, toasts } from '$lib/state.svelte';
+  import Upload from '@lucide/svelte/icons/upload';
+  import Slider from './Slider.svelte';
 
   let urlInput = $state(settings.value.background.kind === 'url' ? settings.value.background.url : '');
   const bg = $derived(settings.value.background);
@@ -76,10 +78,14 @@
   {/each}
 </div>
 
-<label class="field">
+<div class="field">
   <span>{t.backgroundSettings.ownImage}</span>
-  <input type="file" accept="image/*" onchange={onFile} />
-</label>
+  <label class="btn small upload" class:active={bg.kind === 'image'}>
+    <Upload size={14} />
+    {t.backgroundSettings.chooseImage}
+    <input type="file" accept="image/*" onchange={onFile} />
+  </label>
+</div>
 
 <form class="field" onsubmit={applyUrl}>
   <span>{t.backgroundSettings.imageUrl}</span>
@@ -89,28 +95,26 @@
   </div>
 </form>
 
-<label class="field">
-  <span>{t.backgroundSettings.dim}: {Math.round(settings.value.backgroundDim * 100)} %</span>
-  <input
-    type="range"
-    min="0"
-    max="0.8"
-    step="0.05"
-    value={settings.value.backgroundDim}
-    oninput={(e) => settings.update((s) => (s.backgroundDim = Number(e.currentTarget.value)))}
-  />
-</label>
+<Slider
+  label={t.backgroundSettings.dim}
+  value={settings.value.backgroundDim}
+  min={0}
+  max={0.8}
+  step={0.05}
+  format={(v) => `${Math.round(v * 100)} %`}
+  oninput={(v) => settings.update((s) => (s.backgroundDim = v))}
+/>
 
 <style>
   .photos {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 0.4rem;
   }
   .photo {
     padding: 0;
     border: 2px solid transparent;
-    border-radius: 10px;
+    border-radius: 0.6rem;
     overflow: hidden;
     aspect-ratio: 16 / 10;
     cursor: pointer;
@@ -128,7 +132,7 @@
   .credit {
     font-size: 0.75rem;
     color: var(--text-muted);
-    margin: 0 0 12px;
+    margin: 0 0 0.9rem;
   }
   .credit a {
     color: inherit;
@@ -136,13 +140,13 @@
   .presets {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
   }
   .preset {
-    width: 48px;
-    height: 32px;
-    border-radius: 8px;
+    width: 3rem;
+    height: 2rem;
+    border-radius: 0.5rem;
     border: 2px solid transparent;
     cursor: pointer;
   }
@@ -151,6 +155,20 @@
   }
   .row {
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
+  }
+  .upload {
+    justify-self: start;
+  }
+  .upload.active {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .upload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
   }
 </style>

@@ -15,7 +15,8 @@ export default defineManifest({
     48: 'icons/icon-48.png',
     128: 'icons/icon-128.png',
   },
-  minimum_chrome_version: '120',
+  // 130: use_dynamic_url in web_accessible_resources (ADR-0022).
+  minimum_chrome_version: '130',
   chrome_url_overrides: {
     newtab: 'src/newtab/index.html',
   },
@@ -57,10 +58,12 @@ export default defineManifest({
       // _favicon: newer Chrome versions check it for favicons shown inside the overlay iframe.
       resources: ['src/overlay/index.html', '_favicon/*'],
       matches: ['<all_urls>'],
+      // A random ID per session: web pages cannot detect the extension or probe the favicon cache (ADR-0022).
+      use_dynamic_url: true,
     },
   ],
   // Requested at runtime: "tabs" by the recently closed and screen time widgets, "history" by the search palette,
-  // <all_urls> by page previews (ADR-0004, ADR-0005, ADR-0014).
-  optional_permissions: ['tabs', 'history'],
+  // "downloads" and "downloads.open" by the downloads widget, <all_urls> by page previews (ADR-0004, ADR-0005, ADR-0014, ADR-0023).
+  optional_permissions: ['tabs', 'history', 'downloads', 'downloads.open'],
   optional_host_permissions: ['<all_urls>'],
 });

@@ -26,6 +26,7 @@ Spustite ich v koreni repozitára.
 - `npm run check`: kontrola typov.
 - `npm test`: unit testy.
 - `npm run package -w newtab-dashboard`: zip pre Chrome Web Store.
+- `npm run store-assets -w newtab-dashboard`: obrázky pre Chrome Web Store (ADR-0026).
 
 Pred dokončením úlohy spustite `npm run check`, `npm test` a `npm run build`. Všetky tri musia prejsť.
 
