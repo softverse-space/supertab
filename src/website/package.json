@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "description": "Static website of SuperTab Dashboard: landing page and privacy policy (supertab.softverse.space).",
   "scripts": {
-    "dev": "node scripts/serve.mjs"
+    "dev": "node scripts/serve.mjs",
+    "assets": "node scripts/build-assets.mjs",
+    "pages": "node scripts/build-pages.mjs"
   }
 }

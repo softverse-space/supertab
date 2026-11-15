@@ -2,6 +2,7 @@
 
 One line for each change. The newest is at the top. Format: `YYYY-MM-DD | page | what and why`.
 
+- 2026-11-15 | src/website/README | Full product page in EN and SK from one template, with the store screenshots, so that users see all features and settings before they install.
 - 2026-11-15 | whole wiki, README files, CLAUDE.md, ADR-0028 | Translate all documentation into English, so that the repository has one documentation language with the code.
 - 2026-11-15 | src/website/README, CLAUDE.md | Local website preview (`npm run website`) and an Azure preview for each pull request that changes the website.
 - 2026-11-15 | ADR-0027, CLAUDE.md, store/, README | Repository on GitHub, CI through GitHub Actions and the `supertab.softverse.space` site with the privacy policy, which the Chrome Web Store requires at a public URL.
