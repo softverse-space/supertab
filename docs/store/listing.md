@@ -1,20 +1,20 @@
-# Podklady pre Chrome Web Store
+# Chrome Web Store listing materials
 
-Texty a odpovede pre formulár v Chrome Web Store Developer Dashboard.
+Texts and answers for the form in the Chrome Web Store Developer Dashboard.
 
-## Základné údaje
+## Basic data
 
-- **Názov:** SuperTab Dashboard
-- **Kategória:** Productivity (Produktivita)
-- **Jediný účel (single purpose):** Extension nahradí stránku novej karty osobným dashboardom s pripnutými priečinkami bookmarkov, vyhľadávaním a widgetmi.
-- **Jazyky záznamu:** angličtina (predvolená, `default_locale: en`) a slovenčina.
-- **Krátky popis (max. 132 znakov):** je v `public/_locales/<jazyk>/messages.json` (`extDescription`). Chrome Web Store ho berie z manifestu.
+- **Name:** SuperTab Dashboard
+- **Category:** Productivity
+- **Single purpose:** The extension replaces the new tab page with a personal dashboard. The dashboard shows pinned bookmark folders, search and widgets.
+- **Listing languages:** English (default, `default_locale: en`) and Slovak.
+- **Short description (max. 132 characters):** It is in `public/_locales/<language>/messages.json` (`extDescription`). The Chrome Web Store takes it from the manifest.
   - EN: Beautiful new tab with bookmark folders, top sites, ⌘K search, weather, calendar and tasks. Arrange every widget your way.
   - SK: Krásna nová karta: priečinky bookmarkov, top stránky, hľadanie ⌘K, počasie, kalendár a úlohy. Widgety rozložíte po svojom.
 
-## Podrobný popis
+## Detailed description
 
-Obchod nezobrazuje Markdown. Text skopírujte tak, ako je, aj s odrážkami „•“.
+The store does not render Markdown. Copy the text as it is, with the "•" bullets.
 
 ### EN
 
@@ -95,59 +95,59 @@ SÚKROMIE NA PRVOM MIESTE
 Dostupné po slovensky a po anglicky.
 ```
 
-## Obrázky
+## Images
 
-Skript urobí obrázky zo skutočnej extension s ukážkovými dátami (ADR-0026). Vaše bookmarky v nich nie sú.
+A script makes the images from the real extension with sample data (ADR-0026). Your bookmarks are not in them.
 
-| Súbor v `release/store/<jazyk>/` | Rozmer | Pole vo formulári |
+| File in `release/store/<language>/` | Size | Form field |
 |---|---|---|
-| `screenshot-1-dashboard.png` až `screenshot-5-settings.png` | 1280×800 | Screenshots (1 až 5, poradie podľa čísla) |
-| `promo-small-440x280.png` | 440×280 | Small promo tile (povinné) |
-| `promo-marquee-1400x560.png` | 1400×560 | Marquee promo tile (voliteľné, potrebné pre výber do „Featured“) |
+| `screenshot-1-dashboard.png` to `screenshot-5-settings.png` | 1280×800 | Screenshots (1 to 5, in number order) |
+| `promo-small-440x280.png` | 440×280 | Small promo tile (required) |
+| `promo-marquee-1400x560.png` | 1400×560 | Marquee promo tile (optional, necessary for "Featured") |
 | `public/icons/icon-128.png` | 128×128 | Store icon |
 
-Nadpisy obrázkov sú v `scripts/store/compose.mjs`. Ukážkové dáta a scény sú v `scripts/store/screenshots.mjs`.
+The image captions are in `scripts/store/compose.mjs`. The sample data and scenes are in `scripts/store/screenshots.mjs`.
 
-## Zdôvodnenie oprávnení
+## Permission justification
 
-| Oprávnenie | Typ | Zdôvodnenie |
+| Permission | Type | Justification |
 |---|---|---|
-| `bookmarks` | povinné | Zobrazenie pripnutých priečinkov a správa bookmarkov (pridať, upraviť, presunúť, vymazať) na pokyn používateľa. |
-| `topSites` | povinné | Widget Top Sites. |
-| `favicon` | povinné | Ikony stránok na dlaždiciach z cache Chrome. |
-| `storage` | povinné | Nastavenia, rozloženie a úlohy. |
-| `unlimitedStorage` | povinné | Náhľady stránok a vlastný obrázok pozadia v IndexedDB. |
-| `sessions` | povinné | Widget Nedávno zatvorené karty (obnovenie karty). |
-| `tabGroups` | povinné | „Otvoriť ako skupinu kariet“: pomenuje a zafarbí skupinu kariet podľa priečinka. Bez varovania pri inštalácii. |
-| `activeTab` | povinné | Po stlačení ⌘K alebo kliknutí na ikonu extension zobrazí hľadanie v strede aktuálnej karty. Prístup len k tejto karte, len na chvíľu. |
-| `scripting` | povinné | Vloží okno hľadania do aktuálnej karty (spolu s `activeTab`). Nečíta obsah stránky. |
-| `idle` | povinné | Widget Čas na webe: nečinný čas (bez klávesnice a myši) sa nepočíta do aktívneho času. Bez varovania pri inštalácii. |
-| `alarms` | povinné | Widget Čas na webe: každú minútu uloží nameraný čas. Bez varovania pri inštalácii. |
-| `search` | povinné | Vyhľadávanie cez predvolený vyhľadávač používateľa. |
-| `tabs` | voliteľné | Názvy a URL nedávno zatvorených kariet. Widget Čas na webe: názov hostiteľa aktívnej karty pre meranie aktívneho času. Extension ho vypýta až po kliknutí na „Povoliť“ vo widgete. |
-| `history` | voliteľné | Paleta hľadania ukáže aj stránky z histórie (názov a adresa). Extension ho vypýta až po kliknutí na „Povoliť“. Históriu len číta. |
-| `downloads` | voliteľné | Widget Stiahnuté súbory: zoznam posledných sťahovaní, pozastaviť, pokračovať, zrušiť, odstrániť zo zoznamu, ukázať v priečinku. Extension ho vypýta až po kliknutí na „Povoliť“ vo widgete. |
-| `downloads.open` | voliteľné | Widget Stiahnuté súbory: klik otvorí stiahnutý súbor. Vypýta sa spolu s `downloads`. |
-| `<all_urls>` | voliteľné (host) | Náhľady stránok z bookmarkov: screenshot navštívenej stránky (`chrome.tabs.captureVisibleTab`) a `og:image` z HTML stránky (bez cookies). Extension ho vypýta až po zapnutí náhľadov. |
+| `bookmarks` | required | Shows the pinned folders. Manages bookmarks (add, edit, move, delete) when the user tells it to. |
+| `topSites` | required | Top Sites widget. |
+| `favicon` | required | Site icons on the tiles from the Chrome cache. |
+| `storage` | required | Settings, layout and tasks. |
+| `unlimitedStorage` | required | Page previews and the user's own background image in IndexedDB. |
+| `sessions` | required | Recently closed widget (restores a tab). |
+| `tabGroups` | required | "Open as tab group": names and colors the tab group by the folder. No warning at install. |
+| `activeTab` | required | When the user presses ⌘K or clicks the extension icon, the extension shows search in the center of the current tab. Access only to this tab, only for a short time. |
+| `scripting` | required | Puts the search window into the current tab (together with `activeTab`). Does not read the content of the page. |
+| `idle` | required | Time online widget: idle time (no keyboard and no mouse) does not count as active time. No warning at install. |
+| `alarms` | required | Time online widget: saves the measured time every minute. No warning at install. |
+| `search` | required | Search with the user's default search engine. |
+| `tabs` | optional | Titles and URLs of recently closed tabs. Time online widget: the host name of the active tab to measure active time. The extension requests it only after the user clicks "Allow" in the widget. |
+| `history` | optional | The search palette also shows pages from history (title and address). The extension requests it only after the user clicks "Allow". It only reads history. |
+| `downloads` | optional | Downloads widget: list of recent downloads, pause, resume, cancel, remove from the list, show in folder. The extension requests it only after the user clicks "Allow" in the widget. |
+| `downloads.open` | optional | Downloads widget: a click opens the downloaded file. Requested together with `downloads`. |
+| `<all_urls>` | optional (host) | Page previews of bookmarks: a screenshot of the visited page (`chrome.tabs.captureVisibleTab`) and `og:image` from the HTML of the page (without cookies). The extension requests it only after the user turns on previews. |
 
-Popup (`action`) a klávesová skratka (`commands`, predvolene ⌘K / Ctrl+K) nepotrebujú oprávnenie.
+The popup (`action`) and the keyboard shortcut (`commands`, default ⌘K / Ctrl+K) need no permission.
 
-## Vzdialený kód
-Nie. Celý kód je v balíčku.
+## Remote code
+No. All code is in the package.
 
-## Dáta používateľa
-Pozri [privacy-policy.md](privacy-policy.md). Extension nezbiera dáta pre autora.
+## User data
+See [privacy-policy.md](privacy-policy.md). The extension does not collect data for the author.
 
-Vo formulári „Data usage“ označte **Web history**: widget Čas na webe ukladá názvy hostiteľov a čas na nich, len lokálne (ADR-0020).
+In the "Data usage" form, select **Web history**: the Time online widget stores host names and the time spent on them, only locally (ADR-0020).
 
-## Postup zverejnenia
+## Publishing steps
 
-1. Zvýšte verziu v `src/newtab-dashboard/package.json`.
-2. Spustite `npm run package -w newtab-dashboard`.
-3. Spustite `npm run store-assets -w newtab-dashboard`. Potrebuje sieť a Chromium z Playwright (`npx playwright install chromium`) alebo cestu k Chromiu v premennej `PLAYWRIGHT_CHROMIUM`.
-4. Skontrolujte obrázky v `src/newtab-dashboard/release/store/`.
-5. Nahrajte `src/newtab-dashboard/release/newtab-dashboard-<verzia>.zip` do Developer Dashboard.
-6. Vyplňte formulár podľa tohto dokumentu: popis EN, potom pridajte jazyk SK s jeho popisom a obrázkami.
-7. Do formulára vložte URL zásad ochrany súkromia: `https://supertab.softverse.space/privacy/` (SK: `/sk/privacy/`). Stránku nasadí workflow `website.yml` (ADR-0027).
-8. Doplňte kontaktný e-mail a webovú stránku `https://supertab.softverse.space`.
-9. Odošlite na kontrolu. Kontrola trvá zvyčajne niekoľko dní. Voliteľné oprávnenia `<all_urls>` a `history` ju môžu predĺžiť.
+1. Increase the version in `src/newtab-dashboard/package.json`.
+2. Run `npm run package -w newtab-dashboard`.
+3. Run `npm run store-assets -w newtab-dashboard`. It needs network access and Chromium from Playwright (`npx playwright install chromium`), or the path to Chromium in the `PLAYWRIGHT_CHROMIUM` variable.
+4. Check the images in `src/newtab-dashboard/release/store/`.
+5. Upload `src/newtab-dashboard/release/newtab-dashboard-<version>.zip` to the Developer Dashboard.
+6. Fill in the form from this document: the EN description first. Then add the SK language with its description and images.
+7. Enter the privacy policy URL in the form: `https://supertab.softverse.space/privacy/` (SK: `/sk/privacy/`). The `website.yml` workflow deploys the page (ADR-0027).
+8. Add the contact e-mail `info@softverse.sk` and the website `https://supertab.softverse.space`.
+9. Submit for review. The review usually takes a few days. The optional permissions `<all_urls>` and `history` can make it longer.

@@ -12,6 +12,7 @@
     "dev": "npm run dev -w newtab-dashboard",
     "build": "npm run build --workspaces --if-present",
     "check": "npm run check --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "website": "npm run dev -w website"
   }
 }
