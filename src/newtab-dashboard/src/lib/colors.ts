@@ -150,7 +150,8 @@ export function findGroupColor(id: string | undefined): Hs | undefined {
  */
 export function groupColorVars(hs: Hs, theme: ThemeName): Record<string, string> {
   const s = Math.min(hs.s, 75);
-  const glass = theme === 'dark' ? hslToRgb(hs.h, s * 0.85, 21) : hslToRgb(hs.h, s, 88);
+  // Light: a softer pastel. A fully saturated light panel competed with the icons.
+  const glass = theme === 'dark' ? hslToRgb(hs.h, s * 0.85, 21) : hslToRgb(hs.h, s * 0.6, 92);
   const accent = theme === 'dark' ? hslToRgb(hs.h, Math.max(s, 45), 74) : hslToRgb(hs.h, Math.max(s, 65), 42);
   return {
     '--glass-rgb': glass.join(' '),

@@ -73,7 +73,7 @@
   }
   .muted {
     color: var(--text-muted);
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
   }
   svg {
     width: 100%;

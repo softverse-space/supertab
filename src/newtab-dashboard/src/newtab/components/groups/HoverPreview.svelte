@@ -105,7 +105,7 @@
   }
   .url,
   .source {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;

@@ -17,6 +17,7 @@ Always use the same term for the same thing.
 | **Header** | The top part of the new tab with the clock and search. The header layout sets their position (ADR-0025). |
 | **Service** | A separate project in `src/<name>/`, for example an extension or a backend. |
 | **Edit mode** | The dashboard state in which the user moves panels and changes their size. The "✎" button turns it on. |
+| **Move menu** | The menu of a panel in edit mode with Move up/down/left/right, Wider, Narrower, Taller and Shorter. It changes the layout without dragging (ADR-0029). |
 | **UI language** | The language of the UI text: Slovak or English. The browser language sets it (ADR-0021). |
 | **Panel** | One item on the grid: a group or a widget. |
 | **Folder path** (`folderPath`) | The folder names from the top level down to the group folder. It helps to find the folder on another device. |

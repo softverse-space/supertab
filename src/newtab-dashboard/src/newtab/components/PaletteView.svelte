@@ -326,7 +326,7 @@
   }
   .section {
     padding: 10px 12px 4px;
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -386,7 +386,7 @@
     font-weight: 500;
   }
   .sub {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
   }
   mark {
@@ -399,7 +399,7 @@
     align-items: center;
     gap: 5px;
     flex: none;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
     white-space: nowrap;
   }
@@ -458,7 +458,7 @@
     display: flex;
     gap: 18px;
     padding: 9px 20px;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
     background: var(--surface);
     border-top: 1px solid var(--card-border);
@@ -472,7 +472,7 @@
     background: var(--surface-strong);
     border: 1px solid var(--card-border);
     font: inherit;
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     text-align: center;
   }
 </style>

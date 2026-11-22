@@ -50,7 +50,7 @@
     flex: none;
     border-radius: 28%;
     background: hsl(var(--hue) 45% 45%);
-    color: #fff;
+    color: var(--on-media);
     font-weight: 600;
     line-height: 1;
   }

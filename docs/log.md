@@ -2,6 +2,8 @@
 
 One line for each change. The newest is at the top. Format: `YYYY-MM-DD | page | what and why`.
 
+- 2026-11-22 | src/website, ADR-0026 script | Landing page review: "Coming soon" is a status pill, not a button that does nothing. Tertiary text has 4.5:1 contrast. Zoomed crops of the groups and the palette, grids without orphan cards, a shorter section rhythm, the move menu and arrow keys in the Layout section. New store and website screenshots; demo sites that block a headless browser (Stack Overflow, Reddit) are replaced, because Chrome kept no favicon for them.
+- 2026-11-22 | ADR-0029, spec F3 F7 F9 and non-functional requirements, glossary, CLAUDE.md | UI review: min. 11 px text, stronger muted text, visible focus, keyboard menu, move menu and arrow keys in edit mode, new color tokens, softer light group colors. The review found weak accessibility. Grid rows that fill the window height were tested and rejected: panels looked stretched.
 - 2026-11-15 | store/privacy-policy, store/listing | Contact address info@softverse.sk, required by the Chrome Web Store and the privacy policy.
 - 2026-11-15 | src/website/README | Full product page in EN and SK from one template, with the store screenshots, so that users see all features and settings before they install.
 - 2026-11-15 | whole wiki, README files, CLAUDE.md, ADR-0028 | Translate all documentation into English, so that the repository has one documentation language with the code.

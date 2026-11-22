@@ -193,6 +193,13 @@ class UiState {
   openMenu(event: MouseEvent, items: MenuItem[]): void {
     event.preventDefault();
     event.stopPropagation();
+    // A click from the keyboard (Enter, Space) has no pointer position: open the menu below the button.
+    const target = event.currentTarget;
+    if (event.detail === 0 && target instanceof Element) {
+      const r = target.getBoundingClientRect();
+      this.menu = { x: r.left, y: r.bottom + 4, items };
+      return;
+    }
     this.menu = { x: event.clientX, y: event.clientY, items };
   }
 

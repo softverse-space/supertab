@@ -239,7 +239,7 @@
     text-decoration: line-through;
   }
   .meta {
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;

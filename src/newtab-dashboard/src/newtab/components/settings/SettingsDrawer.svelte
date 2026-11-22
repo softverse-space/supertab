@@ -155,7 +155,7 @@
     position: fixed;
     inset: 0;
     z-index: 500;
-    background: rgb(0 0 0 / 0.3);
+    background: var(--scrim-soft);
   }
   .drawer {
     position: fixed;
@@ -202,7 +202,7 @@
     background: none;
     color: var(--text-muted);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     font-weight: 500;
     cursor: pointer;
     transition:
@@ -270,6 +270,6 @@
   footer {
     margin-top: 0.5rem;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
   }
 </style>

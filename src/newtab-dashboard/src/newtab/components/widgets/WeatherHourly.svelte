@@ -102,7 +102,7 @@
     justify-items: center;
   }
   .times {
-    font-size: 0.7rem;
+    font-size: var(--fs-2xs);
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -126,13 +126,13 @@
   .temp {
     position: absolute;
     transform: translate(-50%, -125%);
-    font-size: 0.74rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   .rain {
-    font-size: 0.64rem;
+    font-size: var(--fs-2xs);
     font-weight: 600;
     color: var(--wx-rain);
     min-height: 0.9rem;

@@ -264,7 +264,7 @@
     font-size: 0.95rem;
   }
   .lines .muted {
-    font-size: 0.78rem;
+    font-size: var(--fs-xs);
     font-variant-numeric: tabular-nums;
   }
   .arrow {
@@ -297,7 +297,7 @@
     white-space: nowrap;
   }
   dd .muted {
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     font-weight: 500;
   }
   .wind-dir {

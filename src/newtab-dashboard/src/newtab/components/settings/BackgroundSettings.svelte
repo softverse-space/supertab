@@ -130,7 +130,7 @@
     border-color: var(--accent);
   }
   .credit {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
     margin: 0 0 0.9rem;
   }

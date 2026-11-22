@@ -177,7 +177,7 @@
     border: 0;
     color: var(--text-muted);
     font: inherit;
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     font-weight: 500;
     padding: calc(3px * var(--s)) calc(9px * var(--s));
     border-radius: 999px;
@@ -204,7 +204,7 @@
     font-variant-numeric: tabular-nums;
   }
   .change {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
   }
   .change.up {
@@ -239,7 +239,7 @@
   }
   .label {
     height: 1em;
-    font-size: 0.65rem;
+    font-size: var(--fs-2xs);
     line-height: 1;
     text-align: center;
     color: var(--text-muted);
@@ -282,7 +282,7 @@
   }
   .time {
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

@@ -56,7 +56,7 @@
     width: min(960px, calc(100vw - 32px));
   }
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.45);
+    background: var(--scrim, rgb(0 0 0 / 0.45));
     backdrop-filter: blur(4px);
   }
   header {

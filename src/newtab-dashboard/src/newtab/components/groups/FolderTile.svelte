@@ -88,7 +88,11 @@
     padding: 0;
     cursor: pointer;
     min-width: 0;
-    outline: none;
+  }
+  /* A clear keyboard focus ring. The hover background alone is too weak to see. */
+  .tile:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .title {
     white-space: nowrap;
@@ -117,7 +121,7 @@
     border-radius: var(--tile-radius);
     overflow: hidden;
     background: var(--card-bg);
-    backdrop-filter: blur(10px);
+    /* No own blur: the panel behind the card is already blurred. A blur per card costs GPU time. */
     border: 1px solid var(--card-border);
     box-shadow: var(--card-shadow);
     transition:
@@ -164,7 +168,7 @@
     gap: calc(4px * var(--s));
     padding: calc(4px * var(--s)) 4px calc(4px * var(--s));
     border-radius: 12px;
-    font-size: 0.78rem;
+    font-size: var(--fs-xs);
     font-weight: 500;
     text-align: center;
     transition: background 0.15s;

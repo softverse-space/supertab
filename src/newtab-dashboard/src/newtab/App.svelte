@@ -169,15 +169,31 @@
   });
 
   const layout = $derived(settings.value.header.layout);
+
+  /** The header with the search field is on screen. Then the toolbar search button is a duplicate. */
+  let headerEl: HTMLElement | undefined = $state();
+  let headerVisible = $state(false);
+  $effect(() => {
+    const el = headerEl;
+    if (!el) {
+      headerVisible = false;
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => (headerVisible = entry?.isIntersecting ?? false));
+    io.observe(el.querySelector('form') ?? el);
+    return () => io.disconnect();
+  });
 </script>
 
 <div class="toolbar">
-  <button
-    class="icon-btn"
-    title={`${t.common.searchBookmarks} (⌘K)`}
-    aria-label={t.common.searchBookmarks}
-    onclick={() => ui.openPalette()}><SearchIcon size={18} /></button
-  >
+  {#if !headerVisible}
+    <button
+      class="icon-btn"
+      title={`${t.common.searchBookmarks} (⌘K)`}
+      aria-label={t.common.searchBookmarks}
+      onclick={() => ui.openPalette()}><SearchIcon size={18} /></button
+    >
+  {/if}
   <button
     class="icon-btn"
     class:active={ui.editMode}
@@ -195,7 +211,7 @@
 <main class="layout-{layout}">
   {#if settings.loaded}
     {#if layout !== 'widgets'}
-      <header class="top">
+      <header class="top" bind:this={headerEl}>
         <Clock variant={layout} />
         <SearchBar />
       </header>
