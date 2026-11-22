@@ -62,18 +62,18 @@
     flex-wrap: wrap;
     gap: 4px 16px;
     font-size: 0.875rem;
-    color: rgb(255 255 255 / 0.82);
+    color: color-mix(in srgb, var(--text-on-bg) 82%, transparent);
   }
   .extra strong {
     font-weight: 600;
-    color: #fff;
+    color: var(--text-on-bg);
   }
   .holiday {
     padding: 1px 10px;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.16);
+    background: color-mix(in srgb, var(--text-on-bg) 16%, transparent);
     backdrop-filter: blur(8px);
-    color: #fff;
+    color: var(--text-on-bg);
   }
 
   /* inline: time | date and name day, centered. */
@@ -84,7 +84,7 @@
   }
   .inline .time {
     padding-right: calc(18px * var(--s));
-    border-right: 1px solid rgb(255 255 255 / 0.45);
+    border-right: 1px solid color-mix(in srgb, var(--text-on-bg) 45%, transparent);
   }
   .inline .date {
     margin-top: 0;
@@ -105,7 +105,7 @@
   }
   .bar .extra {
     margin-top: 1px;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
   }
 
   /* widget: the parent is a size container (ClockWidget.svelte). */
@@ -135,7 +135,7 @@
     }
     .widget .extra {
       justify-content: flex-start;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       margin-top: 1px;
     }
   }

@@ -42,13 +42,15 @@
     <p class="result">
       {fmt.format(amount || 0)} {from} = <strong>{result === undefined ? '–' : fmt.format(result)} {to}</strong>
     </p>
+    <!-- The ECB rates are for 1 EUR. The base is in the caption once, not in each row. -->
     <table>
+      <caption>1 EUR =</caption>
       <tbody>
         {#each settings.value.currency.symbols as code (code)}
           {#if rates.rates[code]}
             <tr>
-              <td>1 EUR</td>
-              <td class="num">{fmt.format(rates.rates[code])} {code}</td>
+              <th scope="row">{code}</th>
+              <td class="num">{fmt.format(rates.rates[code])}</td>
             </tr>
           {/if}
         {/each}
@@ -77,14 +79,26 @@
     border-collapse: collapse;
     font-size: 0.85rem;
   }
+  caption {
+    text-align: left;
+    padding-bottom: 4px;
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+  th,
   td {
     padding: 4px 0;
     border-top: 1px solid var(--glass-border);
+  }
+  th {
+    text-align: left;
+    font-weight: 500;
     color: var(--text-muted);
   }
   .num {
     text-align: right;
-    color: var(--text);
+    font-variant-numeric: tabular-nums;
   }
   .muted {
     color: var(--text-muted);

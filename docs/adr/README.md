@@ -32,3 +32,4 @@ Create a new ADR from the [template](0000-template.md). Do not change an accepte
 | [0026](0026-store-assets-script.md) | Chrome Web Store images from a script | Accepted |
 | [0027](0027-github-actions-and-website.md) | GitHub, GitHub Actions and a website on Azure Static Web Apps | Accepted |
 | [0028](0028-documentation-in-english.md) | Documentation in English | Accepted |
+| [0029](0029-accessibility-baseline.md) | Accessibility baseline and layout editing without drag | Accepted |

@@ -6,7 +6,7 @@
 :root {
   color-scheme: dark;
   --text: #f1f3f4;
-  --text-muted: rgb(241 243 244 / 0.66);
+  --text-muted: rgb(241 243 244 / 0.74);
   --text-on-bg: #ffffff;
   --glass-rgb: 28 30 33;
   --glass-alpha: 0.5;
@@ -36,6 +36,17 @@
   --accent-contrast: #0b1220;
   --danger: #f28b82;
   --danger-bg: rgb(242 139 130 / 0.16);
+  /* Dark text: the light red of dark mode is too bright for white. */
+  --on-danger: #3c0d0a;
+  /* Dims the page behind a modal dialog, the settings drawer and the search palette. */
+  --scrim: rgb(0 0 0 / 0.45);
+  --scrim-soft: rgb(0 0 0 / 0.3);
+  --scrim-faint: rgb(0 0 0 / 0.14);
+  /* A small control over an image or a photo (e.g. the card menu button): dark glass, white icon. */
+  --on-media-bg: rgb(0 0 0 / 0.5);
+  --on-media: #ffffff;
+  /* Strength of the colored glow of a bookmark group panel. */
+  --group-glow: 0.3;
   --shadow-k: 1;
   --radius: 20px;
   --tile-radius: 14px;
@@ -51,6 +62,12 @@
   --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   /* Interface scale (Settings › Vzhľad › Veľkosť rozhrania, ADR-0017). Sizes use rem or calc(… * var(--s)). */
   --s: 0.9;
+  /*
+   * Small text sizes. 1rem = 15px × interface size. Small text never goes below 11px,
+   * also at the smallest interface size (ADR-0029). Do not write font sizes below 0.8rem directly.
+   */
+  --fs-2xs: max(11px, 0.7rem);
+  --fs-xs: max(11px, 0.78rem);
   /* Weather colors (Weather widget): conditions and a temperature scale. */
   --wx-sun: #ffc94a;
   --wx-moon: #cdd5ff;
@@ -77,7 +94,7 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --text: #1f1f1f;
-  --text-muted: rgb(31 31 31 / 0.62);
+  --text-muted: rgb(31 31 31 / 0.7);
   --glass-rgb: 248 249 250;
   --glass-alpha: 0.62;
   --glass-border: rgb(255 255 255 / 0.6);
@@ -101,6 +118,9 @@
   --accent-contrast: #ffffff;
   --danger: #d93025;
   --danger-bg: rgb(217 48 37 / 0.1);
+  --on-danger: #ffffff;
+  /* Light panels show more of the color: a weaker glow keeps the icons readable. */
+  --group-glow: 0.15;
   --shadow-k: 0.55;
   --wx-sun: #f2a900;
   --wx-moon: #6a73bd;
@@ -248,6 +268,10 @@ body::before {
   padding: 8px 12px;
   border-radius: 10px;
 }
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
 .input:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
@@ -333,6 +357,12 @@ input[type='range']::-webkit-slider-thumb {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
+  }
+  /* The search ↔ palette morph uses view transition pseudo-elements, which `*` does not match. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }

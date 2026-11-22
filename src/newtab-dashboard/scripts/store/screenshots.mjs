@@ -2,6 +2,7 @@
 // Run `npm run build` first. Usage: node scripts/store/screenshots.mjs <en|sk> [scene...]
 // Output: release/store/raw/<lang>/. Needs network: favicons, weather, photos.
 // PLAYWRIGHT_CHROMIUM = path to a Chromium binary, if Playwright's own browser is not installed.
+// Demo sites must not block a headless browser (bot check), or Chrome keeps no favicon for them.
 import { chromium } from 'playwright';
 import { mkdtempSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -35,7 +36,7 @@ const GROUPS = [
     color: 'green',
     links: [
       ['GitHub', 'https://github.com/'],
-      ['Stack Overflow', 'https://stackoverflow.com/'],
+      ['VS Code', 'https://code.visualstudio.com/'],
       ['MDN', 'https://developer.mozilla.org/'],
       ['Cloudflare', 'https://www.cloudflare.com/'],
       ['Vercel', 'https://vercel.com/'],
@@ -63,7 +64,7 @@ const GROUPS = [
       ['YouTube', 'https://www.youtube.com/'],
       ['Spotify', 'https://open.spotify.com/'],
       ['Netflix', 'https://www.netflix.com/'],
-      ['Reddit', 'https://www.reddit.com/'],
+      ['Pinterest', 'https://www.pinterest.com/'],
       ['Wikipedia', 'https://www.wikipedia.org/'],
     ],
   },
@@ -73,7 +74,7 @@ const TOP = [
   'https://www.youtube.com/',
   'https://github.com/',
   'https://www.wikipedia.org/',
-  'https://www.reddit.com/',
+  'https://www.pinterest.com/',
   'https://mail.google.com/',
   'https://www.figma.com/',
   'https://www.notion.so/',
@@ -270,7 +271,8 @@ await scene(
     ],
   },
   async () => {
-    await page.locator('.toolbar .icon-btn').nth(2).click();
+    // The last toolbar button is Settings. The search button shows only when the header search is off screen.
+    await page.locator('.toolbar .icon-btn').last().click();
     await page.waitForTimeout(500);
     await page.locator('[data-tab="appearance"]').click();
     await page.waitForTimeout(800);

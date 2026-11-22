@@ -109,6 +109,6 @@
     border: 1px solid var(--card-border);
     color: var(--text-muted);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
   }
 </style>

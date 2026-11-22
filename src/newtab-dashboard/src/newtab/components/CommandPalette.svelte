@@ -109,7 +109,7 @@
   }
   /* A light sheet: the dashboard stays visible behind the palette. */
   .palette::backdrop {
-    background: rgb(0 0 0 / 0.14);
+    background: var(--scrim-faint, rgb(0 0 0 / 0.14));
     backdrop-filter: blur(2px);
   }
 </style>

@@ -85,7 +85,7 @@
   /* A colored group: a soft glow of its color at the top edge. */
   .panel.colored {
     background:
-      radial-gradient(140% 90% at 0% 0%, rgb(var(--accent-rgb) / 0.3), transparent 65%),
+      radial-gradient(140% 90% at 0% 0%, rgb(var(--accent-rgb) / var(--group-glow)), transparent 65%),
       var(--noise),
       var(--glass-bg);
   }
@@ -96,6 +96,9 @@
       var(--glass-bg);
   }
   h3 {
+    /* The title stays whole. The subtitle gets shorter first. */
+    flex: none;
+    max-width: 60%;
     margin: 0;
     font-size: 0.82rem;
     font-weight: 600;
@@ -105,6 +108,10 @@
     text-overflow: ellipsis;
   }
   .sub {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--text-muted);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
@@ -113,13 +120,8 @@
     margin-left: auto;
     display: flex;
     gap: 2px;
-    --icon-btn: calc(28px * var(--s));
-    opacity: 0.75;
-    transition: opacity 0.15s;
-  }
-  .panel:hover .actions,
-  .actions:focus-within {
-    opacity: 1;
+    /* Min. 26 px: above the WCAG 24 px target size also at the smallest interface size. */
+    --icon-btn: max(26px, calc(28px * var(--s)));
   }
   .content {
     flex: 1;

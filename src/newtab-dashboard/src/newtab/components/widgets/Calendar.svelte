@@ -188,7 +188,7 @@
     border: 0;
     color: var(--text-muted);
     font: inherit;
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     font-weight: 500;
     padding: calc(3px * var(--s)) calc(9px * var(--s));
     border-radius: 999px;
@@ -225,7 +225,7 @@
   }
   .row.head span {
     text-align: center;
-    font-size: 0.68rem;
+    font-size: var(--fs-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -233,9 +233,8 @@
     padding-bottom: calc(4px * var(--s));
   }
   .wk {
-    font-size: 0.66rem;
+    font-size: var(--fs-2xs);
     color: var(--text-muted);
-    opacity: 0.7;
     text-align: center;
   }
   .day {
@@ -290,7 +289,7 @@
     border-top: 1px solid var(--card-border);
     display: grid;
     gap: 2px;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
   }
   .holidays .date {
     display: inline-block;
@@ -326,7 +325,7 @@
   }
   .mini-title {
     display: block;
-    font-size: 0.74rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     text-transform: capitalize;
     margin: 0 0 calc(4px * var(--s)) calc(2px * var(--s));
@@ -338,13 +337,12 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     row-gap: 1px;
-    font-size: 0.6rem;
+    font-size: var(--fs-2xs);
     text-align: center;
   }
   .mini-wd {
     color: var(--text-muted);
     font-weight: 600;
-    opacity: 0.8;
   }
   .mini-day {
     line-height: 1.7;

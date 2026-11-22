@@ -67,6 +67,8 @@
         </label>
         <button class="icon-btn" aria-label={t.todo.delete(item.text)} onclick={() => remove(item.id)}><X size={15} /></button>
       </li>
+    {:else}
+      <li class="empty">{t.todo.empty}</li>
     {/each}
   </ul>
 </Panel>
@@ -95,6 +97,14 @@
     font-size: 0.88rem;
     cursor: pointer;
     min-width: 0;
+  }
+  li.empty {
+    padding: 8px 6px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  li.empty:hover {
+    background: none;
   }
   .done span {
     text-decoration: line-through;

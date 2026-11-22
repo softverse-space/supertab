@@ -104,13 +104,13 @@
     white-space: nowrap;
   }
   .tile .prob {
-    font-size: 0.66rem;
+    font-size: var(--fs-2xs);
     margin-left: 2px;
   }
   .prob {
     color: var(--wx-rain);
     font-weight: 600;
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     font-variant-numeric: tabular-nums;
     text-align: right;
   }

@@ -64,6 +64,7 @@ The wiki is the single source of truth for requirements and decisions. The agent
 - Use icons only from `@lucide/svelte` (`import X from '@lucide/svelte/icons/x'`). Do not use Unicode or emoji icons (ADR-0011).
 - Write UI sizes in `rem` or `calc(N px * var(--s))`, so that the interface size works (ADR-0017).
 - Write colors only with the tokens from `src/newtab/app.css` (light and dark mode, ADR-0010). Do not hard-code colors.
+- Write font sizes below 0.8rem only with the tokens `--fs-xs` and `--fs-2xs` (min. 11 px, ADR-0029). Do not remove the focus outline without a visible replacement.
 - Add each new HTML page that the manifest does not reference directly (for example `web_accessible_resources`) to `build.rollupOptions.input` in `vite.config.ts`. Otherwise CRXJS copies it unbuilt.
 - Do not write `-webkit-backdrop-filter`. The CSS minifier then drops the standard `backdrop-filter`, and the blur does not work in Chrome.
 - Open and close the palette only with `ui.openPalette()` and `ui.closePalette()` (animation, ADR-0018).

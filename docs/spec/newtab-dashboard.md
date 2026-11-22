@@ -63,6 +63,7 @@ Changes outside the dashboard (the Chrome bookmark manager) show immediately thr
 ### F3: Grid
 - The "✎" button turns on edit mode. Only in edit mode can the user move panels and change their size.
 - In edit mode, each panel has a "✕" button (unpin the group or remove the widget).
+- In edit mode, each panel also has a move button. It opens the move menu: Move up, Move down, Move left, Move right, Wider, Narrower, Taller, Shorter. The panel takes the keyboard focus: the arrow keys move it, Shift + arrow keys change its size. Up and down swap the panel with its neighbor (ADR-0029).
 - The layout is saved in the settings (`DashboardItem.grid`, ADR-0006).
 - Library: `gridstack.js` (ADR-0007).
 - The grid has 14 columns. The content width is 1400 px × interface size (ADR-0017).
@@ -100,6 +101,7 @@ Changes outside the dashboard (the Chrome bookmark manager) show immediately thr
 - Settings › Appearance › Panels and cards (`Settings.appearance`): panel blur (0 to 48 px), panel opacity (0 to 90 %), panel and card shadow (0 to 100 %), panel corner radius (0 to 32 px), card corner radius (0 to 28 px). A button restores the default appearance.
 - Link card: the preview at the top and below it a bar with the icon and name, all as one rounded card with a shadow. A subfolder card has the same shape.
 - Scrollbars are hidden. They show only when the mouse is over an area that scrolls.
+- The search button in the toolbar shows only when the search field of the header is not on screen (ADR-0029).
 
 ### F8: Date, time and name days
 - Header layout (Settings › Appearance › Header, ADR-0025):
@@ -121,9 +123,9 @@ The user adds widgets in the settings. Each widget can be on the dashboard at mo
 | Search | Palette (ADR-0018) | Only in the Custom header layout. The same field as in the header. |
 | Top Sites | `chrome.topSites` | Count: `settings.topSites.limit` (default 8). |
 | Weather | Open-Meteo (ADR-0008) | The user searches for the city in the widget. A larger panel shows more: a header with a short precipitation forecast, hourly forecast, values (feels-like temperature, wind, humidity, pressure), days (tiles or a list of 7 days), sun path and UV index (ADR-0019). Colors by weather. Cache 30 min. |
-| Exchange rates | Frankfurter / ECB (ADR-0008) | A converter between all ECB currencies and a list of rates against EUR (`settings.currency.symbols`). Cache 6 h. |
+| Exchange rates | Frankfurter / ECB (ADR-0008) | A converter between all ECB currencies and a list of rates against EUR (`settings.currency.symbols`). The list shows "1 EUR =" once above the rates. Cache 6 h. |
 | Recently closed | `chrome.sessions` | Needs the optional `tabs` permission. The widget requests it with the "Allow" button. A click restores the tab. |
-| Tasks | `chrome.storage` (key `todos`) | Add, mark as done, delete, delete done tasks. |
+| Tasks | `chrome.storage` (key `todos`) | Add, mark as done, delete, delete done tasks. An empty list shows a hint. |
 | Time online | Measurement in the service worker, IndexedDB (ADR-0020) | Active time by site: Today, 7 days, 30 days. Total time and change against the previous period, a chart by hours or days (in a taller panel), the 8 longest sites and "Other". Needs the optional `tabs` permission. A button deletes all data. The data is kept for 90 days. |
 | Downloads | `chrome.downloads` (ADR-0023) | The 15 latest downloads without incognito windows. A click opens the file. Actions: show in folder, remove from the list, pause, resume, cancel. Download progress. Needs the optional `downloads` and `downloads.open` permissions. |
 | Calendar | No data source (ADR-0023) | Month and year view, switch in the header (`settings.calendar.view`). Arrows, "Today". A larger panel shows week numbers, the public holidays of the month and more months in a row. Slovak public holidays are marked. No events yet. |
@@ -137,6 +139,7 @@ Google Calendar events (OAuth through `chrome.identity`), Bing image of the day,
 - The dashboard renders immediately. Network data loads only after the first render.
 - When a tab opens, panels must not move or expand. The grid shows all at once with a short fade-in (180 ms). The background fades in only when the image is decoded. Grid animations are on only in edit mode.
 - Permissions are minimal (ADR-0005).
+- Accessibility (ADR-0029): text is min. 11 px at every interface size. Each control has a visible keyboard focus. Menus work with the arrow keys. The layout can change without dragging. `prefers-reduced-motion` turns off all animations, also the view transitions.
 - Installation: "unpacked" for now. The code is ready for the Chrome Web Store.
 - Sync between devices is optional (Settings › Data › Sync, ADR-0009).
 

@@ -97,7 +97,7 @@
   }
   .swatch.auto {
     background: conic-gradient(from 90deg, #f28b82, #fbbc04, #81c995, #8ab4f8, #c58af9, #f28b82);
-    color: #fff;
+    color: var(--on-media);
   }
   .swatch.active {
     box-shadow:

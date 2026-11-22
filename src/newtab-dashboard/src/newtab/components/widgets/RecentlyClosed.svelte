@@ -99,7 +99,7 @@
     margin-left: auto;
     padding-left: 8px;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
   .title {
